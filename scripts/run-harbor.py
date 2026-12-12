@@ -1,9 +1,11 @@
 """Run the official matrix through Harbor. Default prepares configs; --execute runs."""
-import argparse, hashlib, json, os, re, subprocess, sys
+import argparse, asyncio, hashlib, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--configuration',choices=['A','B','Best','All'],default='All')
@@ -42,6 +44,20 @@ def source_hash():
  return digest.hexdigest()
 frozen=source_hash()
 config_dir=ROOT/'jobs'/'runner-configs'/run_tag;config_dir.mkdir(parents=True,exist_ok=True)
+task_paths={}
+package_evidence=[]
+if args.execute and not args.smoke:
+ async def prepare_tasks():
+  from harbor.models.task.id import PackageTaskId
+  from harbor.tasks.client import TaskClient
+  client=TaskClient()
+  for task_id in ids:
+   result=await client.download_tasks(task_ids=[PackageTaskId(org='swe-rebench',name=task_id)],
+     overwrite=False,output_dir=ROOT/'jobs'/'task-cache'/run_tag,export=True)
+   task_paths[task_id]=str(result.paths[0])
+   package_evidence.append({'id':task_id,'path':str(result.paths[0]),'content_hash':result.results[0].content_hash})
+   print('Prepared task package '+task_id,flush=True)
+ asyncio.run(prepare_tasks())
 items=[]
 for task in (['file-roundtrip'] if args.smoke else ids):
  for cfg in configs:
@@ -52,13 +68,13 @@ for task in (['file-roundtrip'] if args.smoke else ids):
   job_name=f'{run_tag}-{cfg}-{task}'
   config={'job_name':job_name,'jobs_dir':str(ROOT/'jobs'),'n_concurrent_trials':1,
    'agents':[{'import_path':'trp2_harbor:RoutedAgent','env':phase_env}],
-   'tasks':[{'path':str(ROOT/'smoke'/'file-roundtrip')}] if args.smoke else [{'name':'swe-rebench/'+task}],
+   'tasks':[{'path':str(ROOT/'smoke'/'file-roundtrip')}] if args.smoke else ([{'path':task_paths[task]}] if task in task_paths else [{'name':'swe-rebench/'+task}]),
    'environment':{'type':'docker'}}
   path=config_dir/(cfg+'-'+task+'.json');path.write_text(json.dumps(config,indent=2)+'\n',encoding='utf-8')
   items.append((task,cfg,path,ROOT/'jobs'/job_name))
 plan={'benchmark':not args.smoke,'source_commit':commit,'source_sha256':frozen,
  'predictions_sha256':hashlib.sha256((ROOT/'PREDICTIONS.md').read_bytes()).hexdigest(),
- 'pairs':[{'task':t,'configuration':c,'config':str(p),'job':str(j)} for t,c,p,j in items]}
+ 'package_evidence':package_evidence,'pairs':[{'task':t,'configuration':c,'config':str(p),'job':str(j)} for t,c,p,j in items]}
 (config_dir/'plan.json').write_text(json.dumps(plan,indent=2)+'\n',encoding='utf-8')
 print(f'Prepared {len(items)} pairs; source {frozen[:12]}; run tag {run_tag}',flush=True)
 if not args.execute:raise SystemExit(0)
@@ -69,7 +85,7 @@ def run(item):
  existing=list(job.glob('*/result.json')) if job.exists() else []
  if not existing:
   cmd=[sys.executable,'-m','harbor.cli.main','run','--config',str(path),'--env-file',str(args.env_file),'--yes']
-  env=os.environ.copy();env['PYTHONPATH']=str(ROOT)+os.pathsep+env.get('PYTHONPATH','')
+  env=os.environ.copy();env['PYTHONUTF8']='1';env['PYTHONIOENCODING']='utf-8';env['PYTHONPATH']=str(ROOT)+os.pathsep+env.get('PYTHONPATH','')
   with (config_dir/(cfg+'-'+task+'.log')).open('w',encoding='utf-8') as log:
    proc=subprocess.Popen(cmd,cwd=ROOT,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace')
    for line in proc.stdout:
