@@ -1,0 +1,1 @@
+Create /workspace/greeting.txt containing exactly hello followed by a newline. Use the write tool, then read it to verify the content.

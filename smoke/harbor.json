@@ -1,0 +1,21 @@
+{
+  "job_name": "trp2-smoke-file-roundtrip",
+  "jobs_dir": "jobs",
+  "n_concurrent_trials": 1,
+  "agents": [
+    {
+      "import_path": "trp2_harbor:RoutedAgent",
+      "env": {
+        "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "path": "smoke/file-roundtrip"
+    }
+  ],
+  "environment": {
+    "type": "docker"
+  }
+}

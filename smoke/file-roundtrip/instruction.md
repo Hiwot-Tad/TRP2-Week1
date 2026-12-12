@@ -1,0 +1,1 @@
+Create /workspace/greeting.txt containing exactly the five characters hello, without any newline. Use the write tool, then read it to verify the content.
