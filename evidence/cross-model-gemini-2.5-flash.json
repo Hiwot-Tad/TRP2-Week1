@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-12T16:11:11.477Z",
+  "googleModel": "gemini-2.5-flash",
+  "purpose": "Cross-provider SDK tool-history compatibility; no held-out task",
+  "calls": [
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "reasoning": "off",
+      "catalogCost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "stopReason": "toolUse",
+      "elapsedMs": 9923,
+      "usage": {
+        "input": 325,
+        "output": 34,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 359,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": true
+        }
+      },
+      "error": null
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning": "low",
+      "catalogCost": {
+        "input": 0.3,
+        "output": 2.5,
+        "cacheRead": 0.03,
+        "cacheWrite": 0
+      },
+      "stopReason": "error",
+      "elapsedMs": 4636,
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 404,\\n    \\\"message\\\": \\\"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\\\",\\n    \\\"status\\\": \\\"NOT_FOUND\\\"\\n  }\\n}\\n\",\"code\":404,\"status\":\"Not Found\"}}"
+    }
+  ],
+  "passed": false,
+  "answerCorrect": false
+}

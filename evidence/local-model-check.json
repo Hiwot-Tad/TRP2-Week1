@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-12T14:29:17.4535125Z",
+  "status": "local-container-launch-blocked",
+  "dockerContext": "desktop-linux",
+  "failures": [
+    { "operation": "image-inspect", "exitCode": 1, "reason": "Docker Linux engine pipe access denied" },
+    { "operation": "container-node-smoke", "exitCode": 1, "reason": "Docker Linux engine pipe access denied" },
+    { "operation": "authorized-env-file-container-check", "exitCode": 1, "reason": "Docker env-file parser rejected a variable name containing whitespace" },
+    { "operation": "container-sdk-path-inspection", "exitCode": 1, "reason": "Docker Linux engine pipe access denied" }
+  ],
+  "keyValuesReadIntoModelContext": false,
+  "originalEnvFileModified": false,
+  "escalationPermittedInThisSession": false,
+  "concurrentEvidence": { "path": "evidence/model-check.json", "timestamp": "2026-12-12T14:30:40.300Z", "executionProvenance": "awaiting-parent-confirmation" },
+  "validation": { "latestScriptSyntax": "passed", "latestScriptContainerRuntime": "unverified" },
+  "officialSources": [
+    { "url": "https://aistudio.google.com/docs/models/gemini-3.7-flash", "finding": "deprecated alias automatically routed to gemini-3.8-flash" },
+    { "url": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash", "finding": "documented free tier; promotional paid input 0.75 and output 3.75 USD per million tokens through 2026-12-31; 1.50 and 7.50 thereafter" },
+    { "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free", "finding": "published free endpoint" },
+    { "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning", "finding": "public page lowest paid input 0.02 and output 0.096 USD per million tokens; provider rates vary" },
+    { "url": "https://openrouter.ai/docs/guides/routing/provider-selection", "finding": "provider.max_price supports independent prompt, completion, request price limits" },
+    { "url": "https://openrouter.ai/docs/guides/best-practices/reasoning-tokens", "finding": "reasoning.enabled supports default reasoning; supported_efforts advertises effort choices" }
+  ],
+  "selectedPair": null,
+  "coreChanged": false,
+  "policyChanged": false,
+  "heldoutRun": false,
+  "commitsCreated": false
+}

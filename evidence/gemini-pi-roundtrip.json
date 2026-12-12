@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-12-12T14:48:25.123Z",
+  "model": "gemini-3.8-flash",
+  "deadlineMs": 90000,
+  "effort": "low",
+  "calls": [
+    {
+      "stopReason": "toolUse",
+      "model": "gemini-3.8-flash",
+      "usage": {
+        "input": 54,
+        "output": 12,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 66,
+        "cost": {
+          "input": 0.0000405,
+          "output": 0.000045,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0000855,
+          "totalFromProvider": false
+        }
+      }
+    },
+    {
+      "stopReason": "stop",
+      "model": "gemini-3.8-flash",
+      "usage": {
+        "input": 79,
+        "output": 7,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 86,
+        "cost": {
+          "input": 0.000059250000000000004,
+          "output": 0.00002625,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0000855,
+          "totalFromProvider": false
+        }
+      }
+    }
+  ],
+  "passed": true
+}

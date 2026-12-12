@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-12T16:16:51.813Z",
+  "googleModel": "gemini-4-hydrogen",
+  "purpose": "Cross-provider SDK tool-history compatibility; no held-out task",
+  "calls": [
+    {
+      "provider": "google",
+      "model": "gemini-4-hydrogen",
+      "reasoning": "low",
+      "catalogCost": {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.075,
+        "cacheWrite": 0
+      },
+      "stopReason": "error",
+      "elapsedMs": 1948,
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:add` , position 2. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"code\":400,\"status\":\"Bad Request\"}}"
+    }
+  ],
+  "passed": false,
+  "syntheticForeignHistory": true,
+  "answerCorrect": false
+}

@@ -1,0 +1,135 @@
+{
+    "schema_version": 1,
+    "id": "114546e7-4f92-4157-b8d7-9ec9c36d5643",
+    "task_name": "file-roundtrip",
+    "trial_name": "file-roundtrip__uo56iPA",
+    "trial_uri": "file:///C:/Users/Hp/TRP2-Week1/jobs/trp2-smoke-file-roundtrip/file-roundtrip__uo56iPA",
+    "task_id": {
+        "path": "smoke\\file-roundtrip"
+    },
+    "source": null,
+    "task_checksum": "ed3b9bbbb310c5092f51a76d1a1e76833115c151659e71ba30b8d7f6a934da40",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "smoke\\file-roundtrip",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "file-roundtrip__uo56iPA",
+        "trials_dir": "jobs\\trp2-smoke-file-roundtrip",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "trp2_harbor:RoutedAgent",
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "env": {
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a95ca4af-dfd9-4607-bb72-b2b89d3dd032",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "trp2-routed",
+        "version": "0.1.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 4584,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 93,
+        "cost_usd": 0.0,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "pi_version": "1.10.0",
+            "receipt_file": "trp2-receipts.jsonl",
+            "plugin_sha256": "4c89ee1c6ace6a506fb6e0ea248d8236d0eef78cf01528e700bea154f7b0acd9",
+            "usage_records": 3,
+            "exit_code": 0,
+            "plugin_loaded": true
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T15:23:18.827989Z",
+    "finished_at": "2026-12-12T15:24:45.157072Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T15:23:19.100263Z",
+        "finished_at": "2026-12-12T15:23:42.219318Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T15:23:42.219318Z",
+        "finished_at": "2026-12-12T15:23:59.005213Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T15:23:59.005727Z",
+        "finished_at": "2026-12-12T15:24:10.545855Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T15:24:19.723474Z",
+        "finished_at": "2026-12-12T15:24:28.551581Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

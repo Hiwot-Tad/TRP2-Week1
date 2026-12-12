@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-12T18:42:45.368Z",
+  "catalog": [
+    {
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "api": "openai-completions",
+      "reasoning": true,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "maxTokens": 262144,
+      "baseUrl": "https://integrate.api.nvidia.com/v1"
+    }
+  ],
+  "calls": [
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "stopReason": "toolUse",
+      "usage": {
+        "input": 303,
+        "output": 53,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 18,
+        "totalTokens": 356,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "error": null
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "stopReason": "stop",
+      "usage": {
+        "input": 375,
+        "output": 31,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 15,
+        "totalTokens": 406,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "error": null
+    }
+  ],
+  "passed": false
+}

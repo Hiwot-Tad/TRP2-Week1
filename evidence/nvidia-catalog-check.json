@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-12T18:41:29.263Z",
+  "status": 200,
+  "sdkProviders": [
+    "minimax",
+    "minimax-cn",
+    "nvidia"
+  ],
+  "models": [
+    {
+      "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "owned_by": "nvidia"
+    },
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "owned_by": "nvidia"
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "owned_by": "nvidia"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "owned_by": "nvidia"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-content-safety",
+      "owned_by": "nvidia"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-embed-1b",
+      "owned_by": "nvidia"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-embed-8b",
+      "owned_by": "nvidia"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "owned_by": "nvidia"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "owned_by": "nvidia"
+    }
+  ]
+}

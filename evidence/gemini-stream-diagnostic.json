@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-12-12T14:47:33.481Z",
+  "model": "gemini-3.8-flash",
+  "status": 200,
+  "type": "text/event-stream",
+  "headersMs": 16950,
+  "bytes": 972,
+  "sseEvents": 2,
+  "usage": [
+    {
+      "promptTokenCount": 7,
+      "candidatesTokenCount": 2,
+      "totalTokenCount": 9,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 7
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    {
+      "promptTokenCount": 7,
+      "candidatesTokenCount": 2,
+      "totalTokenCount": 9,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 7
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  ],
+  "hasAnswer": true,
+  "elapsedMs": 16968
+}

@@ -1,0 +1,1 @@
+{"observed":"hello","bytes":"68656c6c6f"}

@@ -1,0 +1,2 @@
+TRP2 receipts: /tmp/trp2-harbor-receipts.jsonl
+The file `/workspace/greeting.txt` has been created and verified. It contains `hello` followed by a newline as requested.

@@ -1,0 +1,135 @@
+{
+    "schema_version": 1,
+    "id": "ba7e6e4c-2ce4-4463-97b9-5ac10dacee10",
+    "task_name": "hello-route",
+    "trial_name": "hello-route__qNzs9LJ",
+    "trial_uri": "file:///C:/Users/Hp/TRP2-Week1/jobs/trp2-smoke/hello-route__qNzs9LJ",
+    "task_id": {
+        "path": "smoke\\hello-route"
+    },
+    "source": null,
+    "task_checksum": "bb73ca8c14f952391092dc1159624c0daa2a305bc0e2fc34838b76a9444d274c",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "smoke\\hello-route",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "hello-route__qNzs9LJ",
+        "trials_dir": "jobs\\trp2-smoke",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "trp2_harbor:RoutedAgent",
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "env": {
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2b2e3ea8-c8a4-41ca-8a86-b60414056a20",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "trp2-routed",
+        "version": "0.1.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 4575,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 96,
+        "cost_usd": 0.0,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "pi_version": "1.10.0",
+            "receipt_file": "trp2-receipts.jsonl",
+            "plugin_sha256": "4c89ee1c6ace6a506fb6e0ea248d8236d0eef78cf01528e700bea154f7b0acd9",
+            "usage_records": 3,
+            "exit_code": 0,
+            "plugin_loaded": true
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T15:14:14.524507Z",
+    "finished_at": "2026-12-12T15:15:32.654328Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T15:14:14.862197Z",
+        "finished_at": "2026-12-12T15:14:39.993701Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T15:14:39.993701Z",
+        "finished_at": "2026-12-12T15:14:54.906213Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T15:14:54.906213Z",
+        "finished_at": "2026-12-12T15:15:05.257713Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T15:15:10.518248Z",
+        "finished_at": "2026-12-12T15:15:17.359739Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

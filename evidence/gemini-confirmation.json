@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-12-12T14:33:35.407Z",
+  "provider": "google",
+  "model": "gemini-3.8-flash",
+  "api": [
+    {
+      "status": 200,
+      "model": "gemini-3.8-flash",
+      "usage": {
+        "promptTokenCount": 50,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 162,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 50
+          }
+        ],
+        "thoughtsTokenCount": 100,
+        "serviceTier": "standard"
+      }
+    },
+    {
+      "status": 200,
+      "model": "gemini-3.8-flash",
+      "usage": {
+        "promptTokenCount": 135,
+        "candidatesTokenCount": 11,
+        "totalTokenCount": 158,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 135
+          }
+        ],
+        "thoughtsTokenCount": 12,
+        "serviceTier": "standard"
+      }
+    }
+  ],
+  "sdk": [
+    {
+      "stopReason": "error",
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 0,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      "model": "gemini-3.8-flash"
+    }
+  ],
+  "harbor": "unverified",
+  "apiRoundTrip": true
+}

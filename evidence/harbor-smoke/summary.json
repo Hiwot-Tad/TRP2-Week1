@@ -1,0 +1,87 @@
+{
+  "benchmark_results": false,
+  "harbor_version": "0.28.0",
+  "attempts": [
+    {
+      "job": "trp2-smoke",
+      "reward": 0.0,
+      "exception": null,
+      "agent": {
+        "n_input_tokens": 4575,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 96,
+        "cost_usd": 0.0,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+          "pi_version": "1.10.0",
+          "receipt_file": "trp2-receipts.jsonl",
+          "plugin_sha256": "4c89ee1c6ace6a506fb6e0ea248d8236d0eef78cf01528e700bea154f7b0acd9",
+          "usage_records": 3,
+          "exit_code": 0,
+          "plugin_loaded": true
+        }
+      },
+      "artifact_hex": null
+    },
+    {
+      "job": "trp2-smoke-diagnostic",
+      "reward": 0.0,
+      "exception": "NonZeroAgentExitCodeError",
+      "agent": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+      },
+      "artifact_hex": null
+    },
+    {
+      "job": "trp2-smoke-diagnostic-2",
+      "reward": 0.0,
+      "exception": null,
+      "agent": {
+        "n_input_tokens": 4575,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 96,
+        "cost_usd": 0.0,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+          "pi_version": "1.10.0",
+          "receipt_file": "trp2-receipts.jsonl",
+          "plugin_sha256": "4c89ee1c6ace6a506fb6e0ea248d8236d0eef78cf01528e700bea154f7b0acd9",
+          "usage_records": 3,
+          "exit_code": 0,
+          "plugin_loaded": true
+        }
+      },
+      "artifact_hex": "68656c6c6f"
+    },
+    {
+      "job": "trp2-smoke-file-roundtrip",
+      "reward": 1.0,
+      "exception": null,
+      "agent": {
+        "n_input_tokens": 4584,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 93,
+        "cost_usd": 0.0,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+          "pi_version": "1.10.0",
+          "receipt_file": "trp2-receipts.jsonl",
+          "plugin_sha256": "4c89ee1c6ace6a506fb6e0ea248d8236d0eef78cf01528e700bea154f7b0acd9",
+          "usage_records": 3,
+          "exit_code": 0,
+          "plugin_loaded": true
+        }
+      },
+      "artifact_hex": "68656c6c6f"
+    }
+  ]
+}

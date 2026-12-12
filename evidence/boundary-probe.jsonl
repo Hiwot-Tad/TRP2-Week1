@@ -1,0 +1,11 @@
+{"type":"route","synthetic":true,"index":1,"reason":"user","provider":"openrouter","model":"~anthropic/claude-fable-latest"}
+{"type":"boundary_preview_verified","synthetic":true,"completedToolResultPresent":true,"pendingDraftIncluded":true,"pendingDraftNotYetCommitted":true,"pendingEntries":1}
+{"type":"summary_usage","synthetic":true,"provider":"openrouter","model":"~anthropic/claude-fable-latest","usage":{"input":100,"output":12,"cacheRead":0,"cacheWrite":0,"totalTokens":112,"cost":{"input":0.001,"output":0.002,"cacheRead":0,"cacheWrite":0,"total":0.003,"totalFromProvider":false}},"source":"synthetic summary stream result","actualProviderSpend":null}
+{"type":"boundary_compaction_returned","synthetic":true,"firstKeptEntryId":null,"continue":true}
+{"type":"entry_appended","synthetic":true,"entryType":"custom_message","id":"7108a642"}
+{"type":"entry_appended","synthetic":true,"entryType":"compaction","id":"ebbbcf8e"}
+{"type":"cache_reset","synthetic":true,"source":"virtual route ctx.sessionManager.getBranch","compactionId":"ebbbcf8e","observedLiveCache":false}
+{"type":"next_route_context_verified","synthetic":true,"oldToolCalls":0,"oldToolResults":0,"nativeSummaryPresent":true,"messageRoles":["system","user"]}
+{"type":"route","synthetic":true,"index":2,"reason":"continuation","provider":"google","model":"deep-research-max-preview-04-2026"}
+{"type":"continuation_transport_verified","synthetic":true,"provider":"google","model":"deep-research-max-preview-04-2026","oldToolCalls":0,"oldToolResults":0,"nativeSummaryPresent":true}
+{"type":"probe_pass","synthetic":true,"sdkVersion":"1.10.0","routes":2,"assistantCalls":2,"summaryCalls":1,"toolExecutions":1,"turnEnds":2,"assistantMessageEnds":2,"agentStarts":1,"agentEnds":1,"settled":1,"compactionEntryAppended":1,"sessionCompactEvents":0,"cacheResets":1,"extensionEntryEvents":0,"resetFromRouteBranch":true,"deduplicatedBranchObservation":true,"normalContinuation":true,"noOldToolHistoryInNextRequest":true,"nativeCompactionSummaryPresent":true,"limitation":"Synthetic transport and availability only; no live Gemini/signature compatibility or cache behavior demonstrated."}

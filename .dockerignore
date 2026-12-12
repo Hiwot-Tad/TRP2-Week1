@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!routed/
+!routed/*.mjs
+!routed/*.ts
+!routed/policy.json
