@@ -71,3 +71,7 @@ python scripts/summarize-results.py PATH-TO-MANIFEST --pricing pricing.json --js
 Configured effective prices are zero for the free NVIDIA route and user-declared Google free tier. They are NOT independently audited bills. Keep SDK/catalog totals, provider-reported totals and computed configured costs distinct. The 3x comparison uses the paid OpenRouter equivalent of Nemotron (0.05 input/0.16 output per million) against Google's 0.75/3.75 list rates. Do not claim monetary savings at actual zero prices.
 
 Other existing uncommitted changes under interim/ predate this final work. Do not delete or reset them. Raw jobs are ignored by Git, so a GitHub clone alone does not contain the local run state. Give Claude access to this local folder and terminal/Docker tools.
+
+## Latest savepoint update
+
+A machine-readable live snapshot is saved in evidence/handoff-latest-status.json. Read it together with the current runner attempts/manifest files: background jobs may have advanced after this snapshot. The preceding handoff was pushed as commit 055c83b; use git log -1 for the newest savepoint. The source remains frozen; no routing changes were made after official launch. Do not duplicate the active controller. Existing uncommitted interim files are preserved locally and were not reset or folded into the final implementation commit. All remaining source, documentation and current handoff files have been saved locally.

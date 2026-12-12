@@ -1,0 +1,26 @@
+{
+  "snapshot_utc": "2026-12-12T19:06:26.381447+00:00",
+  "run_tag": "week1-final-r2",
+  "head_before_save": "055c83bf484147fe4c863b734a1cba0cccc0b352",
+  "complete_benchmark": false,
+  "trial_results": [
+    {
+      "file": "jobs\\week1-final-r2-A-nesquena__hermes-webui-330_interface\\nesquena__hermes-webui-330_inter__a5uT6qh\\result.json",
+      "task": "swe-rebench/nesquena__hermes-webui-330_interface",
+      "configuration": null,
+      "exception_type": "RuntimeError",
+      "reward": null,
+      "agent_execution": null
+    },
+    {
+      "file": "jobs\\week1-final-r2-Best-nesquena__hermes-webui-330_interface\\nesquena__hermes-webui-330_inter__JnhhgsX\\result.json",
+      "task": "swe-rebench/nesquena__hermes-webui-330_interface",
+      "configuration": null,
+      "exception_type": "RuntimeError",
+      "reward": null,
+      "agent_execution": null
+    }
+  ],
+  "valid_solver_results": 0,
+  "benchmark_containers": []
+}
