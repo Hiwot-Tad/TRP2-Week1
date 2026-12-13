@@ -1,0 +1,30 @@
+"""Explain one saved decision without rerunning a model."""
+import argparse,json
+from pathlib import Path
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('trace',type=Path)
+p.add_argument('--sequence',type=int,required=True)
+a=p.parse_args()
+rows=[json.loads(x) for x in a.trace.read_text(encoding='utf-8-sig').splitlines() if x.strip()]
+found=[x for x in rows if x.get('sequence')==a.sequence]
+if len(found)!=1:raise SystemExit('Require one matching recorded sequence')
+r=found[0];d=r['decision'];selected=d.get('selected') or {};advice=d.get('advice') or {};usage=r.get('actualUsage')
+def known(x):return 'unknown' if x is None else str(x)
+print('Task:',r['task_id'],'| configuration:',r['configuration'],'| decision:',a.sequence)
+print('Purpose:',d.get('purpose','work'))
+if d.get('blocked'):print('Admission stopped:',d['blocked'])
+print('Selected:',selected.get('provider','none'),selected.get('model','none'),'| effort:',selected.get('effort','none'))
+print('Policy:',d.get('policyRule',d.get('blocked','unknown')),'| floor reasons:',', '.join(d.get('floorReasons',[])) or 'none','| cooldown:',d.get('cooling',False))
+print('Engine advice:',advice.get('reason','not available'),'| confidence:',known(advice.get('confidence')))
+previous=(d.get('engineInput') or {}).get('previous')
+stay=next((x for x in d.get('estimates',[]) if x.get('tier')==previous),None)
+print('Previous admitted tier:',known(previous))
+print('Stay estimate at SDK/catalog rates:',known(stay.get('usd') if stay else None))
+print('Chosen estimate at SDK/catalog rates:',known(selected.get('usd')))
+print('Chosen input size proxy:',known(selected.get('input')),'| reused proxy:',known(selected.get('reused')),'| maximum output reservation:',known(selected.get('output')))
+print('Policy cache TTL ms:',known(((d.get('engineInput') or {}).get('policy') or {}).get('cacheTtlMs')))
+print('Reported usage:',json.dumps({k:usage.get(k) for k in ['input','cacheRead','cacheWrite','output']} if usage else None))
+print('SDK amount:',known(usage.get('usd') if usage else None),'| provenance:',usage.get('costSource') if usage else 'unknown')
+print('Provider-reported amount:',known(r.get('providerActualUsd')))
+outcome=r.get('taskVerifierOutcome') or {};print('Verifier passed:',known(outcome.get('passed')),'| execution:',outcome.get('execution_status','unknown'))
+print('Estimates are not measured bills. Unknown responses are not zero usage.')
