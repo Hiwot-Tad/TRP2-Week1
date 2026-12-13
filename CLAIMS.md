@@ -23,3 +23,7 @@ The user describes Google access as free; billing has not been independently ver
 The code is original work for this project, not copied from a friend's implementation; this is project provenance reported by the author, not an independent plagiarism audit. Development tuning and availability probes are not held-out evaluation. [FAILURES](FAILURES.md) preserves negative evidence; [MEMO](MEMO.md) states the present recommendation.
 
 At final freeze, [pricing.json](pricing.json) declares effective zero prices with verifiedBilling=false. These are explicit free-route/account assumptions, separate from paid-list comparisons and provider-reported actuals. [PREDICTIONS.md](PREDICTIONS.md) preserves 0.30/0.10/0.45 and discloses that the original draft has no committed timestamp proving the earlier Wednesday cutoff. No backdated forecast claim is made.
+
+## Recovery evidence, 13 December
+
+The earlier no-completed-runs statement is superseded by the recovery results. B's ytmusicapi trial completed 71 calls and verification with reward 0; agent execution took 462.622 seconds and the whole trial 870.024 seconds. This establishes current NVIDIA baseline execution for that one task, not correctness. Best's first Hermes trial failed because its native handoff summary reached the 2,048-token cap. A's first Hermes trial failed after a Google 503. Both outcomes are retained. They do not support any deployment, savings or accuracy-improvement claim. Final exported evidence and the completed comparison will replace this interim status.
