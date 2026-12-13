@@ -22,3 +22,14 @@ test('a review summary cannot clear shell-work requirements',()=>{
  assert.equal(task.preview({models,messages:[]}).floor,0);task.finish();
  assert.equal(rows.filter(r=>r.type==='usage').length,2);
 });
+
+test('physical summary switch logs both stay and switch without admitting a lower tier',()=>{
+ const rows=[];const task=createTask({policy,engine:'threshold',emit:x=>rows.push(x)});task.requireReview();
+ task.route({models:[models[1]],comparisonModels:models,messages:[],pin:1,purpose:'handoff-summary'});
+ const record=rows.find(x=>x.type==='decision');
+ assert.deepEqual(record.estimates.map(x=>x.tier),[0,1]);
+ assert.equal(record.selected.tier,1);assert.equal(record.floor,1);
+ assert.deepEqual(record.engineInput.candidates.map(x=>x.tier),[1]);
+ assert.equal(record.selected.usd,record.estimates[1].usd);
+ assert.match(record.comparisonBasis,/Counterfactual/);task.finish();
+});

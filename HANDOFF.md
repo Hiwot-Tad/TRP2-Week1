@@ -1,3 +1,19 @@
+# ACTIVE final evaluation ? latest checkpoint
+
+Policy1.7.2 source freeze e378a6e. Controller is RUNNING under run tag week1-final-v172, serial, official snapshot jobs/task-cache/week1-final-r2. Do not launch duplicate controllers or change routed/adapter during it. Source hash1bb014d35294... recorded in jobs/runner-configs/week1-final-v172/plan.json. Keys remain outside repo at C:/Users/Hp/.config/trp2/runtime.env. Pi only inside Docker. Preserve unrelated interim changes and code-db/code-redis containers.
+
+This supersedes the rate-limit pause below: user supplied Flash-Lite quota500RPD/15RPM/250kTPM. Final pool NVIDIA Nemotron3.5Lightning and Google gemini-3.5-flash-lite. Policy40requests/task bounds Google A+Best at400dispatches; process-local14/65s and240kinput/65s pacing, serial cross-trial65s cooldown. Native Pi work retries2, separate physicalattempt records, one ledger (real offline SDK probe passed). Summary modelreviewtier1, native text serialization,8192?16384 lengthretry, shared90sdeadline. Both stay/switch estimates now logged on summary switches. Error attempts do not advance cooldown; unknown usage makes pinned-A counterfactual null.
+
+First15matrix policy1.4.1 archived evaluations/frozen-v1 with exact source: A0/5 B1/5 Best0/5; Bfusesocpassedtests despite timeout. Another policy1.7.0 BestHermes preflight ended503; controller was stopped and thattrial preserved evaluations/preflight-v170. No earlierfailures are discarded. Current1.7.2 frozen before all15newoutcomes. No heldout instructions/solutions read to tune repairs.
+
+Tests46Node(primary explicit filenames) and61Python pass. Currentpool Docker smoke4calls1switch1cache resetanswer42passed. Offline realPi retryprobe2attempts1ledger1receiptunknownerrorusagepassed. Adapter0.1.3 nowcapturesjournals infinally andpreservesoriginalexceptions, nulltotalsforpartial/unknown.
+
+Next: monitor jobs/runner-configs/week1-final-v172/attempts.json and per-trialresults; wait all15. Controller manifest excludesexceptions, so use scripts/inventory-attempts.py onplan to buildcountedmanifest includingallfirsttrials. Export with scripts/export-runs.py --allow-incomplete-evidence --write to ROOT runs/traces (currentlyabsent). Buildportable runs/manifest.json. scripts/report-evaluation.py generates RESULTS/accounting evenwithhonestnullgaps; scripts/audit-usage.py providesknown-response subsetindependently; audit-estimates.py quantifiesestimates. Preserve allverifier outcomes includingreward1withexception. Do notrerunforbetter score.
+
+Then finalize PREDICTIONS outcome correspondence and Brier withouteditingPRED (scripts/score-predictions.py), FAILURES/CLAIMS/KNOWN_GAPS/MEMO. Verifyexporthashes, scansecrets, freshclonetests, commit/push. Archivepricing forfirsteval is evaluations/frozen-v1/pricing.json. .gitattributes disablesevidencebyteconversion. Source anddocs readybutrootRESULTS currentlypending. Latest pushedmain may aada072; currentlocal e378a6e notyetpushed. Noautogradesubmission or paidaccessauthorized.
+
+--- Historical handoff ---
+
 # Latest continuation checkpoint ? 13 December 2026
 
 User reports reaching a rate limit. New inference has been paused. A question is pending: Codex/ChatGPT usage, Google quota, or NVIDIA/OpenRouter? Also pending: project RPD limit for gemini-3.5-flash-lite. Do not start more calls until the user clarifies. Never request key values in chat.
