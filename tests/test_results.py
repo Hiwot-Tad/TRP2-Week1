@@ -500,6 +500,14 @@ class ResultsTests(unittest.TestCase):
         result["verifier_result"]["rewards"]["reward"] = 0
         return result, records
 
+    def test_actual_router_string_reasons_are_non_dispatched(self):
+        blocked = MODULE["blocked_decision"]
+        for reason in ("request-limit", "budget", "floor-or-unavailable", "invalid-engine-choice", "invalid-summary-route", "routing-state-unavailable"):
+            self.assertTrue(blocked({"blocked": reason}))
+            self.assertFalse(blocked({"blocked": reason, "dispatched": True}))
+            self.assertFalse(blocked({"blocked": reason, "selected": {"model": "actual"}}))
+        self.assertFalse(blocked({"blocked": "unknown-contract-value"}))
+
     def test_blocked_decision_has_no_usage_and_reward_zero_counts(self):
         result, records = self.blocked_fixture()
         report = self.analyze(result, records, "Best")

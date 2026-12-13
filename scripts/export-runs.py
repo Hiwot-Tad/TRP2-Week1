@@ -197,7 +197,7 @@ def trial(directory, task, config):
         blocked = ACCOUNTING["blocked_decision"](decision)
         if not blocked:
             require(isinstance(decision.get("selected"), dict) and not decision.get("blocked") and decision.get("dispatched") is not False, "uncompleted/blocked decision")
-        if config == "Best":
+        if config == "Best" and not blocked:
             require(all(key in decision for key in ("engineInput", "advice", "policyRule", "estimates")), "missing original engine/advice/rule/estimates")
             require(isinstance(decision["estimates"], list) and decision["estimates"], "missing estimates")
         usage = by_sequence.get(decision["sequence"])

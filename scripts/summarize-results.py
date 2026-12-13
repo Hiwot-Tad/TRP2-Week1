@@ -189,7 +189,10 @@ def phase_duration(result, require):
 
 
 def blocked_decision(decision):
-    return decision.get("blocked") is True and decision.get("selected") is None and decision.get("dispatched") is not True
+    reason = decision.get("blocked")
+    explicit = reason is True or isinstance(reason, str) and reason in {
+        "request-limit", "budget", "floor-or-unavailable", "invalid-engine-choice", "invalid-summary-route", "routing-state-unavailable"}
+    return explicit and decision.get("selected") is None and decision.get("dispatched") is not True
 
 
 SUMMARY_FAILURE = "native-provider-handoff-summary-failed"
