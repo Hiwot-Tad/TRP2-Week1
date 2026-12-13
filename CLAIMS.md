@@ -18,3 +18,5 @@ Current policy1.7.2 is a disclosed engineering revision after the first evaluati
 The46router/quota tests and61Python tests passed before the final matrix. No current-revision benchmark savings, pass-rate advantage or deployment-readiness claim is made while it runs. The counterfactual pinned-A receipt is an estimate on routed work, not an executed baseline. Missing usage can make it null. Root RESULTS.md will identify all final observations and limitations.
 
 The source is original project work using credited Pi/Harbor APIs, not copied reference results. Predictions remain unchanged from their pre-held-out commit; no earlier Wednesday timestamp is asserted. Every failure and known limit must remain visible in FAILURES.md and KNOWN_GAPS.md.
+
+Current regression artifacts record 46 offline Linux Node tests and 63 Python tests. The extra two accounting cases preserve measured policy stops and keep unsettled attempts unknown; they do not change evaluated routing behavior. Engine catalog-price ranking is not a claim of optimizing actual free-account spend.

@@ -1,6 +1,6 @@
 # TRP2 Routed Harness
 
-Pi 1.10.0 / Harbor 0.28.0 harness with a pinned baseline observer, per-request routing, metered native provider handoffs, and evidence accounting. The installer pins Node 24.24.0; the standalone Dockerfile uses the Node 24 image line. The Harbor adapter is 0.1.3.
+Pi 1.10.0 (`@earendil-works/pi-coding-agent`) / Harbor 0.28.0 harness with a pinned baseline observer, per-request routing, metered native provider handoffs, and evidence accounting. The installer pins Node 24.24.0; the standalone Dockerfile uses the Node 24 image line. The Harbor adapter is 0.1.3.
 
 Policy [1.7.2](routed/policy.json) uses direct NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b` for economy and Google `gemini-3.5-flash-lite` for review. A pins Google, B pins NVIDIA, and Best routes between them. Live calls require `GEMINI_API_KEY` and/or `NVIDIA_API_KEY` in an external environment file. Historical OpenRouter probes do not establish current NVIDIA switching behavior.
 
@@ -54,3 +54,5 @@ Original project code is in `routed/`, `trp2_harbor.py`, `scripts/` and `tests/`
 The implementation imports and invokes Pi's published SDK and native summary helper; those upstream implementations are not claimed as original work. Pi is maintained at https://github.com/earendil-works/pi. Harbor provides isolated benchmark execution and verification (https://github.com/laude-institute/harbor). Official SWE-rebench task packages and tests are external benchmark material, not authored here. The pinned installer manifests retain upstream dependency/license metadata. No third-party router was forked.
 
 For a portable host command once Harbor is installed, run `python scripts/run-harbor.py --configuration All --env-file <absolute-external-env-file> --execute --parallel 1`. The personal Windows Python path above is this machine's existing Harbor environment. To inspect progress without inference: `python scripts/evaluation-status.py --run-tag week1-final-v172`. To export all first outcomes after completion: `python scripts/finalize-evaluation.py --run-tag week1-final-v172 --write`, then review the report and run the credential audit before committing.
+
+The Harbor adapter import path is `trp2_harbor:RoutedAgent`, version 0.1.3. Current regression evidence is 46 offline Linux Node tests and 63 Python accounting/adapter tests. Two accounting regressions were added after evaluation started; the runtime source remains unchanged from e378a6e.
