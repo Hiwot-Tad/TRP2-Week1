@@ -69,11 +69,11 @@ def pricing_fixture(rates=None):
 
 
 class ResultsTests(unittest.TestCase):
-    def analyze(self, result=None, records=None, configuration="A", pricing=None):
+    def analyze(self, result=None, records=None, configuration="A", pricing=None, allow_incomplete_evidence=False):
         base_result, base_records = fixture(configuration=configuration)
         files = evidence_text(result if result is not None else base_result, records if records is not None else base_records)
         with patch.object(Path, "read_text", lambda path, **kwargs: files[path.name]), patch.object(Path, "read_bytes", lambda path: files[path.name].encode()):
-            return ANALYZE(Path("synthetic-trial"), "synthetic-task", configuration, pricing)
+            return ANALYZE(Path("synthetic-trial"), "synthetic-task", configuration, pricing, allow_incomplete_evidence)
 
     def test_configured_zero_rates_complete_without_provider_money(self):
         result, records = modern_fixture("catalog")
@@ -601,10 +601,171 @@ class ResultsTests(unittest.TestCase):
             return data, {"path": str(directory / name), "sha256": exporter["sha"](data)}
         with patch.object(Path, "read_bytes", read_bytes), patch.object(Path, "exists", return_value=False), patch.object(Path, "is_symlink", return_value=False), patch.dict(exporter["prepare"].__globals__, read_evidence=read_evidence):
             planned, report = exporter["prepare"]((ROOT / "manifest.json").resolve(), (ROOT / "synthetic-export").resolve())
+            snapshots, snapshot_report = exporter["prepare"]((ROOT / "manifest.json").resolve(), (ROOT / "synthetic-export").resolve(), True)
+            self.assertEqual(snapshot_report["pairs"], 15)
+            self.assertEqual(snapshot_report["failed_verifier_pairs"], 15)
+            self.assertFalse(snapshot_report["evidence_complete"])
+            snapshot_index = json.loads(snapshots[Path("runs/export-index.json")])
+            self.assertEqual(snapshot_index["status"], "preserved-incomplete-evidence")
+            self.assertEqual(len([p for p in snapshots if p.name == "evidence-snapshot.json"]), 15)
         self.assertEqual(report["status"], "validated", report)
         self.assertEqual(report["pairs"], 15)
         self.assertEqual(report["failed_verifier_pairs"], 15)
         self.assertEqual(len([p for p in planned if p.parts[0] == "traces"]), 5)
+
+    def summary_failure_fixture(self):
+        result, records = fixture(configuration="Best")
+        decision, usage = copy.deepcopy(records[1:3])
+        decision.update(sequence=2, purpose="handoff-summary", reason="native-provider-handoff-summary")
+        decision["selected"]["output"] = 2048
+        usage.update(sequence=2, stopReason="length", output=2048, totalTokens=2148)
+        for d in (records[1], decision):
+            d.update(engineInput={}, advice={}, policyRule="synthetic", estimates=[{}])
+        records[3:3] = [decision, usage, {"type": "task_error", "id": "synthetic-session", "reason": MODULE["SUMMARY_FAILURE"]}]
+        records[-1].update(completed=2, successful=2, decisions=2, actualUsd=2, failure=MODULE["SUMMARY_FAILURE"])
+        result["agent_result"].update(n_input_tokens=200, n_cache_tokens=60, n_output_tokens=2058, cost_usd=2)
+        result["agent_result"]["metadata"].update(exit_code=1, usage_records=2)
+        result["exception_info"] = {"exception_type": "RuntimeError", "exception_message": "Routed Pi exited with status 1"}
+        result["verifier_result"]["rewards"]["reward"] = 0
+        return result, records
+
+    def test_metered_plugin_summary_failure_counts_and_keeps_costs(self):
+        result, records = self.summary_failure_fixture()
+        report = self.analyze(result, records, "Best", pricing_fixture())
+        self.assertTrue(report["complete"], report["errors"])
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["execution_status"], "failed")
+        self.assertEqual(report["execution_exit_code"], 1)
+        self.assertEqual(report["execution_failure_reason"], MODULE["SUMMARY_FAILURE"])
+        self.assertTrue(report["retained_agent_runtime_failure"])
+        self.assertEqual(report["calls"], 2)
+        self.assertEqual(report["handoff_summary_calls"], 1)
+        self.assertEqual(report["total_cost_usd_actual"], 2)
+        self.assertEqual(report["tokens"]["output"], 2058)
+        self.assertEqual(report["total_cost_usd_computed_effective"], 0)
+        combined = MODULE["figures"]([self.analyze(), report])
+        self.assertEqual((combined["passes"], combined["total"], combined["calls"]), (1, 2, 3))
+        self.assertEqual(combined["cost_per_passed_usd_actual"], 3)
+        files, trace, info, _ = self.export_fixture(result, records, "Best")
+        self.assertFalse(info["passed"])
+        self.assertEqual(info["execution_status"], "failed")
+        self.assertEqual(len(trace), 2)
+        self.assertEqual(sum(r["providerActualUsd"] for r in trace), 2)
+        self.assertEqual(json.loads(files["result.json"])["exception_info"], result["exception_info"])
+
+    def test_summary_failure_exception_does_not_admit_other_failures(self):
+        for change in ("reward", "unknown", "provider", "cap", "purpose", "reason", "exit", "exception", "tokens", "missing", "order"):
+            with self.subTest(change=change):
+                result, records = self.summary_failure_fixture()
+                if change == "reward": result["verifier_result"]["rewards"]["reward"] = 1
+                elif change == "unknown": records[-1]["unknownUsage"] = 1
+                elif change == "provider": records[4].update(measured=False, stopReason="error")
+                elif change == "cap": records[4]["output"] = 20
+                elif change == "purpose": records[3]["purpose"] = "work"
+                elif change == "reason": records[5]["reason"] = "provider-failed"
+                elif change == "exit": result["agent_result"]["metadata"]["exit_code"] = 2
+                elif change == "exception": result["exception_info"]["exception_type"] = "SetupError"
+                elif change == "tokens": result["agent_result"]["n_input_tokens"] = 0
+                elif change == "missing": records.pop(4)
+                else: records[4], records[5] = records[5], records[4]
+                self.assertFalse(self.analyze(result, records, "Best", pricing_fixture())["complete"])
+                with self.assertRaises(ValueError): self.export_fixture(result, records, "Best")
+
+    def provider_failure_fixture(self):
+        result, records = fixture()
+        decision, usage = copy.deepcopy(records[1:3])
+        decision["sequence"] = usage["sequence"] = 2
+        usage.update(measured=False, stopReason="error", usd=0, costSource="unknown", costFromProvider=None,
+                     **{k: 0 for k in (*MODULE["TOKENS"], "totalTokens")})
+        usage["normalizedCost"] = {k: 0 for k in MODULE["TOKENS"]}
+        usage.pop("costBucketsSource")
+        records[3:3] = [decision, usage]
+        records[-1].update(completed=2, decisions=2, unknownUsage=1)
+        result["agent_result"]["metadata"].update(exit_code=1, usage_records=2)
+        result["verifier_result"]["rewards"]["reward"] = 0
+        result["exception_info"] = {"exception_type": "RuntimeError", "exception_message": "Routed Pi exited with status 1"}
+        return result, records
+
+    def test_provider_zero_placeholders_stay_unknown_in_snapshot_summary(self):
+        result, records = self.provider_failure_fixture()
+        strict = self.analyze(result, records, pricing=pricing_fixture())
+        self.assertFalse(strict["complete"])
+        self.assertIsNone(strict["passed"])
+        report = self.analyze(result, records, pricing=pricing_fixture(), allow_incomplete_evidence=True)
+        self.assertFalse(report["complete"])
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["total"], 1)
+        self.assertEqual(report["passes"], 0)
+        self.assertEqual(report["evidence_mode"], "incomplete-evidence-snapshot")
+        self.assertEqual(report["execution_status"], "failed")
+        self.assertEqual(report["unknown_usage_records"], 1)
+        self.assertTrue(all(v is None for v in report["tokens"].values()))
+        self.assertIsNone(report["total_cost_usd_computed_effective"])
+        self.assertIsNone(report["total_cost_usd_actual"])
+        self.assertIsNone(report["normalized_usd"])
+
+    def test_snapshot_exports_failed_provider_and_preserves_raw_journal(self):
+        exporter = runpy.run_path(str(ROOT / "scripts" / "export-runs.py"))
+        result, records = self.provider_failure_fixture()
+        raw = {"result.json": json.dumps(result).encode(), "agent/trp2-receipts.jsonl": "\n".join(json.dumps(r) for r in records).encode()}
+        def read(directory, name):
+            self.assertIn(name, raw)
+            data = raw[name]
+            return data, {"path": str(directory / name), "sha256": exporter["sha"](data)}
+        with patch.dict(exporter["snapshot_trial"].__globals__, read_evidence=read):
+            files, trace, info, _ = exporter["snapshot_trial"](Path("synthetic-trial"), "synthetic-task", "A")
+        self.assertFalse(info["passed"])
+        self.assertFalse(info["evidence_complete"])
+        self.assertEqual(info["unknown_usage_records"], 1)
+        self.assertTrue(trace[-1]["dispatched"])
+        self.assertIsNone(trace[-1]["actualUsage"]["input"])
+        self.assertIsNone(trace[-1]["actualUsage"]["usd"])
+        self.assertIsNone(info["total_cost_usd_actual"])
+        saved = [json.loads(line) for line in files["agent/trp2-receipts.jsonl"].splitlines()]
+        self.assertEqual(saved[-2]["input"], 0)
+        self.assertFalse(saved[-2]["measured"])
+        self.assertIn("evidence-snapshot.json", files)
+        derived = [json.loads(line) for line in files["evidence-usage.jsonl"].splitlines()]
+        self.assertIsNone(derived[-1]["actualUsage"]["usd"])
+
+    def test_snapshot_missing_journal_has_no_invented_usage_or_outcome(self):
+        exporter = runpy.run_path(str(ROOT / "scripts" / "export-runs.py"))
+        result, _ = fixture()
+        result.update(agent_result=None, verifier_result=None, reward_valid=False,
+                      exception_info={"exception_type": "SetupError", "exception_message": "setup failed"})
+        def read(directory, name):
+            if name != "result.json": raise FileNotFoundError(name)
+            data = json.dumps(result).encode()
+            return data, {"path": str(directory / name), "sha256": exporter["sha"](data)}
+        with patch.dict(exporter["snapshot_trial"].__globals__, read_evidence=read):
+            files, trace, info, journal_hash = exporter["snapshot_trial"](Path("synthetic-trial"), "synthetic-task", "A")
+        self.assertEqual(trace, [])
+        self.assertIsNone(info["passed"])
+        self.assertIsNone(info["total_tokens"])
+        self.assertIsNone(journal_hash)
+        self.assertIsNone(info["usage_records"])
+        self.assertIsNone(info["unknown_usage_records"])
+        self.assertEqual(info["execution_status"], "failed")
+        self.assertNotIn("agent/trp2-receipts.jsonl", files)
+
+    def test_snapshot_summary_cli_preserves_all_fifteen_outcomes_but_exits_incomplete(self):
+        _, files = self.build_manifest()
+        result_path = next(p for p in files if p.endswith("result.json"))
+        result = json.loads(files[result_path])
+        result["verifier_result"]["rewards"]["reward"] = 0
+        result["agent_result"]["metadata"]["exit_code"] = 1
+        result["exception_info"] = {"exception_type": "RuntimeError", "exception_message": "Routed Pi exited with status 1"}
+        files[result_path] = json.dumps(result)
+        readers = self.mocked_reads(files)
+        with readers[0], readers[1], patch("sys.stdout", new_callable=io.StringIO) as stdout, patch.object(Path, "write_text") as write:
+            status = MAIN([str(ROOT / "manifest.json"), "--allow-incomplete-evidence", "--validate-only"])
+            report = json.loads(stdout.getvalue())
+            self.assertEqual(status, 1)
+            self.assertFalse(report["complete"])
+            self.assertEqual(report["evidence_mode"], "incomplete-evidence-snapshot")
+            self.assertEqual(report["loaded_pairs"], 15)
+            self.assertEqual(sum(t["passed"] is False for t in report["trials"]), 1)
+            write.assert_not_called()
 
     def build_manifest(self):
         ids = MODULE["official_ids"]()

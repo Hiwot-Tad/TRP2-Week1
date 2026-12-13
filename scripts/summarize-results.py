@@ -47,8 +47,8 @@ NOTES = {
     "sources": "Trial result.json and agent/trp2-receipts.jsonl; job result.json is not a trial.",
     "configurations": "Manifest configuration must match agent_result.metadata.configuration. A/B additionally require task_start.configuration, observer_loaded=true, plugin_loaded=false. Best requires plugin_loaded=true. Any other receipt configuration declarations must agree. Labels do not certify policy equivalence.",
     "calls": "Every usage record is counted, including decision.purpose=handoff-summary; costs, tokens and elapsed medians include summaries. entry_appended/cache_reset journal events are not inference calls.",
-    "execution_failures": "Any task_error event or non-null task_receipt.failure rejects evidence, even if Harbor reward is present.",
-    "pass": "Valid single-step verifier rewards.reward == 1; 0 is a failed task. Exceptions invalidate evidence.",
+    "execution_failures": "Setup/provider failures and unknown usage reject evidence. The specifically recognized, fully metered native handoff summary token-cap failure with verifier reward 0 is retained as a failed task; completeness describes evidence, not agent success.",
+    "pass": "Valid single-step verifier rewards.reward == 1; 0 is a failed task. Exceptions invalidate evidence except the narrowly recognized, metered plugin summary failure.",
     "tokens": "Receipt input excludes cacheRead/cacheWrite; Harbor n_input_tokens includes both.",
     "cost": "USD; provider actual and catalog estimate stay separate. Reservations/chargedUsd are not actual costs.",
     "buckets": "Actual buckets require explicit costBucketsUsd and costBucketsSource=provider, summing to provider usd. Pi normalizedCost and unprovenanced legacy costBucketsUsd are estimates only, even with totalFromProvider=true.",
@@ -192,7 +192,69 @@ def blocked_decision(decision):
     return decision.get("blocked") is True and decision.get("selected") is None and decision.get("dispatched") is not True
 
 
-def analyze_trial(directory, task_id, configuration, pricing=None):
+SUMMARY_FAILURE = "native-provider-handoff-summary-failed"
+
+
+def retained_summary_failure(result, records, configuration):
+    """Recognize only the observed scored plugin failure; all normal audits still apply."""
+    metadata = (result.get("agent_result") or {}).get("metadata") or {}
+    exception = result.get("exception_info") or {}
+    reward = ((result.get("verifier_result") or {}).get("rewards") or {}).get("reward")
+    if not (configuration == "Best" and metadata.get("configuration") == "Best"
+            and metadata.get("plugin_loaded") is True
+            and type(metadata.get("exit_code")) is int and metadata["exit_code"] == 1
+            and exception.get("exception_type") == "RuntimeError"
+            and exception.get("exception_message") == "Routed Pi exited with status 1"
+            and result.get("reward_valid") is True and type(reward) in (int, float) and reward == 0):
+        return False
+    endings = [r for r in records if r.get("type") == "task_receipt"]
+    failures = [r for r in records if r.get("type") == "task_error"]
+    calls = [r for r in records if r.get("type") == "usage"]
+    decisions = [r for r in records if r.get("type") == "decision"]
+    if not (len(endings) == len(failures) == 1 and len(calls) >= 2 and decisions
+            and records[-1] is endings[0] and endings[0].get("failure") == SUMMARY_FAILURE
+            and type(endings[0].get("unknownUsage")) is int and endings[0]["unknownUsage"] == 0
+            and failures[0].get("reason") == SUMMARY_FAILURE
+            and records.index(calls[-1]) < records.index(failures[0]) < len(records) - 1
+            and decisions[-1].get("purpose") == "handoff-summary"
+            and decisions[-1].get("reason") == "native-provider-handoff-summary"
+            and decisions[-1].get("sequence") == calls[-1].get("sequence")
+            and (decisions[-1].get("selected") or {}).get("output") == 2048
+            and calls[-1].get("stopReason") == "length" and calls[-1].get("output") == 2048):
+        return False
+    return all(c.get("measured") is True and c.get("modelMatches") is True
+               and c.get("stopReason") in ("stop", "toolUse", "length")
+               and all(integer(c.get(k)) for k in (*TOKENS, "totalTokens"))
+               and number(c.get("usd")) and number(c.get("elapsedMs"))
+               and c.get("costSource") in ("provider", "catalog") for c in calls) and not any(
+        r.get("type") in ("usage_missing", "error", "exception", "provider_error")
+        or r.get("exception") or r.get("error") for r in records)
+
+
+def execution_fields(result, records, retained):
+    metadata = (result.get("agent_result") or {}).get("metadata") or {}
+    reasons = [r.get("reason") for r in records if r.get("type") == "task_error"]
+    failure = next((r.get("failure") for r in records if r.get("type") == "task_receipt" and r.get("failure") is not None), None)
+    failed = bool(result.get("exception_info")) or bool(reasons) or failure is not None or metadata.get("exit_code") not in (0, None)
+    return {"execution_status": "failed" if failed else "succeeded" if type(metadata.get("exit_code")) is int and metadata["exit_code"] == 0 else "unknown",
+            "execution_exit_code": metadata.get("exit_code"),
+            "execution_failure_reason": SUMMARY_FAILURE if retained else failure if failure is not None else reasons[0] if reasons else (result.get("exception_info") or {}).get("exception_message"),
+            "retained_agent_runtime_failure": retained}
+
+
+def accounting_usage(call):
+    """A provider error's zero placeholders are not measured usage."""
+    known_tokens = (call.get("modelMatches") is True and call.get("stopReason") in ("stop", "length", "toolUse")
+                    and all(integer(call.get(k)) for k in (*TOKENS, "totalTokens")))
+    if call.get("measured") is True and known_tokens or known_tokens and call.get("usd") is None:
+        return dict(call)
+    return {**call, **{k: None for k in (*TOKENS, "totalTokens", "usd")},
+            "normalizedCost": {k: None for k in TOKENS},
+            "costBucketsUsd": {k: None for k in TOKENS},
+            "evidence_issue": "Unmeasured/failed provider response; recorded zero placeholders are unknown, not measured zero."}
+
+
+def analyze_trial(directory, task_id, configuration, pricing=None, allow_incomplete_evidence=False):
     errors = []
     warnings = []
 
@@ -205,13 +267,20 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
     result = load_json(result_path)
     if not isinstance(result, dict):
         raise ValueError("trial result must be an object")
-    records = [parse_json(line) for line in receipts_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    try:
+        records = [parse_json(line) for line in receipts_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    except FileNotFoundError:
+        if not allow_incomplete_evidence:
+            raise
+        records = []
+        errors.append("missing receipt journal")
     if not all(isinstance(r, dict) for r in records):
         raise ValueError("receipt lines must be objects")
     require(result.get("schema_version", 1) == 1, "unsupported Harbor result schema")
     require(matches_task_name(result.get("task_name"), task_id), "trial task_name differs from manifest official ID")
     require(isinstance(result.get("id"), str) and bool(result["id"]), "missing trial id")
-    require(not result.get("exception_info"), "trial execution exception")
+    retained_failure = retained_summary_failure(result, records, configuration)
+    require(not result.get("exception_info") or retained_failure, "trial execution exception")
     require(not result.get("step_results"), "multi-step evidence unsupported")
     reward = (result.get("verifier_result") or {}).get("rewards", {}).get("reward")
     valid_reward = result.get("reward_valid") is True and type(reward) in (int, float) and reward in (0, 1)
@@ -228,7 +297,7 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
     agent_duration = phase_duration(result, require)
     agent = result.get("agent_result") or {}
     metadata = agent.get("metadata") or {}
-    require(metadata.get("exit_code") == 0 and type(metadata.get("exit_code")) is int, "missing/nonzero agent exit_code")
+    require(retained_failure or metadata.get("exit_code") == 0 and type(metadata.get("exit_code")) is int, "missing/nonzero agent exit_code")
     require(configuration in CONFIGS, "unknown manifest configuration")
     require(metadata.get("configuration") == configuration, "metadata.configuration missing or differs from manifest")
     if configuration == "Best":
@@ -250,7 +319,7 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
     receipt_ids = {r.get("id") for r in records}
     require(len(receipt_ids) == 1 and all(isinstance(v, str) and v for v in receipt_ids), "inconsistent/missing receipt session ID")
     task_failed = any(r.get("type") == "task_error" or r.get("type") == "task_receipt" and r.get("failure") is not None for r in records)
-    require(not task_failed, "task_error event or non-null task_receipt.failure")
+    require(not task_failed or retained_failure, "task_error event or non-null task_receipt.failure")
     require(not any(r.get("type") in ("usage_missing", "error", "exception", "provider_error") or r.get("exception") or r.get("error") for r in records), "provider exception or missing usage event")
     require(bool(calls), "no usage records")
     admitted = [d for d in decisions if not blocked_decision(d)]
@@ -301,6 +370,7 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
             require(valid_cost_buckets(buckets), "invalid provider-reported cost buckets")
             if valid_cost_buckets(buckets):
                 require(source == "provider" and close(math.fsum(buckets.values()), call.get("usd")), "provider cost buckets do not reconcile with provider usage.usd")
+    calls = [accounting_usage(c) for c in calls]
     ending = endings[0] if len(endings) == 1 else {}
     require(type(ending.get("unknownUsage")) is int and ending["unknownUsage"] == monetary_only_unknown, "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing")
     if monetary_only_unknown:
@@ -347,18 +417,23 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
     pinned = [r[k] for r in records for k in ("pinnedACounterfactualUsd", "pinnedAUsd") if r.get(k) is not None]
     if pinned:
         require(len(pinned) == 1 and number(pinned[0]), "pinnedAUsd must be one finite counterfactual estimate per trial")
+    if retained_failure:
+        warnings.append("Fully metered plugin handoff summary hit its token cap; agent execution failed and verifier reward 0 counts as a failed task.")
     report = {
+        **execution_fields(result, records, retained_failure),
         "task_id": task_id, "configuration": configuration, "trial_directory": str(directory),
         "trial_id": result.get("id"), "receipt_id": next(iter(receipt_ids)) if len(receipt_ids) == 1 else None,
         "configuration_evidence": {"metadata_configuration": metadata.get("configuration"),
                                    "task_start_configuration": starts[0].get("configuration") if len(starts) == 1 else None,
                                    "plugin_loaded": metadata.get("plugin_loaded"), "observer_loaded": metadata.get("observer_loaded")},
-        "sources": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (result_path, receipts_path)},
-        "passed": reward == 1 if valid_reward and not result.get("exception_info") and not task_failed else None,
+        "sources": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (result_path, receipts_path) if p == result_path or records},
+        "passed": reward == 1 if allow_incomplete_evidence and valid_reward else False if retained_failure else reward == 1 if valid_reward and not result.get("exception_info") and not task_failed else None,
+        "evidence_mode": "incomplete-evidence-snapshot" if allow_incomplete_evidence else "strict",
+        "unknown_usage_records": sum(c.get("evidence_issue") is not None for c in calls) if records else None,
         "walltime_seconds": walltime, "agent_execution_seconds": agent_duration,
-        "calls": len(calls), "dispatched_calls": len(calls),
-        "blocked_decisions": sum(blocked_decision(d) for d in decisions), "tokens": tokens,
-        "handoff_summary_calls": sum(purposes.get(c.get("sequence")) == "handoff-summary" for c in calls),
+        "calls": len(calls) if records else None, "dispatched_calls": len(calls) if records else None,
+        "blocked_decisions": sum(blocked_decision(d) for d in decisions) if records else None, "tokens": tokens,
+        "handoff_summary_calls": sum(purposes.get(c.get("sequence")) == "handoff-summary" for c in calls) if records else None,
         "total_cost_usd_actual": actual, "cost_buckets_usd_actual": buckets,
         "cost_basis": EFFECTIVE_BASIS if pricing is not None else "provider-reported actuals required; no configured pricing",
         "cost_buckets_usd_computed_effective": computed["effective"],
@@ -368,7 +443,7 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
         "provider_reported_usd_known_subtotal": known_sum(c.get("usd") for c in calls if c.get("costSource") == "provider"),
         "catalog_estimate_usd_known_subtotal": known_sum(c.get("usd") for c in calls if c.get("costSource") == "catalog"),
         "call_elapsed_ms": [c.get("elapsedMs") for c in calls],
-        "switchcount": switches, "provider_model_switches": switches, "effort_changes": effort_changes,
+        "switchcount": switches if records else None, "provider_model_switches": switches if records else None, "effort_changes": effort_changes if records else None,
         "pinnedA_counterfactual_estimate_usd": pinned[0] if len(pinned) == 1 and number(pinned[0]) else None,
         "errors": sorted(set(errors)), "warnings": warnings, "complete": not errors,
     }
@@ -387,8 +462,8 @@ def figures(trials):
     denominator = known_sum(tokens[k] for k in TOKENS[:3])
     computed = {basis: {k: known_sum(t["cost_buckets_usd_computed_" + basis][k] for t in trials) for k in TOKENS} for basis in ("effective", "list")}
     result = {"passes": passes, "total": len(trials), "total_cost_usd_actual": total,
-            "calls": sum(t["calls"] for t in trials),
-            "handoff_summary_calls": sum(t["handoff_summary_calls"] for t in trials),
+            "calls": known_sum(t["calls"] for t in trials),
+            "handoff_summary_calls": known_sum(t["handoff_summary_calls"] for t in trials),
             "normalized_usd": normalized_usd, "normalized_cost_buckets_usd_estimate": normalized,
             "normalized_usd_per_passed": normalized_usd / passes if passes and normalized_usd is not None else None,
             "normalized_buckets_usd_per_passed_estimate": {k: v / passes if passes and v is not None else None for k, v in normalized.items()},
@@ -402,13 +477,13 @@ def figures(trials):
             "output_cost_usd_actual": buckets["output"],
             "cache_hit_rate": tokens["cacheRead"] / denominator if denominator else None,
             "median_call_elapsed_ms": statistics.median(elapsed) if elapsed and all(number(v) for v in elapsed) else None,
-            "switchcount": sum(t["switchcount"] for t in trials),
-            "provider_model_switches": sum(t["provider_model_switches"] for t in trials),
-            "effort_changes": sum(t["effort_changes"] for t in trials),
+            "switchcount": known_sum(t["switchcount"] for t in trials),
+            "provider_model_switches": known_sum(t["provider_model_switches"] for t in trials),
+            "effort_changes": known_sum(t["effort_changes"] for t in trials),
             "per_task_walltime_seconds": {t["task_id"]: t["walltime_seconds"] for t in trials},
             "per_task_agent_execution_seconds": {t["task_id"]: t["agent_execution_seconds"] for t in trials},
-            "dispatched_calls": sum(t["dispatched_calls"] for t in trials),
-            "blocked_decisions": sum(t["blocked_decisions"] for t in trials)}
+            "dispatched_calls": known_sum(t["dispatched_calls"] for t in trials),
+            "blocked_decisions": known_sum(t["blocked_decisions"] for t in trials)}
     for basis, values in computed.items():
         suffix = "_usd_computed_" + basis
         computed_total = known_sum(values.values())
@@ -423,7 +498,7 @@ def figures(trials):
     return result
 
 
-def summarize(manifest_path, pricing_path=None):
+def summarize(manifest_path, pricing_path=None, allow_incomplete_evidence=False):
     ids = official_ids()
     pricing = validate_pricing(load_json(pricing_path)) if pricing_path is not None else None
     manifest = load_json(manifest_path)
@@ -445,8 +520,8 @@ def summarize(manifest_path, pricing_path=None):
                 if directory in seen_paths:
                     raise ValueError("duplicate counted pair: reused trial directory")
                 seen_paths.add(directory)
-                trial = analyze_trial(directory, task, configuration, pricing)
-                for value, seen, name in ((trial["trial_id"], seen_trials, "trial ID"), (trial["receipt_id"], seen_receipts, "receipt session ID"), (trial["sources"][str(directory / "agent" / "trp2-receipts.jsonl")], seen_hashes, "receipt content")):
+                trial = analyze_trial(directory, task, configuration, pricing, allow_incomplete_evidence)
+                for value, seen, name in ((trial["trial_id"], seen_trials, "trial ID"), (trial["receipt_id"], seen_receipts, "receipt session ID"), (trial["sources"].get(str(directory / "agent" / "trp2-receipts.jsonl")), seen_hashes, "receipt content")):
                     if value is not None:
                         if value in seen:
                             trial["errors"].append("duplicate counted pair: reused " + name)
@@ -461,6 +536,7 @@ def summarize(manifest_path, pricing_path=None):
         rows = [t for t in trials if t["configuration"] == configuration]
         aggregates[configuration] = figures(rows) if len(rows) == 5 else None
     return {"schema_version": 1, "complete": not errors and len(trials) == 15,
+            "evidence_mode": "incomplete-evidence-snapshot" if allow_incomplete_evidence else "strict",
             "cost_basis": EFFECTIVE_BASIS if pricing is not None else "provider-reported actuals required; no configured pricing",
             "pricing": {"path": str(pricing_path), "sha256": hashlib.sha256(pricing_path.read_bytes()).hexdigest(), "document": pricing} if pricing is not None else None,
             "expected_pairs": 15, "loaded_pairs": len(trials), "official_task_ids": ids,
@@ -484,6 +560,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--pricing", type=Path, help="Versioned public pricing JSON; compute costs at configured effective rates, billing not independently audited")
+    parser.add_argument("--allow-incomplete-evidence", action="store_true", help="Preserve verifier outcomes despite execution/evidence gaps; unknown usage remains null and incomplete reports still exit 1")
     parser.add_argument("--validate-only", action="store_true", help="Validate and emit JSON; write no files")
     parser.add_argument("--json-output", type=Path, help="Also save JSON (including incomplete evidence)")
     parser.add_argument("--markdown", type=Path, help="Explicitly write Markdown ONLY if all evidence is complete")
@@ -491,7 +568,7 @@ def main(argv=None):
     if args.validate_only and (args.markdown or args.json_output):
         parser.error("--validate-only cannot be combined with output-file flags")
     try:
-        report = summarize(args.manifest.resolve(), args.pricing.resolve() if args.pricing else None)
+        report = summarize(args.manifest.resolve(), args.pricing.resolve() if args.pricing else None, args.allow_incomplete_evidence)
     except (OSError, ValueError, TypeError) as exc:
         report = {"complete": False, "errors": [str(exc)], "notes": NOTES}
     payload = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
