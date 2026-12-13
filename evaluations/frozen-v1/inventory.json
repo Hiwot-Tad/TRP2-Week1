@@ -1,0 +1,223 @@
+{
+  "all_pairs_present": true,
+  "expected_pairs": 15,
+  "present_pairs": 15,
+  "plan_sha256": "6b1813136e14d06f53a1664d7fdd4ecdaf38089d5d9cfc1d94ae2ff3fd06e191",
+  "source_commit": "d651ee0d866d592c46bf0b80c406b59595a8d0e0",
+  "source_sha256": "c48d536e3acc321e2766d63c34bb63c7c70eb788787963ffa461a0502e84d481",
+  "predictions_sha256": "b4ebb5a8124774dfe4f5c276c582d269a164511a7c6c4203a84ab768a67a9870",
+  "pairs": [
+    {
+      "task": "nesquena__hermes-webui-330_interface",
+      "configuration": "Best",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-Best-nesquena__hermes-webui-330_interface\\nesquena__hermes-webui-330_inter__2nckSj3",
+      "result_sha256": "71906d958235361343fc5202e726d4a8efc0d3d468e80b9b47418638ade4a046",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": 1,
+      "usage_records": 2,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "nesquena__hermes-webui-330_interface",
+      "configuration": "A",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-A-nesquena__hermes-webui-330_interface\\nesquena__hermes-webui-330_inter__wPWdvpV",
+      "result_sha256": "5f13e573b429a6ed662689c93b43a8294219ba18676fd0bcb02e79f08a8943b3",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": 1,
+      "usage_records": 4,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "nesquena__hermes-webui-330_interface",
+      "configuration": "B",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-B-nesquena__hermes-webui-330_interface\\nesquena__hermes-webui-330_inter__6grzzn7",
+      "result_sha256": "3220bb73511a040415e9174ae505d5009ad1d5c47dabd5095ff04fe035beb848",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": null,
+      "agent_exit_code": 0,
+      "usage_records": 32,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "configuration": "Best",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-Best-pyinfra-dev__pyinfra-1679_interface\\pyinfra-dev__pyinfra-1679_interf__JgkvMfu",
+      "result_sha256": "06be74a5efca0d520944ec207967f9c6c2242ae1691c6e5d69a9fe3ad0f25051",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": 1,
+      "usage_records": 4,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "configuration": "A",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-A-pyinfra-dev__pyinfra-1679_interface\\pyinfra-dev__pyinfra-1679_interf__GD7heio",
+      "result_sha256": "a319a5e6d24fb73b2dd0e937949b0844be7cb0b1d204f86e2a2210738ea56f22",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": 1,
+      "usage_records": 8,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "configuration": "B",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-B-pyinfra-dev__pyinfra-1679_interface\\pyinfra-dev__pyinfra-1679_interf__pwcPacG",
+      "result_sha256": "2c49c79ab1a849f315fd5097f004b5fdf752fafce5dfbe6ea121e7c0b0ab0c19",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": null,
+      "agent_exit_code": 0,
+      "usage_records": 41,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "copier-org__copier-2646",
+      "configuration": "Best",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-Best-copier-org__copier-2646\\copier-org__copier-2646__v2PEaVv",
+      "result_sha256": "04fa10b5d6ba2fde06ce4039ffc8a55258a115de8ab929dc9cd9927acafbe20a",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": 1,
+      "usage_records": 2,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "copier-org__copier-2646",
+      "configuration": "A",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-A-copier-org__copier-2646\\copier-org__copier-2646__9f5xF8o",
+      "result_sha256": "695481200ffe19fb687da1098ca7a718fe927d0c72fd9bbbbf55597b009ac34e",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": 1,
+      "usage_records": 6,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "copier-org__copier-2646",
+      "configuration": "B",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-B-copier-org__copier-2646\\copier-org__copier-2646__ZUf8moB",
+      "result_sha256": "794d1c339c18ac4f37e77c05bf9bc05bbb8f742e2f4819ff190be43714f78440",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": null,
+      "usage_records": null,
+      "plugin_sha256": null,
+      "pi_version": null
+    },
+    {
+      "task": "olofk__fusesoc-776_interface",
+      "configuration": "Best",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-Best-olofk__fusesoc-776_interface\\olofk__fusesoc-776_interface__dka9mwq",
+      "result_sha256": "c13625e7f1b59127d4192fcb451917039d69046083e31f901825addc3be93f7f",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": 1,
+      "usage_records": 2,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "olofk__fusesoc-776_interface",
+      "configuration": "A",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-A-olofk__fusesoc-776_interface\\olofk__fusesoc-776_interface__jdGkHRH",
+      "result_sha256": "1a214d563c05082c7a2caccf8928d921b11f0dab347fb3fd325c2044ecb3904e",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": 1,
+      "usage_records": 3,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "olofk__fusesoc-776_interface",
+      "configuration": "B",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-B-olofk__fusesoc-776_interface\\olofk__fusesoc-776_interface__zBwFsNz",
+      "result_sha256": "3c717cbc46b42bad174c40fef93c54458bc2439d09c32eb473af15a8542e7b3c",
+      "reward": {
+        "reward": 1.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": null,
+      "usage_records": null,
+      "plugin_sha256": null,
+      "pi_version": null
+    },
+    {
+      "task": "sigma67__ytmusicapi-909_interface",
+      "configuration": "Best",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-Best-sigma67__ytmusicapi-909_interface\\sigma67__ytmusicapi-909_interfac__k6yebL4",
+      "result_sha256": "2371562321c726a37333a8b662d63fe7274bbb1a228b61267a0b29672eef7001",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": 1,
+      "usage_records": 2,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "sigma67__ytmusicapi-909_interface",
+      "configuration": "A",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-A-sigma67__ytmusicapi-909_interface\\sigma67__ytmusicapi-909_interfac__XPHcsVX",
+      "result_sha256": "b029a2cf367501008020f461aa012de654a3545e8e1b50a09858c0fdf5382dbe",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": "RuntimeError",
+      "agent_exit_code": 1,
+      "usage_records": 1,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    },
+    {
+      "task": "sigma67__ytmusicapi-909_interface",
+      "configuration": "B",
+      "trial": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-recovery-20261213-r2-B-sigma67__ytmusicapi-909_interface\\sigma67__ytmusicapi-909_interfac__xQthUwF",
+      "result_sha256": "b55513bbb0160dddb93aeffbcc5d5c24b0b1d59b2e45d4581ed3ea82a4652bc6",
+      "reward": {
+        "reward": 0.0
+      },
+      "execution_exception": null,
+      "agent_exit_code": 0,
+      "usage_records": 71,
+      "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+      "pi_version": "1.10.0"
+    }
+  ],
+  "missing": [],
+  "selection": "Every planned first trial, including verifier failures and execution exceptions; no outcome filtering."
+}

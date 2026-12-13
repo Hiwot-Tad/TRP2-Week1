@@ -46,3 +46,11 @@ All 15 week1-final-r2 jobs ended with infrastructure exceptions before valid sol
 On 13 December, Best's Hermes trial ran two fully metered NVIDIA calls. The first produced a tool request. The second, a native handoff summary before the policy-required upgrade, returned `stopReason: length` with 2,048 output tokens. Pi rejected the incomplete summary; the plugin recorded `native-provider-handoff-summary-failed`, exited 1 and the verifier recorded reward 0. No Google call or physical model switch occurred. This is an observed plugin failure, not a pre-solver setup failure. Its completed call usage and costs must remain in the evaluation. The frozen router is not changed or rerun to replace this result.
 
 The summary cap was intended to bound handoff overhead, but the tested NVIDIA route can consume the cap before producing a complete usable summary. Requesting effort off did not prevent this. This does not match any original forecast's exact trigger: it is an additional unpredicted failure. Source trial: jobs/week1-recovery-20261213-r2-Best-nesquena__hermes-webui-330_interface.
+
+## Complete first frozen matrix (policy 1.4.1)
+
+All 15 shared-task/configuration pairs were attempted. Verifier passes were A 0/5, B 1/5 and Best 0/5. The pass is B on fusesoc, whose agent nevertheless timed out; task-test outcome and execution status are distinct. Both B copier and B fusesoc hit the 1,800-second command limit before the adapter downloaded its journal. Read-only checkpoints preserve 53 and 37 completed usage records respectively, with no final receipt; their provenance is exported and whole-run totals remain unknown. Original result and agent metadata were not rewritten.
+
+All five A runs ended on Google 503 errors. Best exhausted the native 2,048-token summary cap on Hermes, copier, fusesoc and ytmusicapi. On pyinfra, a complete NVIDIA summary was followed by a Google dispatch attempt that returned 503. No successful Google generation after a current-pool handoff is established.
+
+The entire first evaluation is preserved at evaluations/frozen-v1/, including a portable manifest, result/receipt files, verifier evidence, traces, independent observed-usage accounting and recovery provenance. Later engineering repairs are not retroactively presented as the source that produced these outcomes.

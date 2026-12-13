@@ -310,6 +310,22 @@ def snapshot_trial(directory, task, config):
             "unknown_usage_records": sum(ACCOUNTING["accounting_usage"](u).get("evidence_issue") is not None for u in usages) if journal_hash is not None else None,
             "total_cost_usd_actual": None, "total_tokens": None}
     files["evidence-usage.jsonl"] = "".join(dump(clean(row)) for row in trace).encode("utf-8")
+    info["journal_complete"] = bool(records) and records[-1].get("type") == "task_receipt"
+    if records and not info["journal_complete"]:
+        issues.append("Journal is an observed prefix without a final receipt; whole-run usage is not certified.")
+    for name in ("verifier/reward.txt", "verifier/test-stdout.txt", "verifier/test-stderr.txt", "agent/recovery-provenance.json"):
+        if not (directory / name).is_file():
+            continue
+        data, source = read_evidence(directory, name)
+        sources[name] = source
+        if name.endswith(".json"):
+            preserved = parse(data.decode("utf-8-sig"))
+            files[name] = dump(clean(preserved)).encode("utf-8")
+            if name == "agent/recovery-provenance.json":
+                info["recovered_journal"] = True
+                issues.append("Journal was recovered from a read-only checkpoint; see recovery-provenance.json.")
+        else:
+            files[name] = redact(data.decode("utf-8-sig", errors="replace")).encode("utf-8")
     files["evidence-snapshot.json"] = dump(clean(info)).encode("utf-8")
     return files, trace, info, journal_hash
 

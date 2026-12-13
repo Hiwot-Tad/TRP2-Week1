@@ -500,6 +500,23 @@ class ResultsTests(unittest.TestCase):
         result["verifier_result"]["rewards"]["reward"] = 0
         return result, records
 
+    def test_timeout_prefix_is_not_whole_run_usage(self):
+        result, records = fixture()
+        records.pop()
+        result["exception_info"] = {"exception_type": "RuntimeError", "exception_message": "Command timed out after 1800 seconds"}
+        result["verifier_result"]["rewards"]["reward"] = 0
+        report = self.analyze(result, records, pricing=pricing_fixture(), allow_incomplete_evidence=True)
+        self.assertFalse(report["complete"])
+        self.assertFalse(report["passed"])
+        self.assertFalse(report["journal_complete"])
+        self.assertEqual(report["recorded_calls"], 1)
+        self.assertEqual(report["observed_response_tokens"]["output"], 10)
+        self.assertIsNone(report["calls"])
+        self.assertIsNone(report["tokens"]["output"])
+        self.assertIsNone(report["cache_hit_rate"])
+        self.assertIsNone(report["total_cost_usd_computed_effective"])
+        self.assertIsNone(report["median_call_elapsed_ms"])
+
     def test_actual_router_string_reasons_are_non_dispatched(self):
         blocked = MODULE["blocked_decision"]
         for reason in ("request-limit", "budget", "floor-or-unavailable", "invalid-engine-choice", "invalid-summary-route", "routing-state-unavailable"):

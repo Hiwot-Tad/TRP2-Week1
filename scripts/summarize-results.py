@@ -420,6 +420,15 @@ def analyze_trial(directory, task_id, configuration, pricing=None, allow_incompl
     pinned = [r[k] for r in records for k in ("pinnedACounterfactualUsd", "pinnedAUsd") if r.get(k) is not None]
     if pinned:
         require(len(pinned) == 1 and number(pinned[0]), "pinnedAUsd must be one finite counterfactual estimate per trial")
+    journal_complete = bool(records) and len(endings) == 1 and records[-1].get("type") == "task_receipt"
+    observed_tokens = dict(tokens)
+    if not journal_complete:
+        warnings.append("Journal is an incomplete prefix; observed responses are not certified whole-run totals.")
+        tokens = {k: None for k in TOKENS}
+        actual = normalized_usd = None
+        normalized = {k: None for k in TOKENS}
+        buckets = {k: None for k in TOKENS}
+        computed = {basis: {k: None for k in TOKENS} for basis in ("effective", "list")}
     if retained_failure:
         warnings.append("Fully metered plugin handoff summary hit its token cap; agent execution failed and verifier reward 0 counts as a failed task.")
     report = {
@@ -434,7 +443,8 @@ def analyze_trial(directory, task_id, configuration, pricing=None, allow_incompl
         "evidence_mode": "incomplete-evidence-snapshot" if allow_incomplete_evidence else "strict",
         "unknown_usage_records": sum(c.get("evidence_issue") is not None for c in calls) if records else None,
         "walltime_seconds": walltime, "agent_execution_seconds": agent_duration,
-        "calls": len(calls) if records else None, "dispatched_calls": len(calls) if records else None,
+        "recorded_calls": len(calls) if records else None, "journal_complete": journal_complete, "observed_response_tokens": observed_tokens,
+        "calls": len(calls) if journal_complete else None, "dispatched_calls": len(calls) if journal_complete else None,
         "blocked_decisions": sum(blocked_decision(d) for d in decisions) if records else None, "tokens": tokens,
         "handoff_summary_calls": sum(purposes.get(c.get("sequence")) == "handoff-summary" for c in calls) if records else None,
         "total_cost_usd_actual": actual, "cost_buckets_usd_actual": buckets,
@@ -445,8 +455,8 @@ def analyze_trial(directory, task_id, configuration, pricing=None, allow_incompl
         "normalized_usd": normalized_usd, "normalized_cost_buckets_usd_estimate": normalized,
         "provider_reported_usd_known_subtotal": known_sum(c.get("usd") for c in calls if c.get("costSource") == "provider"),
         "catalog_estimate_usd_known_subtotal": known_sum(c.get("usd") for c in calls if c.get("costSource") == "catalog"),
-        "call_elapsed_ms": [c.get("elapsedMs") for c in calls],
-        "switchcount": switches if records else None, "provider_model_switches": switches if records else None, "effort_changes": effort_changes if records else None,
+        "call_elapsed_ms": [c.get("elapsedMs") for c in calls] + ([] if journal_complete else [None]),
+        "switchcount": switches if journal_complete else None, "provider_model_switches": switches if journal_complete else None, "effort_changes": effort_changes if journal_complete else None,
         "pinnedA_counterfactual_estimate_usd": pinned[0] if len(pinned) == 1 and number(pinned[0]) else None,
         "errors": sorted(set(errors)), "warnings": warnings, "complete": not errors,
     }

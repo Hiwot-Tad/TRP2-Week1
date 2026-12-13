@@ -18,7 +18,7 @@ if not secrets:
     raise SystemExit("No external key values available for audit")
 tracked=subprocess.check_output(["git","ls-files","-z"],cwd=root).split(b"\0")
 paths={root / p.decode("utf-8") for p in tracked if p}
-for folder in ["runs","traces","evidence"]:
+for folder in ["runs","traces","evidence","evaluations"]:
     paths.update(p for p in (root/folder).rglob("*") if p.is_file())
 findings=[]
 for path in sorted(paths):

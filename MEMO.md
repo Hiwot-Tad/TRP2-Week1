@@ -1,17 +1,13 @@
 # To Copperline's VP of Engineering
 
-**Recommendation: do not deploy the router yet. Complete and audit the held-out comparison first.**
+**Recommendation: do not deploy this router. The tested setup is not reliable enough to establish a cost or accuracy benefit.**
 
-The current plugin routes Pi calls between direct NVIDIA Nemotron 3.5 Lightning and Google Gemini 3.8 Flash. Two deterministic engines advise a separate policy. Engineers can inspect `/route`, see decision records and receipts, and use `/route off review` to pin the review model while retaining policy floors.
+The plugin routes Pi calls between direct NVIDIA Nemotron and Google Gemini. Two deterministic engines advise a separate, versioned policy; the policy enforces sensitive-work floors, a catalog-based budget and escalation rules. Engineers can inspect `/route`, review decision records and receipts, and use `/route off review` to pin the review model. Pinning does not remedy a provider outage.
 
-The official evaluation requires A, B and Best on all five shared tasks. Those outcomes are pending. There is no supported statement yet about money saved, accuracy lost, or task time improved. A/B/Best costs will be calculated from reported token usage and the configured effective rates in pricing.json. Both routes are configured as free access; Google's account tier is user-declared and billing has not been independently audited. List-price comparisons remain separate from configured free-tier costs.
+The held-out evaluation retains every planned A, B and Best trial, including failed tasks. RESULTS.md and runs/ contain the measured outcomes and timing. Best has stopped on incomplete native handoff summaries and provider interruptions. Shorter runs caused by those failures are not faster delivery. The available results do not establish a general routing advantage or a reliable accuracy tradeoff.
 
-Development evidence supports a narrower claim. An older plugin passed a synthetic Harbor file round trip. A historical OpenRouter/Google switching check completed six calls, including two metered native summaries and two cache resets, and produced the expected answer file. The final NVIDIA route separately passed a two-call SDK tool round trip with answer 14. These checks do not replace the current-pool benchmark.
+Both accounts are configured for free access. Reported token usage is priced at the declared effective rates, with paid-list comparisons separate. This is not an audited bill, and failed provider responses can leave complete usage totals unknown. No cost-per-success claim is possible for a configuration with no passing tasks.
 
-The main failure was Gemini rejecting tool history from another model because it lacked a thinking signature. The plugin now uses Pi's native boundary compaction before provider changes, preserving a summary instead of rewriting provider payloads. That loses verbatim history and adds measurable latency and tokens. The final policy also caps summaries and requires three work calls before stepping down. Its cold-cache pinned-A receipt figure is a labelled approximation using routed prompts, not an observed A run.
+Native handoff preserves a summary rather than verbatim conversation and tool history. Summary inference adds cost and latency. Its expected overhead is not yet part of the engine's switch candidate, and maximum-output reservations are conservative bounds rather than calibrated forecasts. Additional Best tool guards also limit an isolated routing-effect interpretation.
 
-The weakest evidence is evaluation coverage. Free-provider 503s, Windows runner failures and uncalibrated cache estimates remain disclosed risks. The original forecast probabilities are retained; their final pre-held-out commit does not prove an earlier Wednesday freeze. Brier scoring remains pending the complete run inventory.
-
-Reconsider deployment only after RESULTS.md reconciles to all 15 trial files and the recommendation accounts for every case where Best performs worse than A.
-
-Evidence: [claims](CLAIMS.md), [failures](FAILURES.md), [known gaps](KNOWN_GAPS.md), [switch journal](evidence/shell-native-handoff-smoke-2.jsonl), [NVIDIA confirmation](evidence/nvidia-pi-roundtrip-confirmation.json).
+Before deployment, repair and test summary completion and transient-failure handling on non-held-out tasks, align comparison controls, calibrate cache estimates and complete a fresh evaluation. Keep the present failures and frozen predictions. The current evidence supports withholding deployment, not a vendor-style savings claim.

@@ -39,7 +39,7 @@ The launcher accepts `interactive`, `prompt <text>`, or `subtask <json-file>`. B
 
 Updated 13 December 2026. The recovery matrix `week1-recovery-20261213-r2` is running against the original official task snapshots. One valid B ytmusicapi trial completed with reward 0 and 71 calls. Best's first Hermes trial failed after a metered native summary reached its 2,048-token cap; this is a plugin failure, retained rather than rerun for a better result. The final comparison is pending.
 
-All 21 router tests and 42 evidence-accounting tests pass. These tests do not establish task success. The current plugin hash matches the pre-evaluation freeze. Adapter 0.1.2 can upload a checksum-verified archive of the same Pi/Node runtime to reduce network installation delays. To prepare that optional local archive after building the image:
+All 21 router tests and 49 evidence-accounting tests pass. These tests do not establish task success. The current plugin hash matches the pre-evaluation freeze. Adapter 0.1.2 can upload a checksum-verified archive of the same Pi/Node runtime to reduce network installation delays. To prepare that optional local archive after building the image:
 
 ```powershell
 python scripts/prepare-runtime.py
