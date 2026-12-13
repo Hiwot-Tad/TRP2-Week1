@@ -1,0 +1,5 @@
+# Preserve bytes of hashed benchmark evidence across Windows/Linux clones.
+evaluations/** -text
+runs/** -text
+traces/** -text
+evidence/** -text

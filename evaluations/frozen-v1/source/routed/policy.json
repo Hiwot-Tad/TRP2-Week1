@@ -1,0 +1,46 @@
+{
+  "version": "1.4.1",
+  "budgetUsd": 2,
+  "maxRequests": 80,
+  "latencyTargetMs": 12000,
+  "switchSavingsUsd": 0.002,
+  "cacheTtlMs": 240000,
+  "cacheMinTokens": 1024,
+  "promptOverheadTokens": 8192,
+  "errorsToEscalate": 2,
+  "editsToEscalate": 3,
+  "cleanCallsToRecover": 2,
+  "sensitiveComponents": [
+    "auth",
+    "oauth",
+    "iam",
+    "authentication",
+    "authorization",
+    "security",
+    "permissions",
+    "billing",
+    "migrations",
+    "payments"
+  ],
+  "tiers": [
+    {
+      "name": "economy",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "effort": "off",
+      "latencyMs": 3000
+    },
+    {
+      "name": "review",
+      "provider": "google",
+      "model": "gemini-3.8-flash",
+      "effort": "low",
+      "latencyMs": 9000
+    }
+  ],
+  "shellMinimumTier": 1,
+  "handoffSummaryUsesPreviousModel": true,
+  "minimumWorkCallsBeforeStepDown": 3,
+  "summaryMaxTokens": 2048,
+  "summaryTimeoutMs": 90000
+}

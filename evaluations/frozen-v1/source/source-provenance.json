@@ -1,0 +1,5 @@
+{
+  "policy_version": "1.4.1",
+  "plugin_sha256": "9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b",
+  "purpose": "Byte-exact plugin files copied before summary repair; matches first-evaluation Harbor metadata. Adapter is recovery 0.1.2, earlier B sigma used 0.1.1."
+}
