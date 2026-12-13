@@ -3,6 +3,7 @@ import argparse, subprocess, sys
 from pathlib import Path
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--env-file",type=Path,required=True)
+parser.add_argument("--history",action="store_true",help="Also inspect every reachable Git blob")
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 secrets=[]
@@ -29,5 +30,20 @@ for path in sorted(paths):
             break
 for path,name in findings:
     print("Possible credential match:",path,"["+name+"]")
-print("Scanned",len(paths),"files; matches:",len(findings))
+history_count=0
+if args.history:
+    objects=subprocess.check_output(["git","rev-list","--objects","--all"],cwd=root).splitlines()
+    for item in objects:
+        sha,sep,label=item.partition(b" ")
+        if not sep: continue
+        kind=subprocess.check_output(["git","cat-file","-t",sha.decode()],cwd=root).strip()
+        if kind!=b"blob":continue
+        history_count+=1
+        content=subprocess.check_output(["git","cat-file","blob",sha.decode()],cwd=root)
+        for name,value in secrets:
+            if value in content:
+                findings.append(("history "+sha.decode()+" "+label.decode("utf-8","replace"),name))
+                print("Possible credential match in history:",sha.decode(),label.decode("utf-8","replace"),"["+name+"]")
+                break
+print("Scanned",len(paths),"files and",history_count,"historical blobs; matches:",len(findings))
 sys.exit(bool(findings))

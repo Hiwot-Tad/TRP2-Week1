@@ -27,3 +27,5 @@ At final freeze, [pricing.json](pricing.json) declares effective zero prices wit
 ## Recovery evidence, 13 December
 
 The earlier no-completed-runs statement is superseded by the recovery results. B's ytmusicapi trial completed 71 calls and verification with reward 0; agent execution took 462.622 seconds and the whole trial 870.024 seconds. This establishes current NVIDIA baseline execution for that one task, not correctness. Best's first Hermes trial failed because its native handoff summary reached the 2,048-token cap. A's first Hermes trial failed after a Google 503. Both outcomes are retained. They do not support any deployment, savings or accuracy-improvement claim. Final exported evidence and the completed comparison will replace this interim status.
+
+The implementation prices individual candidate work calls and meters summary overhead separately. It does not yet price the whole summary-plus-switch sequence as one candidate; no complete switch-economics accuracy claim is made. Best also enforces additional tool guards, which confounds an isolated routing-effect comparison. These are implementation limitations, not statistical uncertainty alone.
