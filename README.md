@@ -2,7 +2,7 @@
 
 Pi 1.10.0 / Harbor 0.28.0 harness with a pinned baseline observer, per-request routing, metered native provider handoffs, and evidence accounting. The installer pins Node 24.24.0; the standalone Dockerfile uses the Node 24 image line. The Harbor adapter is 0.1.3.
 
-Policy [1.7.0](routed/policy.json) uses direct NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b` for economy and Google `gemini-3.5-flash-lite` for review. A pins Google, B pins NVIDIA, and Best routes between them. Live calls require `GEMINI_API_KEY` and/or `NVIDIA_API_KEY` in an external environment file. Historical OpenRouter probes do not establish current NVIDIA switching behavior.
+Policy [1.7.2](routed/policy.json) uses direct NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b` for economy and Google `gemini-3.5-flash-lite` for review. A pins Google, B pins NVIDIA, and Best routes between them. Live calls require `GEMINI_API_KEY` and/or `NVIDIA_API_KEY` in an external environment file. Historical OpenRouter probes do not establish current NVIDIA switching behavior.
 
 ## Run and validate
 
@@ -39,7 +39,7 @@ The launcher accepts `interactive`, `prompt <text>`, or `subtask <json-file>`. B
 
 The complete first 15-pair evaluation is preserved under [evaluations/frozen-v1](evaluations/frozen-v1/README.md): A 0/5, B 1/5, Best 0/5. The B fusesoc test pass occurred despite an execution timeout. Two B timeouts have recovered incomplete journal prefixes; unknown whole-run totals are not filled with zero. Google 503s and the original 2,048-token summary cap stopped other trials.
 
-Current policy 1.7.0 is a disclosed post-evaluation repair and model-pool revision. It uses native review-model summaries, bounded summary retries, 45 requests per task and serial quota-aware scheduling. Google Flash-Lite passed its own two-call SDK tool round trip. The user supplied its 500-RPD, 15-RPM and 250k-TPM limits. The current-pool routing smoke passed with four metered calls, one model switch, one cache reset and the expected answer file. All 45 router/quota tests and 61 Python tests passed before the revised matrix. Pinned versions remain Pi 1.10.0 and Harbor 0.28.0; adapter 0.1.3 preserves journals on execution exceptions.
+Current policy 1.7.2 is a disclosed post-evaluation repair and model-pool revision. It uses native review-model summaries, bounded summary retries, 40 requests per task and serial quota-aware scheduling. Google Flash-Lite passed its own two-call SDK tool round trip. The user supplied its 500-RPD, 15-RPM and 250k-TPM limits. The current-pool routing smoke passed with four metered calls, one model switch, one cache reset and the expected answer file. All 46 router/quota tests and 61 Python tests passed before the revised matrix. Pinned versions remain Pi 1.10.0 and Harbor 0.28.0; adapter 0.1.3 preserves journals on execution exceptions.
 
 The complete first evaluation is retained under evaluations/frozen-v1, including exact original plugin bytes matching Harbor's recorded hash. No earlier failure is replaced or relabelled. Any revised results are identified by their new source version. The quota policy requires --parallel 1; extra keys do not add project quota. After building the Docker image, `python scripts/prepare-runtime.py` prepares the optional local runtime archive.
 

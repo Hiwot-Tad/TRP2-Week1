@@ -1,7 +1,7 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.2",
   "budgetUsd": 2,
-  "maxRequests": 45,
+  "maxRequests": 40,
   "latencyTargetMs": 12000,
   "switchSavingsUsd": 0.002,
   "cacheTtlMs": 240000,
@@ -51,5 +51,8 @@
     "maxInputTokens": 240000,
     "initialOverheadTokens": 8192
   },
-  "handoffSummaryTier": 1
+  "handoffSummaryTier": 1,
+  "workRetries": 2,
+  "retryBaseDelayMs": 2000,
+  "retryMaxAgentDelayMs": 30000
 }

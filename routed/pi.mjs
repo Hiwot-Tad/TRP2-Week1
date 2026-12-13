@@ -10,6 +10,7 @@ const priceKeys = ['input', 'output', 'cacheRead', 'cacheWrite'];
 
 export function attach(pi, { emit, engine, scope = null, clock, nativeSummary, quotaGate = getGoogleQuotaGate(policy) } = {}) {
   let task;
+  let lastResponseWasError = false;
   let quotaReservation;
   const onQuotaWait = data => emit({ type: 'quota_wait', id: task.status().id, policy: policy.version,
     at: (clock ?? Date.now)(), ...data });
@@ -70,6 +71,7 @@ export function attach(pi, { emit, engine, scope = null, clock, nativeSummary, q
       quotaReservation?.settle(event.message);
       quotaReservation = undefined;
       task?.settle(event.message);
+      lastResponseWasError = event.message.stopReason === 'error';
     }
   });
 
@@ -147,7 +149,7 @@ export function attach(pi, { emit, engine, scope = null, clock, nativeSummary, q
       const signal = options.signal ? AbortSignal.any([options.signal, deadline]) : deadline;
       signal.throwIfAborted();
       const pricingMessages = context.systemPrompt ? [{ role: 'system', content: context.systemPrompt }, ...context.messages] : context.messages;
-      task.route({ models: [{ ...summaryModel, maxTokens: cap }], messages: pricingMessages, pin: summaryModel.tier,
+      task.route({ models: [{ ...summaryModel, maxTokens: cap }], comparisonModels: models.map(model => ({ ...model, maxTokens: Math.min(model.maxTokens, cap) })), messages: pricingMessages, pin: summaryModel.tier,
         purpose: 'handoff-summary', reason: 'native-provider-handoff-summary' });
       const reservation = await quotaGate.acquire({ provider: summaryModel.provider, model: summaryModel.model,
         messages: pricingMessages, signal, onWait: onQuotaWait });
@@ -189,7 +191,11 @@ export function attach(pi, { emit, engine, scope = null, clock, nativeSummary, q
       firstKeptEntryId: null, usage: summary.usage, details: { trp2: 'provider-handoff',
         from: previous.provider + '/' + previous.model, to: target.provider + '/' + target.model } }], continue: true };
   });
+  pi.on('input', () => {
+    if (task && lastResponseWasError) { task.finish(); task = undefined; lastPhysical = undefined; lastResponseWasError = false; }
+  });
   pi.on('agent_end', () => {
+    if (policy.workRetries > 0 && lastResponseWasError && !handoffFailed) return;
     lastStatus = task?.status() ?? lastStatus;
     task?.finish();
     task = undefined;
@@ -197,6 +203,7 @@ export function attach(pi, { emit, engine, scope = null, clock, nativeSummary, q
     quotaGate.resetEstimate();
     lastPhysical = undefined;
     handoffFailed = false;
+    lastResponseWasError = false;
     edits.clear();
     shellCalls.clear();
   });

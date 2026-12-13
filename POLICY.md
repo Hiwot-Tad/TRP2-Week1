@@ -1,6 +1,6 @@
 # Routing policy
 
-The executable source is [routed/policy.json](routed/policy.json), version 1.7.0, together with [core.mjs](routed/core.mjs), [task.mjs](routed/task.mjs), [pi.mjs](routed/pi.mjs), and [paths.mjs](routed/paths.mjs). These rules describe Best; A/B differences are explicit below.
+The executable source is [routed/policy.json](routed/policy.json), version 1.7.2, together with [core.mjs](routed/core.mjs), [task.mjs](routed/task.mjs), [pi.mjs](routed/pi.mjs), and [paths.mjs](routed/paths.mjs). These rules describe Best; A/B differences are explicit below.
 
 | Tier | Physical provider / model | Requested effort | Latency forecast |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Automatic step-down is disallowed until three completed work calls on the same p
 
 ## Admission, cache and engines
 
-Each task has a USD 2 admission budget and at most 45 dispatched requests, including handoff summaries. Each transcript message is hashed; its serialized UTF-8 byte length is the size proxy. Input estimation adds an 8,192-token allowance and reserves the model's maximum output. A cold reservation prices all estimated input at the highest input/cache-write/cache-read catalog rate. Dispatch requires charged cost plus that reservation to fit the budget. Reservations use SDK catalog rates, independently of the reporting pricing profile.
+Each task has a USD 2 admission budget and at most 40 dispatched requests, including handoff summaries. Each transcript message is hashed; its serialized UTF-8 byte length is the size proxy. Input estimation adds an 8,192-token allowance and reserves the model's maximum output. A cold reservation prices all estimated input at the highest input/cache-write/cache-read catalog rate. Dispatch requires charged cost plus that reservation to fit the budget. Reservations use SDK catalog rates, independently of the reporting pricing profile.
 
 Cache credit requires identical provider/model/requested effort, matching leading message hashes, age below 240 seconds and a minimum 1,024 reused tokens. Credit is capped by observed cache-read plus cache-write tokens. The warm estimate prices remaining input at max(input, cache-write), reused input at cache-read, and output at the output rate. Admission still uses the cold reservation. Successful, matched and measured responses reporting cache activity can establish a cache estimate; compaction clears it.
 
@@ -43,11 +43,11 @@ Summary calls use configured tier 1 and obey the current work floor. They have n
 
 Google calls, including summary attempts, share a per-process gate: at most 14 requests and 240,000 estimated input tokens per rolling 65 seconds. The initial input estimate is serialized bytes plus 8,192; subsequent estimates use the last reported prompt tokens plus positive byte growth. Reported input includes cached reads/writes. Successful replies replace the token reservation with reported usage; failed or missing replies keep a conservative reservation. A single estimate above the local token ceiling fails closed. Waiting does not rewrite context. Quota waits are logged and included in recorded call elapsed time. This is conservative client pacing, not a guarantee of account-wide capacity.
 
-The runner requires serial execution for this policy and waits one quota window between Google-consuming trials. The shared 45-request task ceiling bounds A plus Best to 450 logical Google dispatches across the five IDs; SDK/network accounting and unrelated account use are outside that bound. NVIDIA requests do not consume the Google quota. Dashboard evidence supplied by the user showed Flash-Lite 500 daily requests, 15 RPM and 250,000 TPM.
+The runner requires serial execution for this policy and waits one quota window between Google-consuming trials. The shared 40-request task ceiling bounds A plus Best to 400 logical Google dispatches across the five IDs; SDK/network accounting and unrelated account use are outside that bound. NVIDIA requests do not consume the Google quota. Dashboard evidence supplied by the user showed Flash-Lite 500 daily requests, 15 RPM and 250,000 TPM.
 
 ## Baselines and accounting
 
-A selects the highest policy tier; B selects the lowest. The baseline observer verifies physical identity, meters requests through a one-model threshold ledger, and preserves Pi messages. It does not install Best's routing/file/shell guards or native handoff rewriting. The shared launcher disables automatic compaction and retries. Baselines retain ledger budget/request admission; they are pinned-model harness baselines, not unrestricted default Pi.
+A selects the highest policy tier; B selects the lowest. The baseline observer verifies physical identity, meters requests through a one-model threshold ledger, and preserves Pi messages. It does not install Best's routing/file/shell guards or native handoff rewriting. The shared launcher disables automatic compaction and hidden provider retries. Pi native work retries are enabled for at most two retries, starting with two-second exponential backoff and a 30-second maximum agent delay. Each attempt is rerouted and logged, and stays in one task ledger. Error attempts do not advance step-down cooldown; unknown usage retains a conservative cost reservation. A final error is closed on session shutdown, or before a fresh user input. Summary retries remain limited to completed, metered truncation. Baselines retain ledger budget/request admission; they are pinned-model harness baselines, not unrestricted default Pi.
 
 Every journal record identifies configuration; Harbor metadata identifies configuration and observer_loaded or plugin_loaded. Usage distinguishes reported tokens, normalized Pi bucket costs and provider-only total provenance. All actual calls, including summaries, count in cost/latency figures. Provider/model switches and effort changes are counted separately.
 

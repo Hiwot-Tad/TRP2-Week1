@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { engines, initialState, nextRoute, observeTools } from './core.mjs';
+import { engines, estimate, initialState, nextRoute, observeTools } from './core.mjs';
 
 const digest = text => createHash('sha256').update(text).digest('hex');
 const finite = value => Number.isFinite(value) && value >= 0;
@@ -74,7 +74,7 @@ export function createTask({ policy, emit, clock = Date.now, engine = 'cache-awa
       return nextRoute({ policy, models, prefix: summarizePrefix(messages),
         state: observeTools(state, outcomes, policy), engine: engines[engine], now: clock(), pin });
     },
-    route({ models, messages, pin = null, reason, purpose = 'work' }) {
+    route({ models, comparisonModels, messages, pin = null, reason, purpose = 'work' }) {
       if (closed || pending) throw new Error('Routing state unavailable');
       state = observeTools(state, outcomes, policy);
       outcomes = [];
@@ -82,6 +82,11 @@ export function createTask({ policy, emit, clock = Date.now, engine = 'cache-awa
       const now = clock();
       const decision = sequence >= policy.maxRequests ? { blocked: 'request-limit' } :
         nextRoute({ policy, models, prefix, state, engine: engines[engine], now, pin, purpose });
+      if (comparisonModels && decision.selected) {
+        decision.estimates = comparisonModels.map(model => estimate(model, prefix,
+          purpose === 'handoff-summary' ? null : state.cache, now, policy));
+        decision.comparisonBasis = 'Counterfactual same-request context and output cap; estimates do not grant permission. Native summaries use cold-cache estimates.';
+      }
       latest = decision;
       lastDecision = decision.blocked ?? policy.tiers[decision.selected.tier].name;
       log('decision', { sequence: ++sequence, reason, purpose, ...decision });
@@ -112,12 +117,14 @@ export function createTask({ policy, emit, clock = Date.now, engine = 'cache-awa
       if (!measured) unknownUsage++;
       const chargedUsd = measured ? usd : Math.max(usd ?? 0, pending.reserveUsd);
       state.spent += chargedUsd;
-      if (pending.purpose === 'work') {
+      if (success && pending.purpose === 'work') {
         const workKey = JSON.stringify([pending.model.provider, pending.model.model]);
         state.sameModelWorkCalls = workKey === lastWorkIdentity ? state.sameModelWorkCalls + 1 : 1;
         lastWorkIdentity = workKey;
+      }
+      if (pending.purpose === 'work') {
         const promptTokens = sum([actual.input, actual.cacheRead, actual.cacheWrite]);
-        if (promptTokens === null || actual.output === null || !pending.pinnedA) pinnedAUnknown = true;
+        if (!measured || promptTokens === null || actual.output === null || !pending.pinnedA) pinnedAUnknown = true;
         else pinnedAUsd += (promptTokens * Math.max(pending.pinnedA.cost.input, pending.pinnedA.cost.cacheWrite) + actual.output * pending.pinnedA.cost.output) / 1e6;
       }
       completed++;

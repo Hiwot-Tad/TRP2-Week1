@@ -10,9 +10,10 @@ if (extra.length || !(
   (['prompt', 'subtask'].includes(mode) && arg)
 )) throw new Error('Expected interactive, prompt <text>, or subtask <json-file>');
 
+const policy = JSON.parse(readFileSync(new URL('./policy.json', import.meta.url), 'utf8'));
 const config = mkdtempSync(path.join(tmpdir(), 'trp2-pi-'));
 writeFileSync(path.join(config, 'settings.json'), JSON.stringify({
-  retry: { enabled: false, provider: { maxRetries: 0 } },
+  retry: { enabled: policy.workRetries > 0, maxRetries: policy.workRetries, baseDelayMs: policy.retryBaseDelayMs, maxAgentDelayMs: policy.retryMaxAgentDelayMs, provider: { maxRetries: 0 } },
   compaction: { enabled: false },
   images: { blockImages: true },
   enableAnalytics: false
@@ -22,7 +23,7 @@ const spec = mode === 'subtask' ? readSpec(arg) : null;
 const configuration = process.env.TRP2_CONFIGURATION ?? 'Best';
 if (!['A', 'B', 'Best'].includes(configuration)) throw new Error('Unknown configuration');
 if (spec && configuration !== 'Best') throw new Error('Subtasks use Best routing');
-const policy = JSON.parse(readFileSync(new URL('./policy.json', import.meta.url), 'utf8'));
+
 const selected = configuration === 'Best' ? 'trp2/routed' : (() => {
   const entry = policy.tiers[configuration === 'A' ? policy.tiers.length - 1 : 0];
   return entry.provider + '/' + entry.model;

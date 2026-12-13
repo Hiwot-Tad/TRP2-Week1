@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "synthetic": true,
+  "sdk": "1.10.0",
+  "physical_attempts": 2,
+  "task_ledgers": 1,
+  "receipts": 1,
+  "unknown_usage": 1,
+  "scope": "Offline synthetic transport only; native Pi retry and extension lifecycle"
+}

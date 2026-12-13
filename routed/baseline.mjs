@@ -8,6 +8,7 @@ export default function baseline(pi, { quotaGate = getGoogleQuotaGate(policy), c
   if (!['A', 'B'].includes(configuration)) throw new Error('Baseline requires A or B');
   const entry = policy.tiers[configuration === 'A' ? policy.tiers.length - 1 : 0];
   let task;
+  let lastResponseWasError = false;
   let quotaReservation;
   const trace = process.env.TRP2_TRACE;
   if (!trace) throw new Error('Baseline trace path missing');
@@ -31,8 +32,10 @@ export default function baseline(pi, { quotaGate = getGoogleQuotaGate(policy), c
       quotaReservation?.settle(event.message);
       quotaReservation = undefined;
       task?.settle(event.message);
+      lastResponseWasError = event.message.stopReason === 'error';
     }
   });
-  pi.on('agent_end', () => { task?.finish(); task = undefined; quotaReservation = undefined; quotaGate.resetEstimate(); });
+  pi.on('input', () => { if (task && lastResponseWasError) { task.finish(); task = undefined; lastResponseWasError = false; } });
+  pi.on('agent_end', () => { if (policy.workRetries > 0 && lastResponseWasError) return; task?.finish(); task = undefined; quotaReservation = undefined; quotaGate.resetEstimate(); });
   pi.on('session_shutdown', () => task?.finish());
 }

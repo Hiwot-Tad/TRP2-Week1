@@ -1,14 +1,14 @@
 {
-  "revision": "policy1.7.0",
+  "revision": "policy1.7.2",
   "reason": "Generic summary-cap repair and model3.8 dailyquota20preventedmeaningfulfirstmatrix; selectverified3.5FlashLite freequota500",
   "prior_evaluation": "evaluations/frozen-v1",
   "models": {
     "A": "google/gemini-3.5-flash-lite at default effort",
     "B": "nvidia/nemotron-3.5-lightning-30b-a3b at default effort",
-    "Best": "policy1.7.0 cache-aware"
+    "Best": "policy1.7.2 cache-aware"
   },
-  "per_task_request_ceiling_all_configs": 45,
-  "maximum_Google_requests_A_plus_Best": 450,
+  "per_task_request_ceiling_all_configs": 40,
+  "maximum_Google_requests_A_plus_Best": 400,
   "dashboard_snapshot": {
     "gemini3.5FlashLite": {
       "RPM_used": 1,
@@ -30,11 +30,19 @@
   },
   "summary_model": "Configured review tier through native Pi serialization; no foreign tool-call replay",
   "readiness": {
-    "router_tests_passed": 45,
+    "router_tests_passed": 46,
     "python_tests_passed": 61,
     "native_smoke_passed": true,
     "native_smoke_calls": 4,
     "native_smoke_switches": 1,
     "adapter_version": "0.1.3"
+  },
+  "instrumentation_preflight": "A policy1.7.0 Hermes Best trial was already active when a summary-switch counterfactual logging gap was found. Scheduling stopped; its result is retained separately. No outcome-based replacement. Finalbudget400 leaves room for that trial and probes.",
+  "native_retry_probe": "Offline realPi1.10 confirmed2attempts,1ledger,1receipt,unknownerrorusageretained",
+  "native_work_retries": {
+    "maxRetries": 2,
+    "baseDelayMs": 2000,
+    "maxAgentDelayMs": 30000,
+    "providerRetries": 0
   }
 }
