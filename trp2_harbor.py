@@ -14,13 +14,13 @@ class RoutedAgent(BaseInstalledAgent):
         return "trp2-routed"
 
     def version(self) -> str:
-        return "0.1.0"
+        return "0.1.1"
 
     async def install(self, environment: BaseEnvironment) -> None:
         result = await environment.exec(command="test -f /opt/pi/node_modules/@earendil-works/pi-coding-agent/package.json && pi --version")
         if result.return_code == 0 and (result.stdout or "").strip() == "1.10.0":
             return
-        await self.ensure_system_dependencies(environment, ("curl", "ca-certificates", "tar"))
+        await self.ensure_system_dependencies(environment, ("curl",))
         installer = Path(__file__).resolve().parent / "scripts" / "install-pi.sh"
         await environment.upload_file(installer, "/tmp/trp2-install-pi.sh")
         await self.exec_as_root(environment, command="bash /tmp/trp2-install-pi.sh", timeout_sec=600)
