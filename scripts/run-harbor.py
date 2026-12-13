@@ -14,6 +14,7 @@ parser.add_argument('--execute',action='store_true')
 parser.add_argument('--smoke',action='store_true',help='Use only synthetic file-roundtrip, never benchmark results')
 parser.add_argument('--parallel',type=int,choices=[1,2],default=1)
 parser.add_argument('--run-tag',default=None)
+parser.add_argument('--task-cache',type=Path,help='Reuse an already downloaded official five-task snapshot without refreshing registry contents')
 args=parser.parse_args()
 os.chdir(ROOT)
 if not args.env_file.is_file():raise SystemExit('Credential file not found; keep it outside Git')
@@ -46,7 +47,18 @@ frozen=source_hash()
 config_dir=ROOT/'jobs'/'runner-configs'/run_tag;config_dir.mkdir(parents=True,exist_ok=True)
 task_paths={}
 package_evidence=[]
-if args.execute and not args.smoke:
+if args.execute and not args.smoke and args.task_cache:
+ for task_id in ids:
+  local=(args.task_cache/task_id).resolve()
+  if not (local/'task.toml').is_file() or not (local/'instruction.md').is_file():
+   raise SystemExit('Incomplete official task snapshot: '+task_id)
+  task_paths[task_id]=str(local)
+  digest=hashlib.sha256()
+  for source in sorted(local.rglob('*')):
+   if source.is_file():digest.update(str(source.relative_to(local)).replace('\\','/').encode()+b'\0'+source.read_bytes())
+  package_evidence.append({'id':task_id,'path':str(local),'snapshot_sha256':digest.hexdigest(),'source':'previously-downloaded-official-snapshot'})
+  print('Using preserved official snapshot '+task_id,flush=True)
+elif args.execute and not args.smoke:
  async def prepare_tasks():
   from harbor.models.task.id import PackageTaskId
   from harbor.tasks.client import TaskClient
