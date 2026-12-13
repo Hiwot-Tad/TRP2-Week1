@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-12-free-accounts-v1",
+  "version": "2026-12-13-free-accounts-v2",
   "models": {
     "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
       "effectiveUsdPerMillion": {
@@ -42,6 +42,26 @@
         "https://ai.google.dev/gemini-api/docs/pricing"
       ],
       "listBasis": "Promotional standard list prices; cacheWrite uses normal input price. Effective zero relies on user-declared free account; no billing dashboard audit."
+    },
+    "google/gemini-3.5-flash-lite": {
+      "effectiveUsdPerMillion": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "listUsdPerMillion": {
+        "input": 0.3,
+        "output": 2.5,
+        "cacheRead": 0.03,
+        "cacheWrite": 0.3
+      },
+      "effectiveBasis": "user-declared-free-tier",
+      "verifiedBilling": false,
+      "references": [
+        "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+      ],
+      "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation."
     }
   }
 }

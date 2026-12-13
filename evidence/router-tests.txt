@@ -1,160 +1,235 @@
 TAP version 13
-# Subtest: provider spend and normalized monetary buckets are separately auditable
-ok 1 - provider spend and normalized monetary buckets are separately auditable
+# Subtest: defaults, policy constants, shared process gate and NVIDIA bypass
+ok 1 - defaults, policy constants, shared process gate and NVIDIA bypass
   ---
-  duration_ms: 15.9261
+  duration_ms: 18.2231
+  ...
+# Subtest: RPM window expires individually and estimate reset retains quota history
+ok 2 - RPM window expires individually and estimate reset retains quota history
+  ---
+  duration_ms: 1.1284
+  ...
+# Subtest: token pacing uses actual input plus both cache buckets and positive UTF-8 byte growth
+ok 3 - token pacing uses actual input plus both cache buckets and positive UTF-8 byte growth
+  ---
+  duration_ms: 1.5238
+  ...
+# Subtest: exact token boundary admits, shrinking messages never subtracts tokens
+ok 4 - exact token boundary admits, shrinking messages never subtracts tokens
+  ---
+  duration_ms: 1.1561
+  ...
+# Subtest: errors, missing usage, wrong providers and unsettled transport failures retain reservations
+ok 5 - errors, missing usage, wrong providers and unsettled transport failures retain reservations
+  ---
+  duration_ms: 7.4351
+  ...
+# Subtest: error usage can only increase a reservation; failed calls preserve successful estimate
+ok 6 - error usage can only increase a reservation; failed calls preserve successful estimate
+  ---
+  duration_ms: 0.9119
+  ...
+# Subtest: reset and model change restore fallback; oversized single input fails closed
+ok 7 - reset and model change restore fallback; oversized single input fails closed
+  ---
+  duration_ms: 2.0074
+  ...
+# Subtest: cancellation before and during wait prevents admission without a real timer
+ok 8 - cancellation before and during wait prevents admission without a real timer
+  ---
+  duration_ms: 2.1096
+  ...
+# Subtest: Best waits after decision, before return, includes elapsed time and keeps task identity
+ok 9 - Best waits after decision, before return, includes elapsed time and keeps task identity
+  ---
+  duration_ms: 19.6668
+  ...
+# Subtest: Best passes request cancellation to its quota wait and never returns a route
+ok 10 - Best passes request cancellation to its quota wait and never returns a route
+  ---
+  duration_ms: 4.1923
+  ...
+# Subtest: Google native summary retries share work capacity and preserve payload
+ok 11 - Google native summary retries share work capacity and preserve payload
+  ---
+  duration_ms: 10.5241
+  ...
+# Subtest: summary cancellation during quota wait prevents stream dispatch
+ok 12 - summary cancellation during quota wait prevents stream dispatch
+  ---
+  duration_ms: 5.2759
+  ...
+# Subtest: baseline async context preserves messages, settles usage, and retains quota across tasks
+ok 13 - baseline async context preserves messages, settles usage, and retains quota across tasks
+  ---
+  duration_ms: 35.8445
+  ...
+# Subtest: provider spend and normalized monetary buckets are separately auditable
+ok 14 - provider spend and normalized monetary buckets are separately auditable
+  ---
+  duration_ms: 3.3009
   ...
 # Subtest: catalog and mixed provenance never imply complete provider spend
-ok 2 - catalog and mixed provenance never imply complete provider spend
+ok 15 - catalog and mixed provenance never imply complete provider spend
   ---
-  duration_ms: 3.3258
+  duration_ms: 1.9232
   ...
 # Subtest: unflagged synthetic usage and invalid provenance stay unknown
-ok 3 - unflagged synthetic usage and invalid provenance stay unknown
+ok 16 - unflagged synthetic usage and invalid provenance stay unknown
   ---
-  duration_ms: 2.504
+  duration_ms: 1.9406
   ...
 # Subtest: unknown monetary buckets stay null and poison sums without invalidating known total
-ok 4 - unknown monetary buckets stay null and poison sums without invalidating known total
+ok 17 - unknown monetary buckets stay null and poison sums without invalidating known total
   ---
-  duration_ms: 1.7469
+  duration_ms: 1.7556
   ...
 # Subtest: provider/model switches and effort changes are counted independently
-ok 5 - provider/model switches and effort changes are counted independently
+ok 18 - provider/model switches and effort changes are counted independently
   ---
-  duration_ms: 3.3206
+  duration_ms: 2.7185
   ...
 # Subtest: no-cache rate is zero with input, null with zero or unknown denominator
-ok 6 - no-cache rate is zero with input, null with zero or unknown denominator
+ok 19 - no-cache rate is zero with input, null with zero or unknown denominator
   ---
-  duration_ms: 1.3625
+  duration_ms: 2.9143
   ...
 # Subtest: missing response counts admitted call and makes totals unknown; finish is idempotent
-ok 7 - missing response counts admitted call and makes totals unknown; finish is idempotent
+ok 20 - missing response counts admitted call and makes totals unknown; finish is idempotent
   ---
-  duration_ms: 0.8593
+  duration_ms: 1.7847
   ...
 # Subtest: provider total remains known with incomplete tokens while budget uses reserve
-ok 8 - provider total remains known with incomplete tokens while budget uses reserve
+ok 21 - provider total remains known with incomplete tokens while budget uses reserve
   ---
-  duration_ms: 0.5609
+  duration_ms: 0.9765
   ...
 # Subtest: review floor clears only after matching successful review assistant, preserving sensitive floor
-ok 9 - review floor clears only after matching successful review assistant, preserving sensitive floor
+ok 22 - review floor clears only after matching successful review assistant, preserving sensitive floor
   ---
-  duration_ms: 3.1532
+  duration_ms: 3.6634
   ...
 # Subtest: cache models prefix, identity, effort, TTL and cache write price
-ok 10 - cache models prefix, identity, effort, TTL and cache write price
+ok 23 - cache models prefix, identity, effort, TTL and cache write price
   ---
-  duration_ms: 1.6036
+  duration_ms: 0.9567
   ...
 # Subtest: engines disagree on a warm review model and obey shared admission
-ok 11 - engines disagree on a warm review model and obey shared admission
+ok 24 - engines disagree on a warm review model and obey shared admission
   ---
-  duration_ms: 1.4143
+  duration_ms: 1.9598
   ...
 # Subtest: failed tool calls and repeated successful edits raise floor and clean batches lower it
-ok 12 - failed tool calls and repeated successful edits raise floor and clean batches lower it
+ok 25 - failed tool calls and repeated successful edits raise floor and clean batches lower it
   ---
-  duration_ms: 0.7821
+  duration_ms: 1.5508
   ...
 # Subtest: guards inspect real file targets and close on unknown or sensitive targets
-ok 13 - guards inspect real file targets and close on unknown or sensitive targets
+ok 26 - guards inspect real file targets and close on unknown or sensitive targets
   ---
-  duration_ms: 25.8763
+  duration_ms: 33.9473
   ...
 # Subtest: fake stream records measured token buckets, cost provenance, compaction and missing usage
-ok 14 - fake stream records measured token buckets, cost provenance, compaction and missing usage
+ok 27 - fake stream records measured token buckets, cost provenance, compaction and missing usage
   ---
-  duration_ms: 2.5696
+  duration_ms: 8.5321
   ...
 # Subtest: Pi adapter uses next-call hook, blocks sensitive tools, escalates and preserves pin constraints
-ok 15 - Pi adapter uses next-call hook, blocks sensitive tools, escalates and preserves pin constraints
+ok 28 - Pi adapter uses next-call hook, blocks sensitive tools, escalates and preserves pin constraints
   ---
-  duration_ms: 15.5834
+  duration_ms: 34.2468
   ...
 # Subtest: subtask spec bounds the fresh run and denies out-of-scope tools
-ok 16 - subtask spec bounds the fresh run and denies out-of-scope tools
+ok 29 - subtask spec bounds the fresh run and denies out-of-scope tools
   ---
-  duration_ms: 17.0531
+  duration_ms: 30.32
   ...
 # Subtest: missing review model and bad accounting fail closed with receipts
-ok 17 - missing review model and bad accounting fail closed with receipts
+ok 30 - missing review model and bad accounting fail closed with receipts
   ---
-  duration_ms: 11.6376
+  duration_ms: 18.2864
   ...
 # Subtest: an engine cannot choose below the sensitive floor or bypass advice validation
-ok 18 - an engine cannot choose below the sensitive floor or bypass advice validation
+ok 31 - an engine cannot choose below the sensitive floor or bypass advice validation
   ---
-  duration_ms: 0.8423
+  duration_ms: 0.9882
   ...
 # Subtest: shell commands require review before execution and search misses do not cause pressure
-ok 19 - shell commands require review before execution and search misses do not cause pressure
+ok 32 - shell commands require review before execution and search misses do not cause pressure
   ---
-  duration_ms: 9.5866
+  duration_ms: 18.3299
   ...
 # Subtest: native provider handoff prices its summary and resets cache only after committed compaction
-ok 20 - native provider handoff prices its summary and resets cache only after committed compaction
+ok 33 - native provider handoff prices its summary and resets cache only after committed compaction
   ---
-  duration_ms: 10.9043
+  duration_ms: 19.7166
   ...
 # Subtest: summary exception cannot bypass model ownership or leave a successful receipt
-ok 21 - summary exception cannot bypass model ownership or leave a successful receipt
+ok 34 - summary exception cannot bypass model ownership or leave a successful receipt
   ---
-  duration_ms: 1.0263
+  duration_ms: 1.0737
   ...
 # Subtest: summary cap retry meters both attempts, regenerates original context and commits once
-ok 22 - summary cap retry meters both attempts, regenerates original context and commits once
+ok 35 - summary cap retry meters both attempts, regenerates original context and commits once
   ---
-  duration_ms: 15.2621
+  duration_ms: 18.9965
   ...
 # Subtest: summary length twice fails closed with both metered attempts and no compaction
-ok 23 - summary length twice fails closed with both metered attempts and no compaction
+ok 36 - summary length twice fails closed with both metered attempts and no compaction
   ---
-  duration_ms: 11.0877
+  duration_ms: 18.8683
   ...
 # Subtest: summary 503 is not retried and unknown usage remains reported
-ok 24 - summary 503 is not retried and unknown usage remains reported
+ok 37 - summary 503 is not retried and unknown usage remains reported
   ---
-  duration_ms: 10.5511
+  duration_ms: 16.8277
   ...
 # Subtest: summary cap clamps to physical maximum and cannot retry without a larger cap
-ok 25 - summary cap clamps to physical maximum and cannot retry without a larger cap
+ok 38 - summary cap clamps to physical maximum and cannot retry without a larger cap
   ---
-  duration_ms: 18.6883
+  duration_ms: 45.1751
   ...
 # Subtest: summary attempts share one 90 second deadline and combine caller cancellation
-ok 26 - summary attempts share one 90 second deadline and combine caller cancellation
+ok 39 - summary attempts share one 90 second deadline and combine caller cancellation
   ---
-  duration_ms: 12.6583
+  duration_ms: 21.0752
   ...
 # Subtest: expired shared deadline prevents a length retry
-ok 27 - expired shared deadline prevents a length retry
+ok 40 - expired shared deadline prevents a length retry
   ---
-  duration_ms: 11.0652
+  duration_ms: 12.9046
   ...
 # Subtest: unmetered length and thrown pending streams never trigger retries
-ok 28 - unmetered length and thrown pending streams never trigger retries
+ok 41 - unmetered length and thrown pending streams never trigger retries
   ---
-  duration_ms: 21.6099
+  duration_ms: 63.5079
   ...
 # Subtest: larger summary retry must pass a fresh budget reservation
-ok 29 - larger summary retry must pass a fresh budget reservation
+ok 42 - larger summary retry must pass a fresh budget reservation
   ---
-  duration_ms: 11.1468
+  duration_ms: 26.3293
   ...
 # Subtest: already cancelled summary caller cannot dispatch an attempt
-ok 30 - already cancelled summary caller cannot dispatch an attempt
+ok 43 - already cancelled summary caller cannot dispatch an attempt
   ---
-  duration_ms: 9.8937
+  duration_ms: 23.7323
   ...
-1..30
-# tests 30
+# Subtest: configured summary model must satisfy the work floor and configured tier
+ok 44 - configured summary model must satisfy the work floor and configured tier
+  ---
+  duration_ms: 1.1067
+  ...
+# Subtest: a review summary cannot clear shell-work requirements
+ok 45 - a review summary cannot clear shell-work requirements
+  ---
+  duration_ms: 3.0214
+  ...
+1..45
+# tests 45
 # suites 0
-# pass 30
+# pass 45
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 411.4831
+# duration_ms 864.3904

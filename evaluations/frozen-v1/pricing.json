@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-12-free-accounts-v1",
+  "models": {
+    "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "effectiveUsdPerMillion": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "listUsdPerMillion": {
+        "input": 0.05,
+        "output": 0.16,
+        "cacheRead": 0.05,
+        "cacheWrite": 0.05
+      },
+      "effectiveBasis": "provider-free-route",
+      "verifiedBilling": false,
+      "references": [
+        "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+        "https://openrouter.ai/api/v1/models"
+      ],
+      "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges."
+    },
+    "google/gemini-3.8-flash": {
+      "effectiveUsdPerMillion": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "listUsdPerMillion": {
+        "input": 0.75,
+        "output": 3.75,
+        "cacheRead": 0.075,
+        "cacheWrite": 0.75
+      },
+      "effectiveBasis": "user-declared-free-tier",
+      "verifiedBilling": false,
+      "references": [
+        "https://ai.google.dev/gemini-api/docs/pricing"
+      ],
+      "listBasis": "Promotional standard list prices; cacheWrite uses normal input price. Effective zero relies on user-declared free account; no billing dashboard audit."
+    }
+  }
+}

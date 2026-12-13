@@ -1,8 +1,8 @@
 # TRP2 Routed Harness
 
-Pi 1.10.0 / Harbor 0.28.0 harness with a pinned baseline observer, per-request routing, metered native provider handoffs, and evidence accounting. The installer pins Node 24.24.0; the standalone Dockerfile uses the Node 24 image line. The Harbor adapter is 0.1.2.
+Pi 1.10.0 / Harbor 0.28.0 harness with a pinned baseline observer, per-request routing, metered native provider handoffs, and evidence accounting. The installer pins Node 24.24.0; the standalone Dockerfile uses the Node 24 image line. The Harbor adapter is 0.1.3.
 
-Policy [1.5.0](routed/policy.json) uses direct NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b` for economy and Google `gemini-3.8-flash` for review. A pins Google, B pins NVIDIA, and Best routes between them. Live calls require `GEMINI_API_KEY` and/or `NVIDIA_API_KEY` in an external environment file. Historical OpenRouter probes do not establish current NVIDIA switching behavior.
+Policy [1.7.0](routed/policy.json) uses direct NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b` for economy and Google `gemini-3.5-flash-lite` for review. A pins Google, B pins NVIDIA, and Best routes between them. Live calls require `GEMINI_API_KEY` and/or `NVIDIA_API_KEY` in an external environment file. Historical OpenRouter probes do not establish current NVIDIA switching behavior.
 
 ## Run and validate
 
@@ -28,8 +28,8 @@ Use `--json-output summary.json` to save figures; explicit `--markdown RESULTS.m
 ## Local development
 
 ```powershell
-node --experimental-test-isolation=none --test tests/receipts.test.mjs tests/router.test.mjs
-python -B -m unittest discover -s tests -p test_results.py
+node --experimental-test-isolation=none --test tests/receipts.test.mjs tests/router.test.mjs tests/rate-limit.test.mjs tests/summary-policy.test.mjs
+python -B -m unittest discover -s tests -p 'test_*.py'
 docker build -t trp2-routed:0.1.0 .
 ```
 
@@ -39,9 +39,9 @@ The launcher accepts `interactive`, `prompt <text>`, or `subtask <json-file>`. B
 
 The complete first 15-pair evaluation is preserved under [evaluations/frozen-v1](evaluations/frozen-v1/README.md): A 0/5, B 1/5, Best 0/5. The B fusesoc test pass occurred despite an execution timeout. Two B timeouts have recovered incomplete journal prefixes; unknown whole-run totals are not filled with zero. Google 503s and the original 2,048-token summary cap stopped other trials.
 
-Current policy 1.5.0 is a disclosed post-evaluation summary repair. All 30 explicit router tests and 50 accounting tests pass. Its non-heldout smoke completed a 2,910-token summary and cache reset, then Google returned a daily 20-request quota error for Gemini 3.8 Flash. It has no revised held-out evaluation yet. A separate Gemini 3.5 Flash-Lite same-model SDK tool round trip passed; that candidate's account quota and full Pi/Harbor routing remain unverified. The executable pool still uses Gemini 3.8 Flash pending selection.
+Current policy 1.7.0 is a disclosed post-evaluation repair and model-pool revision. It uses native review-model summaries, bounded summary retries, 45 requests per task and serial quota-aware scheduling. Google Flash-Lite passed its own two-call SDK tool round trip. The user supplied its 500-RPD, 15-RPM and 250k-TPM limits. The current-pool routing smoke passed with four metered calls, one model switch, one cache reset and the expected answer file. All 45 router/quota tests and 61 Python tests passed before the revised matrix. Pinned versions remain Pi 1.10.0 and Harbor 0.28.0; adapter 0.1.3 preserves journals on execution exceptions.
 
-Adapter 0.1.2 can upload a checksum-verified archive of the pinned runtime to reduce network installation delays. After building the image, `python scripts/prepare-runtime.py` prepares it under ignored jobs/runtime/. Setup differences are separated from agent execution in the results. The archived first plugin bytes match Harbor's recorded plugin SHA-256.
+The complete first evaluation is retained under evaluations/frozen-v1, including exact original plugin bytes matching Harbor's recorded hash. No earlier failure is replaced or relabelled. Any revised results are identified by their new source version. The quota policy requires --parallel 1; extra keys do not add project quota. After building the Docker image, `python scripts/prepare-runtime.py` prepares the optional local runtime archive.
 
 See [POLICY.md](POLICY.md), [DESIGN.md](DESIGN.md), and [KNOWN_GAPS.md](KNOWN_GAPS.md) for behavior and limits.
 

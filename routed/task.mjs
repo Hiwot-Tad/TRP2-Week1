@@ -122,7 +122,7 @@ export function createTask({ policy, emit, clock = Date.now, engine = 'cache-awa
       }
       completed++;
       if (success) successful++;
-      if (success && message.role === 'assistant' && pending.model.tier >= 1) state.reviewRequired = false;
+      if (success && pending.purpose === 'work' && message.role === 'assistant' && pending.model.tier >= 1) state.reviewRequired = false;
       lastStopReason = match ? message.stopReason : null;
       state.cache = pending.cacheGeneration === cacheGeneration && success && measured && (actual.cacheWrite > 0 || actual.cacheRead > 0) ?
         { key: pending.key, prefix: pending.prefix, at: pending.now, observedTokens: actual.cacheRead + actual.cacheWrite } : null;

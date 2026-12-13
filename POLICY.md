@@ -1,11 +1,11 @@
 # Routing policy
 
-The executable source is [routed/policy.json](routed/policy.json), version 1.5.0, together with [core.mjs](routed/core.mjs), [task.mjs](routed/task.mjs), [pi.mjs](routed/pi.mjs), and [paths.mjs](routed/paths.mjs). These rules describe Best; A/B differences are explicit below.
+The executable source is [routed/policy.json](routed/policy.json), version 1.7.0, together with [core.mjs](routed/core.mjs), [task.mjs](routed/task.mjs), [pi.mjs](routed/pi.mjs), and [paths.mjs](routed/paths.mjs). These rules describe Best; A/B differences are explicit below.
 
 | Tier | Physical provider / model | Requested effort | Latency forecast |
 |---|---|---|---|
 | economy (0) | nvidia / nvidia/nemotron-3.5-lightning-30b-a3b | off | 3 seconds |
-| review (1) | google / gemini-3.8-flash | low | 9 seconds |
+| review (1) | google / gemini-3.5-flash-lite | low | 9 seconds |
 
 A model is available only when Pi supplies the physical registry entry, positive integer output limit, four finite nonnegative catalog rates, and configured authentication. Unavailable models are excluded; there is no silent replacement provider.
 
@@ -21,7 +21,7 @@ Automatic step-down is disallowed until three completed work calls on the same p
 
 ## Admission, cache and engines
 
-Each task has a USD 2 admission budget and at most 80 dispatched requests, including handoff summaries. Each transcript message is hashed; its serialized UTF-8 byte length is the size proxy. Input estimation adds an 8,192-token allowance and reserves the model's maximum output. A cold reservation prices all estimated input at the highest input/cache-write/cache-read catalog rate. Dispatch requires charged cost plus that reservation to fit the budget. Reservations use SDK catalog rates, independently of the reporting pricing profile.
+Each task has a USD 2 admission budget and at most 45 dispatched requests, including handoff summaries. Each transcript message is hashed; its serialized UTF-8 byte length is the size proxy. Input estimation adds an 8,192-token allowance and reserves the model's maximum output. A cold reservation prices all estimated input at the highest input/cache-write/cache-read catalog rate. Dispatch requires charged cost plus that reservation to fit the budget. Reservations use SDK catalog rates, independently of the reporting pricing profile.
 
 Cache credit requires identical provider/model/requested effort, matching leading message hashes, age below 240 seconds and a minimum 1,024 reused tokens. Credit is capped by observed cache-read plus cache-write tokens. The warm estimate prices remaining input at max(input, cache-write), reused input at cache-read, and output at the output rate. Admission still uses the cold reservation. Successful, matched and measured responses reporting cache activity can establish a cache estimate; compaction clears it.
 
@@ -33,11 +33,17 @@ One call may be pending at a time. Completion reconciles the reservation against
 
 ## Native provider handoff
 
-After a completed tool turn, Best previews the next work route. A physical provider/model change triggers Pi's native generateSummaryWithUsage helper on the previous physical model. The helper receives the projected context including pending turn entries. Its no-tools call is logged as decision.purpose=handoff-summary, initially capped at 8,192 output tokens, clamped to the physical model limit, with one shared 90-second deadline, and consumes normal budget/request allowance.
+After a completed tool turn, Best previews the next work route. A physical provider/model change triggers Pi's native generateSummaryWithUsage helper on the configured review-tier physical model. The helper receives the projected context including pending turn entries. Its no-tools call is logged as decision.purpose=handoff-summary, initially capped at 8,192 output tokens, clamped to the physical model limit, with one shared 90-second deadline, and consumes normal budget/request allowance.
 
 A completed, metered summary ending at its token cap may retry once at up to 16,384 tokens, clamped to the physical limit. Both attempts regenerate the original context and are separately reserved and settled. There are at most two attempts, and only a complete summary can become a compaction. Provider errors, unknown usage, thrown streams, cancellation and budget rejection do not qualify for this retry. Caller cancellation is combined with the shared deadline.
 
-Only this summary purpose may use a previous-model pin below the current work floor: it must match the previous tier and have exactly that one model available. It cannot run tools. The turn_end handler returns a native compaction entry with firstKeptEntryId=null and continues the task. Before subsequent virtual dispatch, the session branch is scanned for committed compactions; IDs deduplicate cache invalidation. A session_compact hook also handles delivered compaction events. Summary failure emits task_error, records failure and stops further handoff dispatch. Ordinary manual/model-driven compaction is cancelled in Best; automatic compaction remains disabled.
+Summary calls use configured tier 1 and obey the current work floor. They have no tools and cannot clear the pending shell-work requirement. Only a successful review-tier work response clears that transient requirement; the sensitive floor remains persistent. A missing configured summary model stops the handoff. The turn_end handler returns a native compaction entry with firstKeptEntryId=null only after a complete summary, then continues the task. Committed compaction IDs deduplicate cache invalidation. Failure stops the task; ordinary compaction remains cancelled.
+
+## Free-tier request pacing
+
+Google calls, including summary attempts, share a per-process gate: at most 14 requests and 240,000 estimated input tokens per rolling 65 seconds. The initial input estimate is serialized bytes plus 8,192; subsequent estimates use the last reported prompt tokens plus positive byte growth. Reported input includes cached reads/writes. Successful replies replace the token reservation with reported usage; failed or missing replies keep a conservative reservation. A single estimate above the local token ceiling fails closed. Waiting does not rewrite context. Quota waits are logged and included in recorded call elapsed time. This is conservative client pacing, not a guarantee of account-wide capacity.
+
+The runner requires serial execution for this policy and waits one quota window between Google-consuming trials. The shared 45-request task ceiling bounds A plus Best to 450 logical Google dispatches across the five IDs; SDK/network accounting and unrelated account use are outside that bound. NVIDIA requests do not consume the Google quota. Dashboard evidence supplied by the user showed Flash-Lite 500 daily requests, 15 RPM and 250,000 TPM.
 
 ## Baselines and accounting
 

@@ -6,6 +6,7 @@ import test from 'node:test';
 import { engines, estimate, identity, initialState, nextRoute, observeTools } from '../routed/core.mjs';
 import { guardTool } from '../routed/paths.mjs';
 import { attach } from '../routed/pi.mjs';
+import { createGoogleQuotaGate } from '../routed/rate-limit.mjs';
 import { readSpec } from '../routed/spec.mjs';
 import { createTask } from '../routed/task.mjs';
 
@@ -127,7 +128,10 @@ function fakePi(cwd, options) {
   const pi = { on: (name, callback) => { hooks[name] = callback; },
     registerVirtualModel: model => { virtual = model; },
     registerCommand: (_name, value) => { command = value.handler; } };
-  attach(pi, { engine: 'threshold', emit: event => events.push(event), ...options });
+  let quotaNow = 0;
+  const quotaGate = createGoogleQuotaGate({ policy, clock: () => quotaNow,
+    sleep: async ms => { quotaNow += ms; } });
+  attach(pi, { quotaGate, engine: 'threshold', emit: event => events.push(event), ...options });
   const ctx = { cwd, model: { provider: virtual.provider, id: virtual.id },
     ui: { notify: message => notices.push(message) },
     modelRegistry: { find: (provider, model) => models.find(entry => entry.model === model && entry.provider === provider),
@@ -261,7 +265,8 @@ test('native provider handoff prices its summary and resets cache only after com
   assert.equal(draft.entries[0].firstKeptEntryId, null);
   assert.equal(fake.events.filter(e => e.type === 'cache_reset').length, 0);
   assert.equal(fake.events.findLast(e => e.type === 'decision').purpose, 'handoff-summary');
-  assert.equal(fake.events.findLast(e => e.type === 'decision').selected.provider, policy.tiers[0].provider);
+  assert.equal(fake.events.findLast(e => e.type === 'decision').selected.provider,
+    policy.tiers[policy.handoffSummaryUsesPreviousModel ? 0 : policy.handoffSummaryTier].provider);
   const entry = { id: 'native-compaction-1', ...draft.entries[0] };
   fake.ctx.sessionManager = { getBranch: () => [entry] };
   const next = await fake.route('continuation');
@@ -272,9 +277,10 @@ test('native provider handoff prices its summary and resets cache only after com
 });
 
 test('summary exception cannot bypass model ownership or leave a successful receipt', () => {
+  const legacyPolicy = { ...policy, handoffSummaryUsesPreviousModel: true };
   const state = { ...initialState(), previous: 0, reviewRequired: true };
-  assert.equal(nextRoute({ ...base, state, purpose: 'handoff-summary', pin: 0 }).blocked, 'invalid-summary-route');
-  const accepted = nextRoute({ ...base, state, purpose: 'handoff-summary', pin: 0, models: [models[0]] });
+  assert.equal(nextRoute({ ...base, policy: legacyPolicy, state, purpose: 'handoff-summary', pin: 0 }).blocked, 'invalid-summary-route');
+  const accepted = nextRoute({ ...base, policy: legacyPolicy, state, purpose: 'handoff-summary', pin: 0, models: [models[0]] });
   assert.equal(accepted.selected.tier, 0);
   assert.equal(nextRoute({ ...base, state }).selected.tier, 1);
   const events = []; const task = createTask({ policy, emit: e => events.push(e) });
@@ -332,7 +338,7 @@ test('summary cap retry meters both attempts, regenerates original context and c
   const { fake, attempts, contexts, messages } = scenario;
   const draft = await scenario.run();
   assert.deepEqual(attempts.map(a => a.options.maxTokens), [8192, 16384]);
-  assert.ok(attempts.every(a => a.model.provider === policy.tiers[0].provider && a.options.reasoning === policy.tiers[0].effort));
+  assert.ok(attempts.every(a => a.model.provider === policy.tiers[policy.handoffSummaryUsesPreviousModel ? 0 : policy.handoffSummaryTier].provider && a.options.reasoning === policy.tiers[policy.handoffSummaryUsesPreviousModel ? 0 : policy.handoffSummaryTier].effort));
   assert.deepEqual(contexts, [messages, messages]);
   assert.equal(contexts[0], contexts[1]);
   assert.equal(draft.entries.length, 1);

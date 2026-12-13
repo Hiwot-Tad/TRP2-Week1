@@ -1,14 +1,18 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { classifyPath, guardTool } from './paths.mjs';
 import { createTask } from './task.mjs';
+import { getGoogleQuotaGate } from './rate-limit.mjs';
 
 const policy = JSON.parse(readFileSync(new URL('./policy.json', import.meta.url), 'utf8'));
 const provider = 'trp2';
 const id = 'routed';
 const priceKeys = ['input', 'output', 'cacheRead', 'cacheWrite'];
 
-export function attach(pi, { emit, engine, scope = null, clock, nativeSummary } = {}) {
+export function attach(pi, { emit, engine, scope = null, clock, nativeSummary, quotaGate = getGoogleQuotaGate(policy) } = {}) {
   let task;
+  let quotaReservation;
+  const onQuotaWait = data => emit({ type: 'quota_wait', id: task.status().id, policy: policy.version,
+    at: (clock ?? Date.now)(), ...data });
   let pin = null;
   let lastStatus;
   let sensitiveSession = false;
@@ -47,18 +51,26 @@ export function attach(pi, { emit, engine, scope = null, clock, nativeSummary } 
       if (handoffFailed) throw new Error('Native provider handoff failed; task stopped');
       if (request.reason === 'direct' || request.signal?.aborted) throw new Error('Route unavailable for this request');
       const models = await availableModels(ctx);
+      request.signal?.throwIfAborted();
       ensureTask(ctx.cwd);
       for (const entry of ctx.sessionManager?.getBranch?.() ?? []) {
         if (entry.type === 'compaction') resetAfterCompaction(entry);
       }
       const selected = task.route({ models, messages: request.messages, reason: request.reason, pin });
+      quotaReservation = await quotaGate.acquire({ provider: selected.provider, model: selected.model,
+        messages: request.messages, signal: request.signal, onWait: onQuotaWait });
+      request.signal?.throwIfAborted();
       lastPhysical = selected;
       return { model: selected.physical, thinkingLevel: selected.effort };
     }
   });
 
   pi.on('message_end', event => {
-    if (event.message.role === 'assistant') task?.settle(event.message);
+    if (event.message.role === 'assistant') {
+      quotaReservation?.settle(event.message);
+      quotaReservation = undefined;
+      task?.settle(event.message);
+    }
   });
 
   pi.on('tool_call', (event, ctx) => {
@@ -104,6 +116,7 @@ export function attach(pi, { emit, engine, scope = null, clock, nativeSummary } 
   function resetAfterCompaction(entry) {
     if (entry?.id && compactions.has(entry.id)) return;
     if (entry?.id) compactions.add(entry.id);
+    quotaGate.resetEstimate();
     task?.compact();
   }
   pi.on('session_compact', event => resetAfterCompaction(event?.compactionEntry));
@@ -116,25 +129,36 @@ export function attach(pi, { emit, engine, scope = null, clock, nativeSummary } 
     const target = models.find(model => model.tier === plan.selected?.tier);
     if (!target || (target.provider === lastPhysical.provider && target.model === lastPhysical.model)) return;
     const previous = lastPhysical;
+    const summaryModel = policy.handoffSummaryUsesPreviousModel ? previous :
+      models.find(model => model.tier === policy.handoffSummaryTier);
+    if (!summaryModel) {
+      handoffFailed = true;
+      task.fail('native-provider-handoff-summary-failed');
+      throw new Error('Configured handoff summary model unavailable');
+    }
     const summarize = nativeSummary ?? (await import('/opt/pi/node_modules/@earendil-works/pi-coding-agent/dist/core/compaction/compaction.js')).generateSummaryWithUsage;
-    const { apiKey, headers } = await ctx.modelRegistry.getApiKeyAndHeaders(previous.physical);
+    const { apiKey, headers } = await ctx.modelRegistry.getApiKeyAndHeaders(summaryModel.physical);
     const deadline = AbortSignal.timeout(policy.summaryTimeoutMs);
-    let cap = Math.min(previous.maxTokens, policy.summaryMaxTokens);
-    const retryCap = Math.min(previous.maxTokens, policy.summaryRetryMaxTokens);
+    let cap = Math.min(summaryModel.maxTokens, policy.summaryMaxTokens);
+    const retryCap = Math.min(summaryModel.maxTokens, policy.summaryRetryMaxTokens);
     let retryableLength = false;
     const meteredStream = async (physical, context, options = {}) => {
       if (context.tools?.length) throw new Error('A handoff summary must have no tools');
       const signal = options.signal ? AbortSignal.any([options.signal, deadline]) : deadline;
       signal.throwIfAborted();
       const pricingMessages = context.systemPrompt ? [{ role: 'system', content: context.systemPrompt }, ...context.messages] : context.messages;
-      task.route({ models: [{ ...previous, maxTokens: cap }], messages: pricingMessages, pin: previous.tier,
+      task.route({ models: [{ ...summaryModel, maxTokens: cap }], messages: pricingMessages, pin: summaryModel.tier,
         purpose: 'handoff-summary', reason: 'native-provider-handoff-summary' });
-      const stream = await ctx.modelRegistry.streamSimple(physical, context, { ...options, reasoning: previous.effort, maxTokens: cap, signal });
+      const reservation = await quotaGate.acquire({ provider: summaryModel.provider, model: summaryModel.model,
+        messages: pricingMessages, signal, onWait: onQuotaWait });
+      signal.throwIfAborted();
+      const stream = await ctx.modelRegistry.streamSimple(physical, context, { ...options, reasoning: summaryModel.effort, maxTokens: cap, signal });
       const response = await stream.result();
-      task.settle({ ...response, thinkingLevel: response.thinkingLevel ?? previous.effort });
+      reservation.settle(response);
+      task.settle({ ...response, thinkingLevel: response.thinkingLevel ?? summaryModel.effort });
       // Match task.settle's measured-usage requirements before allowing a retry.
       retryableLength = !signal.aborted && response.stopReason === 'length' &&
-        response.provider === previous.provider && response.model === previous.model &&
+        response.provider === summaryModel.provider && response.model === summaryModel.model &&
         [...priceKeys, 'totalTokens'].every(key => Number.isFinite(response.usage?.[key]) && response.usage[key] >= 0) &&
         Number.isFinite(response.usage?.cost?.total) && response.usage.cost.total >= 0;
       signal.throwIfAborted();
@@ -146,9 +170,9 @@ export function attach(pi, { emit, engine, scope = null, clock, nativeSummary } 
         retryableLength = false;
         deadline.throwIfAborted();
         try {
-          summary = await summarize(messages, previous.physical, 0, apiKey, headers,
+          summary = await summarize(messages, summaryModel.physical, 0, apiKey, headers,
             deadline, 'Preserve the original objective, exact file paths, changes already made, tool and test results, and all unfinished work. Continue the original task; do not report completion until verified.',
-            undefined, previous.effort, meteredStream, undefined, { enabled: false });
+            undefined, summaryModel.effort, meteredStream, undefined, { enabled: false });
           deadline.throwIfAborted();
           break;
         } catch (error) {
@@ -169,6 +193,8 @@ export function attach(pi, { emit, engine, scope = null, clock, nativeSummary } 
     lastStatus = task?.status() ?? lastStatus;
     task?.finish();
     task = undefined;
+    quotaReservation = undefined;
+    quotaGate.resetEstimate();
     lastPhysical = undefined;
     handoffFailed = false;
     edits.clear();

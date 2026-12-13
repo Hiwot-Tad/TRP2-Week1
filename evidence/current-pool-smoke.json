@@ -1,0 +1,14 @@
+{
+  "scope": "Synthetic non-heldout current-pool smoke, not benchmark",
+  "policy_version": "1.7.0",
+  "exit_code": 0,
+  "answer": {
+    "value": 42
+  },
+  "calls": 4,
+  "model_switches": 1,
+  "cache_resets": 1,
+  "failure": null,
+  "unknown_usage": 0,
+  "passed": true
+}

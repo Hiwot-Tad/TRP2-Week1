@@ -1,6 +1,6 @@
 # Design
 
-The harness separates a pure routing core, a task ledger, Pi integration, and Harbor evidence collection. Policy [1.5.0](routed/policy.json) selects direct NVIDIA Nemotron economy/off and Google Gemini 3.8 Flash review/low. Its constants are explicit implementation choices; confidence 0.5 is an uncalibrated heuristic.
+The harness separates a pure routing core, a task ledger, Pi integration, and Harbor evidence collection. Policy [1.7.0](routed/policy.json) selects direct NVIDIA Nemotron economy/off and Google Gemini 3.5 Flash-Lite review/low. Its constants are explicit implementation choices; confidence 0.5 is an uncalibrated heuristic.
 
 ## Dispatch and task state
 
@@ -12,7 +12,7 @@ The harness separates a pure routing core, a task ledger, Pi integration, and Ha
 
 ## Context integrity
 
-At a completed tool boundary, the turn_end handler previews the next physical model. When it changes, Pi's native summary helper runs on the previous model through a metered stream: no tools, initially at most 8,192 output tokens and one shared 90-second deadline. One completed, metered truncation may retry from the original context at up to 16,384 tokens; both caps are clamped to the physical model limit. Each attempt reserves and settles separately, and provider/unknown failures do not retry. Summary usage is a real inference call, not hidden overhead.
+At a completed tool boundary, the turn_end handler previews the next physical model. When it changes, Pi's native summary helper runs on the configured review model through a metered stream: no tools, initially at most 8,192 output tokens and one shared 90-second deadline. One completed, metered truncation may retry from the original context at up to 16,384 tokens; both caps are clamped to the physical model limit. Each attempt reserves and settles separately, and provider/unknown failures do not retry. Summary usage is a real inference call, not hidden overhead.
 
 The handler returns a native compaction entry with firstKeptEntryId=null, retaining its summary instead of replaying foreign tool structures. It includes pending turn entries in the projected context and continues the original task. Before the next virtual dispatch, scanning the committed session branch invalidates cache state once per compaction ID. This avoids depending on entry_appended being an extension callback; the offline protocol probe observed the committed entry without a session_compact event. Summary failures close the task. Ordinary compaction remains cancelled in Best and automatic compaction is disabled.
 
@@ -32,4 +32,5 @@ The runner records source/prediction hashes and explicit trial paths. The summar
 
 Code and tests were authored here; no archive implementation or results were copied. The official heldout list is committed. Source and predictions were frozen before the week1-final launch; predictions retain their historical tuning context and are not claimed as independently proven pre-Wednesday forecasts.
 
-The 1.5.0 summary repair followed the preserved first held-out evaluation; it is not the source that produced those original results. Its synthetic smoke completed a 2,910-token summary and cache reset, then hit Gemini 3.8 Flash daily quota. No successful current-pool cross-provider generation or revised held-out result is claimed.
+
+Policy 1.7.0 follows the preserved first evaluation. An increased NVIDIA summary cap still exhausted its deadline, so summaries now use the configured review model through Pi's native serialized-conversation helper. No foreign tool-call payload is replayed. Floors remain active; a summary cannot clear pending work requirements. Google Flash-Lite passed its own tool round trip and the user supplied 500-RPD quota evidence. Both baselines and Best use the same 45-request ceiling and Google quota gate. Waiting follows the logged selection, so elapsed time includes pacing and cache estimates can age while waiting; the cold budget reservation remains conservative. The adapter downloads journals in finally, marks prefixes incomplete and preserves the original exception. Historical outcomes remain separate from this revision.

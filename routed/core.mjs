@@ -49,10 +49,10 @@ export function nextRoute({ policy, models, prefix, state, engine, now, pin = nu
   if (pressure) floorReasons.push('tool-pressure');
   const summary = purpose === 'handoff-summary';
   if (purpose !== 'work' && !summary) throw new Error('Unknown dispatch purpose');
-  if (summary && (!policy.handoffSummaryUsesPreviousModel || pin === null || pin !== state.previous || models.length !== 1)) {
+  if (summary && (pin === null || models.length !== 1 || models[0].tier !== pin || (policy.handoffSummaryUsesPreviousModel ? pin !== state.previous : pin !== policy.handoffSummaryTier))) {
     return { blocked: 'invalid-summary-route' };
   }
-  const floor = summary ? 0 : Number(floorReasons.length > 0);
+  const floor = summary && policy.handoffSummaryUsesPreviousModel ? 0 : Number(floorReasons.length > 0);
   const estimates = models.map(model => estimate(model, prefix, summary ? null : state.cache, now, policy));
   const cooling = pin === null && state.previous !== null &&
     (state.sameModelWorkCalls ?? 0) < (policy.minimumWorkCallsBeforeStepDown ?? 0);
@@ -69,7 +69,7 @@ export function nextRoute({ policy, models, prefix, state, engine, now, pin = nu
   const validAdvice = advice && Number.isFinite(advice.confidence) && advice.confidence >= 0 && advice.confidence <= 1;
   const selected = validAdvice && pool.find(candidate => candidate.tier === advice.tier);
   if (!selected) return { floor, floorReasons, estimates, engineInput, advice, blocked: 'invalid-engine-choice' };
-  return { floor, floorReasons, cooling, estimates, engineInput, advice, policyRule: summary ? 'no-tools-handoff-summary-on-previous-model' : floorReasons.join('+') || (pin === null ? 'engine-within-policy' : 'manual-pin'), selected, latency: timely.length ? 'within-target' : 'target-exceeded' };
+  return { floor, floorReasons, cooling, estimates, engineInput, advice, policyRule: summary ? (policy.handoffSummaryUsesPreviousModel ? 'no-tools-handoff-summary-on-previous-model' : 'no-tools-handoff-summary-on-configured-review-model') : floorReasons.join('+') || (pin === null ? 'engine-within-policy' : 'manual-pin'), selected, latency: timely.length ? 'within-target' : 'target-exceeded' };
 }
 
 export function initialState() {

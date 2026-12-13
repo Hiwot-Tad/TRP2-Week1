@@ -1,5 +1,5 @@
 """Run the official matrix through Harbor. Default prepares configs; --execute runs."""
-import argparse, asyncio, hashlib, json, os, re, subprocess, sys
+import argparse, asyncio, hashlib, json, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,6 +16,10 @@ parser.add_argument('--parallel',type=int,choices=[1,2],default=1)
 parser.add_argument('--run-tag',default=None)
 parser.add_argument('--task-cache',type=Path,help='Reuse an already downloaded official five-task snapshot without refreshing registry contents')
 args=parser.parse_args()
+quota_policy=json.loads((ROOT/'routed'/'policy.json').read_text(encoding='utf-8-sig')).get('googleQuota')
+if quota_policy and args.parallel != 1:
+ parser.error('This free-tier quota policy requires serial execution; independent containers do not share limiter state')
+last_google_finish=None
 os.chdir(ROOT)
 if not args.env_file.is_file():raise SystemExit('Credential file not found; keep it outside Git')
 ids=re.findall(r'^([^\s:]+):\s+https://hub.harborframework.com/tasks/swe-rebench/',(ROOT/'HELDOUT.md').read_text(encoding='utf-8-sig'),re.M)
@@ -41,7 +45,7 @@ source_files=sorted((ROOT/'routed').glob('*'))+[ROOT/'trp2_harbor.py']
 def source_hash():
  digest=hashlib.sha256()
  for p in source_files:
-  if p.is_file():digest.update(str(p.relative_to(ROOT)).encode()+b'\0'+p.read_bytes())
+  if p.is_file():digest.update(p.relative_to(ROOT).as_posix().encode()+b'\0'+p.read_bytes())
  return digest.hexdigest()
 frozen=source_hash()
 config_dir=ROOT/'jobs'/'runner-configs'/run_tag;config_dir.mkdir(parents=True,exist_ok=True)
@@ -93,6 +97,13 @@ if not args.execute:raise SystemExit(0)
 
 def run(item):
  task,cfg,path,job=item
+ global last_google_finish
+ if quota_policy and cfg in ('A','Best') and last_google_finish is not None:
+  remaining=quota_policy['windowMs']/1000-(time.monotonic()-last_google_finish)
+  while remaining>0:
+   print('Provider quota cooldown before '+cfg+'/'+task+': '+str(round(remaining,1))+' seconds',flush=True)
+   time.sleep(min(remaining,60))
+   remaining=quota_policy['windowMs']/1000-(time.monotonic()-last_google_finish)
  if source_hash()!=frozen:raise RuntimeError('Plugin changed after the run plan was frozen')
  existing=list(job.glob('*/result.json')) if job.exists() else []
  if not existing:
@@ -106,6 +117,7 @@ def run(item):
   existing=list(job.glob('*/result.json'))
  else:return_code=0
  if len(existing)!=1:return {'task':task,'configuration':cfg,'error':'Missing or ambiguous trial result','job':str(job),'exit_code':return_code}
+ if quota_policy and cfg in ('A','Best'):last_google_finish=time.monotonic()
  result=json.loads(existing[0].read_text(encoding='utf-8-sig'))
  return {'task':task,'configuration':cfg,'trial':str(existing[0].parent),'exit_code':return_code,
   'reward':(result.get('verifier_result') or {}).get('rewards',{}).get('reward'),

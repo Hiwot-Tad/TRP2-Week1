@@ -1,0 +1,40 @@
+{
+  "revision": "policy1.7.0",
+  "reason": "Generic summary-cap repair and model3.8 dailyquota20preventedmeaningfulfirstmatrix; selectverified3.5FlashLite freequota500",
+  "prior_evaluation": "evaluations/frozen-v1",
+  "models": {
+    "A": "google/gemini-3.5-flash-lite at default effort",
+    "B": "nvidia/nemotron-3.5-lightning-30b-a3b at default effort",
+    "Best": "policy1.7.0 cache-aware"
+  },
+  "per_task_request_ceiling_all_configs": 45,
+  "maximum_Google_requests_A_plus_Best": 450,
+  "dashboard_snapshot": {
+    "gemini3.5FlashLite": {
+      "RPM_used": 1,
+      "RPM_limit": 15,
+      "TPM_used": 83,
+      "TPM_limit": 250000,
+      "RPD_used": 1,
+      "RPD_limit": 500
+    }
+  },
+  "selection": "All 15 revised pairs once on original official snapshots; preserve prior evaluation; no outcome-based reruns.",
+  "holdout_exposure": "Revisionfollowsinspectionof genericruntimefailuremetadata fromfirstheldoutevaluation. No taskinstructions,solutionsorhidden tests used to tune.",
+  "quota_pacing": {
+    "serial": true,
+    "inter_google_trial_cooldown_ms": 65000,
+    "per_process_requests": 14,
+    "per_process_input_tokens": 240000,
+    "window_ms": 65000
+  },
+  "summary_model": "Configured review tier through native Pi serialization; no foreign tool-call replay",
+  "readiness": {
+    "router_tests_passed": 45,
+    "python_tests_passed": 61,
+    "native_smoke_passed": true,
+    "native_smoke_calls": 4,
+    "native_smoke_switches": 1,
+    "adapter_version": "0.1.3"
+  }
+}
