@@ -6,6 +6,8 @@ Policy [1.7.2](routed/policy.json) uses direct NVIDIA `nvidia/nemotron-3.5-light
 
 ## Run and validate
 
+Install the pinned Harbor host dependency with `python -m pip install harbor==0.28.0`. Docker must be running. The plugin and pinned Pi are installed into the container by `docker build -t trp2-routed:0.1.0 .`; Pi is never run on the host.
+
 From the repository root, use the Python environment containing Harbor 0.28.0:
 
 ```powershell
@@ -50,3 +52,5 @@ See [POLICY.md](POLICY.md), [DESIGN.md](DESIGN.md), and [KNOWN_GAPS.md](KNOWN_GA
 Original project code is in `routed/`, `trp2_harbor.py`, `scripts/` and `tests/`. This includes the two deterministic engines, floor enforcement, cache estimates, ledger, native-handoff integration, baseline observer, run controller and evidence validators. No code or run results were copied from the reference submission.
 
 The implementation imports and invokes Pi's published SDK and native summary helper; those upstream implementations are not claimed as original work. Pi is maintained at https://github.com/earendil-works/pi. Harbor provides isolated benchmark execution and verification (https://github.com/laude-institute/harbor). Official SWE-rebench task packages and tests are external benchmark material, not authored here. The pinned installer manifests retain upstream dependency/license metadata. No third-party router was forked.
+
+For a portable host command once Harbor is installed, run `python scripts/run-harbor.py --configuration All --env-file <absolute-external-env-file> --execute --parallel 1`. The personal Windows Python path above is this machine's existing Harbor environment. To inspect progress without inference: `python scripts/evaluation-status.py --run-tag week1-final-v172`. To export all first outcomes after completion: `python scripts/finalize-evaluation.py --run-tag week1-final-v172 --write`, then review the report and run the credential audit before committing.
