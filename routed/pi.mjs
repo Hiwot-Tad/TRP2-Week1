@@ -118,20 +118,44 @@ export function attach(pi, { emit, engine, scope = null, clock, nativeSummary } 
     const previous = lastPhysical;
     const summarize = nativeSummary ?? (await import('/opt/pi/node_modules/@earendil-works/pi-coding-agent/dist/core/compaction/compaction.js')).generateSummaryWithUsage;
     const { apiKey, headers } = await ctx.modelRegistry.getApiKeyAndHeaders(previous.physical);
-    const meteredStream = async (physical, context, options) => {
+    const deadline = AbortSignal.timeout(policy.summaryTimeoutMs);
+    let cap = Math.min(previous.maxTokens, policy.summaryMaxTokens);
+    const retryCap = Math.min(previous.maxTokens, policy.summaryRetryMaxTokens);
+    let retryableLength = false;
+    const meteredStream = async (physical, context, options = {}) => {
       if (context.tools?.length) throw new Error('A handoff summary must have no tools');
+      const signal = options.signal ? AbortSignal.any([options.signal, deadline]) : deadline;
+      signal.throwIfAborted();
       const pricingMessages = context.systemPrompt ? [{ role: 'system', content: context.systemPrompt }, ...context.messages] : context.messages;
-      task.route({ models: [{ ...previous, maxTokens: Math.min(previous.maxTokens, policy.summaryMaxTokens) }], messages: pricingMessages, pin: previous.tier,
+      task.route({ models: [{ ...previous, maxTokens: cap }], messages: pricingMessages, pin: previous.tier,
         purpose: 'handoff-summary', reason: 'native-provider-handoff-summary' });
-      const stream = await ctx.modelRegistry.streamSimple(physical, context, { ...options, reasoning: previous.effort, maxTokens: policy.summaryMaxTokens, signal: AbortSignal.timeout(policy.summaryTimeoutMs) });
+      const stream = await ctx.modelRegistry.streamSimple(physical, context, { ...options, reasoning: previous.effort, maxTokens: cap, signal });
       const response = await stream.result();
       task.settle({ ...response, thinkingLevel: response.thinkingLevel ?? previous.effort });
+      // Match task.settle's measured-usage requirements before allowing a retry.
+      retryableLength = !signal.aborted && response.stopReason === 'length' &&
+        response.provider === previous.provider && response.model === previous.model &&
+        [...priceKeys, 'totalTokens'].every(key => Number.isFinite(response.usage?.[key]) && response.usage[key] >= 0) &&
+        Number.isFinite(response.usage?.cost?.total) && response.usage.cost.total >= 0;
+      signal.throwIfAborted();
       return { result: async () => response };
     };
     let summary;
-    try { summary = await summarize(messages, previous.physical, 0, apiKey, headers,
-      undefined, 'Preserve the original objective, exact file paths, changes already made, tool and test results, and all unfinished work. Continue the original task; do not report completion until verified.',
-      undefined, previous.effort, meteredStream, undefined, { enabled: false });
+    try {
+      for (let attempt = 0; attempt < policy.summaryMaxAttempts; attempt++) {
+        retryableLength = false;
+        deadline.throwIfAborted();
+        try {
+          summary = await summarize(messages, previous.physical, 0, apiKey, headers,
+            deadline, 'Preserve the original objective, exact file paths, changes already made, tool and test results, and all unfinished work. Continue the original task; do not report completion until verified.',
+            undefined, previous.effort, meteredStream, undefined, { enabled: false });
+          deadline.throwIfAborted();
+          break;
+        } catch (error) {
+          if (!retryableLength || deadline.aborted || attempt + 1 >= policy.summaryMaxAttempts || retryCap <= cap) throw error;
+          cap = retryCap;
+        }
+      }
     } catch (error) {
       handoffFailed = true;
       task.fail('native-provider-handoff-summary-failed');

@@ -282,3 +282,174 @@ test('summary exception cannot bypass model ownership or leave a successful rece
   assert.equal(events.at(-1).failure, 'test-summary-failed');
   assert.equal(events.at(-1).lastStopReason, 'error');
 });
+
+
+async function summaryRepairScenario(t, stops, { maxTokens = 32768, streamSignal, onResponse, beforeStream } = {}) {
+  const attempts = [];
+  const contexts = [];
+  const deadlines = [];
+  const physicalModels = models.map(model => ({ ...model, maxTokens }));
+  const fake = fakePi(workspace(t), { nativeSummary: async (...args) => {
+    contexts.push(args[0]);
+    deadlines.push(args[5]);
+    assert.deepEqual(args[11], { enabled: false });
+    const stream = await args[9](args[1], { messages: [{ role: 'user', content: 'Synthetic original summary prompt' }] },
+      { signal: streamSignal ?? args[5] });
+    const response = await stream.result();
+    // Mirror pinned Pi's rejection of partial checkpoints and provider errors.
+    if (response.stopReason === 'length') throw new Error('Summarization hit the token cap');
+    if (response.stopReason === 'error') throw new Error(response.errorMessage);
+    if (response.stopReason === 'aborted') throw new Error('Summary aborted');
+    return { text: 'Complete synthetic summary', usage: response.usage };
+  } });
+  fake.ctx.modelRegistry.find = (provider, model) => physicalModels.find(entry => entry.model === model && entry.provider === provider);
+  fake.ctx.modelRegistry.streamSimple = async (model, context, options) => {
+    attempts.push({ model, context, options });
+    beforeStream?.(attempts.length);
+    const stopReason = stops[attempts.length - 1];
+    assert.ok(stopReason, 'No unexpected physical attempt');
+    const unknown = stopReason === 'error';
+    const output = unknown ? 0 : stopReason === 'length' ? options.maxTokens : 20;
+    const response = answer(model, { stopReason, errorMessage: unknown ? '503 service temporarily unavailable' : undefined,
+      usage: { input: unknown ? 0 : 10, output, cacheRead: 0, cacheWrite: 0, totalTokens: unknown ? 0 : 10 + output,
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: unknown ? 0 : 0.005, totalFromProvider: unknown ? null : true } } });
+    onResponse?.(response, attempts.length);
+    return { result: async () => response };
+  };
+  const first = await fake.route();
+  fake.hooks.message_end({ message: answer(first.model) });
+  const shell = { toolName: 'bash', toolCallId: 'repair-shell', input: { command: 'node --version' } };
+  assert.equal(fake.hooks.tool_call(shell, fake.ctx).block, true);
+  fake.hooks.tool_execution_end({ toolCallId: shell.toolCallId, isError: true });
+  const messages = [{ role: 'user', content: 'Synthetic non-heldout context' }, answer(first.model)];
+  const run = () => fake.hooks.turn_end({ outcome: 'completed', toolResults: [{}], entries: [],
+    context: { contextMessages: messages, llmMessages: messages } }, fake.ctx);
+  return { fake, attempts, contexts, deadlines, messages, run };
+}
+
+test('summary cap retry meters both attempts, regenerates original context and commits once', async t => {
+  const scenario = await summaryRepairScenario(t, ['length', 'stop']);
+  const { fake, attempts, contexts, messages } = scenario;
+  const draft = await scenario.run();
+  assert.deepEqual(attempts.map(a => a.options.maxTokens), [8192, 16384]);
+  assert.ok(attempts.every(a => a.model.provider === policy.tiers[0].provider && a.options.reasoning === policy.tiers[0].effort));
+  assert.deepEqual(contexts, [messages, messages]);
+  assert.equal(contexts[0], contexts[1]);
+  assert.equal(draft.entries.length, 1);
+  assert.equal(draft.entries[0].summary, 'Complete synthetic summary');
+  const decisions = fake.events.filter(e => e.type === 'decision' && e.purpose === 'handoff-summary');
+  assert.deepEqual(decisions.map(e => e.selected.output), [8192, 16384]);
+  assert.ok(decisions.every(e => e.selected.reserveUsd > 0));
+  assert.deepEqual(fake.events.filter(e => e.type === 'usage').map(e => e.sequence), [1, 2, 3]);
+  assert.equal(fake.events.filter(e => e.type === 'cache_reset').length, 0);
+  const entry = { id: 'repaired-compaction', ...draft.entries[0] };
+  fake.ctx.sessionManager = { getBranch: () => [entry] };
+  const next = await fake.route('continuation');
+  fake.hooks.session_compact({ compactionEntry: entry });
+  assert.equal(next.model.provider, policy.tiers[1].provider);
+  assert.equal(fake.events.filter(e => e.type === 'cache_reset').length, 1);
+  fake.hooks.message_end({ message: answer(next.model) });
+  fake.hooks.agent_end();
+  const receipt = fake.events.at(-1);
+  assert.equal(receipt.completed, 4);
+  assert.equal(receipt.unknownUsage, 0);
+  assert.equal(receipt.failure, null);
+  assert.equal(receipt.normalizedUsd, 0.02);
+});
+
+test('summary length twice fails closed with both metered attempts and no compaction', async t => {
+  const { fake, attempts, run } = await summaryRepairScenario(t, ['length', 'length']);
+  await assert.rejects(run(), /token cap/);
+  assert.equal(attempts.length, 2);
+  await assert.rejects(fake.route('continuation'), /handoff failed/);
+  fake.hooks.agent_end();
+  assert.equal(fake.events.at(-1).completed, 3);
+  assert.equal(fake.events.at(-1).unknownUsage, 0);
+  assert.equal(fake.events.at(-1).normalizedUsd, 0.015);
+  assert.equal(fake.events.at(-1).failure, 'native-provider-handoff-summary-failed');
+  assert.equal(fake.events.filter(e => e.type === 'cache_reset').length, 0);
+});
+
+test('summary 503 is not retried and unknown usage remains reported', async t => {
+  const { fake, attempts, run } = await summaryRepairScenario(t, ['error']);
+  await assert.rejects(run(), /503/);
+  assert.equal(attempts.length, 1);
+  fake.hooks.agent_end();
+  assert.equal(fake.events.at(-1).unknownUsage, 1);
+  assert.equal(fake.events.at(-1).failure, 'native-provider-handoff-summary-failed');
+  assert.equal(fake.events.filter(e => e.type === 'cache_reset').length, 0);
+});
+
+test('summary cap clamps to physical maximum and cannot retry without a larger cap', async t => {
+  const small = await summaryRepairScenario(t, ['length'], { maxTokens: 4096 });
+  await assert.rejects(small.run(), /token cap/);
+  assert.deepEqual(small.attempts.map(a => a.options.maxTokens), [4096]);
+  small.fake.hooks.agent_end();
+  const middle = await summaryRepairScenario(t, ['length', 'stop'], { maxTokens: 12000 });
+  await middle.run();
+  assert.deepEqual(middle.attempts.map(a => a.options.maxTokens), [8192, 12000]);
+  assert.deepEqual(middle.fake.events.filter(e => e.type === 'decision' && e.purpose === 'handoff-summary').map(e => e.selected.output), [8192, 12000]);
+  middle.fake.hooks.agent_end();
+});
+
+test('summary attempts share one 90 second deadline and combine caller cancellation', async t => {
+  const deadline = new AbortController();
+  const caller = new AbortController();
+  const timeouts = [];
+  t.mock.method(AbortSignal, 'timeout', ms => { timeouts.push(ms); return deadline.signal; });
+  const scenario = await summaryRepairScenario(t, ['length', 'stop'], { streamSignal: caller.signal });
+  await scenario.run();
+  assert.deepEqual(timeouts, [90000]);
+  assert.deepEqual(scenario.deadlines, [deadline.signal, deadline.signal]);
+  assert.ok(scenario.attempts.every(a => a.options.signal !== caller.signal));
+  caller.abort();
+  assert.ok(scenario.attempts.every(a => a.options.signal.aborted));
+  scenario.fake.hooks.agent_end();
+});
+
+test('expired shared deadline prevents a length retry', async t => {
+  const deadline = new AbortController();
+  t.mock.method(AbortSignal, 'timeout', () => deadline.signal);
+  const scenario = await summaryRepairScenario(t, ['length'], { onResponse: () => deadline.abort() });
+  await assert.rejects(scenario.run(), /abort/i);
+  assert.equal(scenario.attempts.length, 1);
+  scenario.fake.hooks.agent_end();
+  assert.equal(scenario.fake.events.at(-1).failure, 'native-provider-handoff-summary-failed');
+});
+
+test('unmetered length and thrown pending streams never trigger retries', async t => {
+  const unmetered = await summaryRepairScenario(t, ['length'], { onResponse: response => { delete response.usage; } });
+  await assert.rejects(unmetered.run(), /token cap/);
+  assert.equal(unmetered.attempts.length, 1);
+  unmetered.fake.hooks.agent_end();
+  assert.equal(unmetered.fake.events.at(-1).unknownUsage, 1);
+  const thrown = await summaryRepairScenario(t, ['length'], { beforeStream: () => { throw new Error('Synthetic transport failure'); } });
+  await assert.rejects(thrown.run(), /transport failure/);
+  assert.equal(thrown.attempts.length, 1);
+  thrown.fake.hooks.agent_end();
+  assert.equal(thrown.fake.events.filter(e => e.type === 'usage_missing').length, 1);
+  assert.equal(thrown.fake.events.at(-1).unknownUsage, 1);
+});
+
+test('larger summary retry must pass a fresh budget reservation', async t => {
+  const scenario = await summaryRepairScenario(t, ['length'], { onResponse: response => { response.usage.cost.total = 1.9; } });
+  await assert.rejects(scenario.run(), /Route blocked: budget/);
+  assert.equal(scenario.attempts.length, 1);
+  assert.equal(scenario.fake.events.findLast(e => e.type === 'decision').blocked, 'budget');
+  scenario.fake.hooks.agent_end();
+  assert.equal(scenario.fake.events.at(-1).unknownUsage, 0);
+  assert.equal(scenario.fake.events.at(-1).failure, 'native-provider-handoff-summary-failed');
+});
+
+
+test('already cancelled summary caller cannot dispatch an attempt', async t => {
+  const caller = new AbortController();
+  caller.abort();
+  const scenario = await summaryRepairScenario(t, ['stop'], { streamSignal: caller.signal });
+  await assert.rejects(scenario.run(), /abort/i);
+  assert.equal(scenario.attempts.length, 0);
+  assert.equal(scenario.fake.events.filter(e => e.type === 'decision' && e.purpose === 'handoff-summary').length, 0);
+  scenario.fake.hooks.agent_end();
+  assert.equal(scenario.fake.events.at(-1).unknownUsage, 0);
+  assert.equal(scenario.fake.events.at(-1).failure, 'native-provider-handoff-summary-failed');
+});

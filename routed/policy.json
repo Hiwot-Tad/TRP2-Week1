@@ -1,5 +1,5 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "budgetUsd": 2,
   "maxRequests": 80,
   "latencyTargetMs": 12000,
@@ -41,6 +41,8 @@
   "shellMinimumTier": 1,
   "handoffSummaryUsesPreviousModel": true,
   "minimumWorkCallsBeforeStepDown": 3,
-  "summaryMaxTokens": 2048,
+  "summaryMaxTokens": 8192,
+  "summaryRetryMaxTokens": 16384,
+  "summaryMaxAttempts": 2,
   "summaryTimeoutMs": 90000
 }
