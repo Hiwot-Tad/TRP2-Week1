@@ -1,3 +1,21 @@
+# Current project status and continuation
+
+## Current recovery session: 13 December 2026
+
+The active full matrix uses run tag `week1-recovery-20261213-r2`, original snapshots from `jobs/task-cache/week1-final-r2`, parallelism 2. Do not launch duplicate controllers. Look at `jobs/runner-configs/week1-recovery-20261213-r2/attempts.json` and per-trial results; the controller manifest excludes exceptions and is not by itself a complete evaluation inventory.
+
+Original routing source and policy 1.4.1 remain frozen at commit 3ae991b. Adapter-only recovery commits fix Harbor dependency names and permit a checksum-verified archive of identical Pi 1.10.0/Node24.24.0. Runtime package metadata is committed; binary archive stays ignored. No held-out-informed routing changes are made.
+
+Known measured results: B ytmusicapi verifier0, no execution exception,71calls. Best Hermes verifier0, plugin summary cap exhausted after2meteredcalls. A Hermes verifier0, Google503 after successful calls, unknown usage on failed call. Retain all these results, including costs; do not rerun to replace legitimate failures. Google failures and unknown usage must stay explicit.
+
+Tests:21 router and42 accounting tests pass. A helper agent is enhancing evidence export to retain measured plugin failures and explicitly incomplete provider-failure snapshots; no router edits. `scripts/check-secrets.py --env-file <external runtime.env>` scans tracked files and exports without printing secrets; first audit109files,0matches.
+
+Next: let remaining jobs finish; inventory all15pairs (include failed attempts); export sanitized runs/traces with verifier outcomes; compute RESULTS and costs only from measured usage; update FAILURES/CLAIMS/KNOWN_GAPS/MEMO; scan credentials; commit and push. No actual-billing or performance superiority claims without evidence. The deadline has passed; do not backdate commits or predictions.
+
+Historical handoff below remains for provenance; its live status is superseded by this section.
+
+---
+
 # Claude handoff: TRP2 Week 1 Routed Harness
 
 Snapshot: 12 December 2026, about 22:04 Africa/Nairobi. The user reports about one hour left. Confirm the actual cutoff. Continue the existing original project; do not start over or copy the friend's submission.
