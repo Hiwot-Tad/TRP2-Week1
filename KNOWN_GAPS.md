@@ -1,6 +1,6 @@
 # Known gaps
 
-Current source: policy 1.4.1, Pi 1.10.0, Harbor 0.28.0, adapter 0.1.2. RESULTS.md and runs/accounting.json control the final run inventory and measurement status. This document does not certify successful task completion or audited spending.
+Current source: policy 1.5.0, Pi 1.10.0, Harbor 0.28.0, adapter 0.1.2. RESULTS.md and runs/accounting.json control the final run inventory and measurement status. This document does not certify successful task completion or audited spending.
 
 ## Evaluation and costs
 
@@ -28,6 +28,12 @@ Current source: policy 1.4.1, Pi 1.10.0, Harbor 0.28.0, adapter 0.1.2. RESULTS.m
 - The standalone Dockerfile uses a mutable Node 24 tag. The installer checks Node 24.24.0 and Pi release manifest checksums; the optional packaged runtime is local x64 and checked by archive SHA-256. Cross-architecture task-image compatibility is not generally proven. Full ATIF conversion is not provided.
 - The pinned Pi dependency installation reported high-severity ws and lower-severity dependency audit findings. No forced upgrade was applied. See evidence/installer-smoke.txt; no security-audit claim is made.
 - Original probabilities remain 0.30/0.10/0.45. Commit 3ae991b precedes held-out execution, but does not prove a pre-Wednesday timestamp. The unbuilt Copperline-v0 forecasts do not map automatically to this implementation; exact triggering conditions and limited exposure must be respected. Never backdate or redefine a forecast to match a new failure.
-- The current tests cover synthetic policy/accounting behavior, not task quality: 21 router tests and 49 accounting tests pass. Credential scans found no saved key matches in the checked files/history, but do not certify that arbitrary external systems never saw a credential.
+- The current tests cover synthetic policy/accounting behavior, not task quality: 30 router tests and 50 accounting tests pass. Credential scans found no saved key matches in the checked files/history, but do not certify that arbitrary external systems never saw a credential.
 
 Historical setup/availability failures and their provenance remain in FAILURES.md. Raw local Harbor jobs are retained; sanitized submitted exports must be read with their evidence-status labels.
+
+## Current quota and repair status
+
+Policy 1.5.0 follows the first evaluation and repairs summary-cap handling with a clamped 8,192-token first attempt and one 16,384-token retry under a shared deadline. Its non-heldout smoke completed a 2,910-token summary, then Gemini 3.8 Flash returned an explicit 20-requests-per-day free-tier quota error. This is distinct from the earlier 503s. No revised held-out result exists for 1.5.0.
+
+Gemini 3.5 Flash-Lite passed a separate two-call same-model SDK tool round trip using the existing Google key. SDK catalog input/output rates are 0.30/2.50 per million, versus the Nemotron paid equivalent 0.05/0.16 (6x/15.625x). Quota, live cache reuse and full cross-provider Pi/Harbor behavior for that candidate are not verified; it has not replaced the executable pool. No further inference is started while the user's rate-limit report is being clarified.

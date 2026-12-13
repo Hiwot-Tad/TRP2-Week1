@@ -1,0 +1,15 @@
+{
+  "scope": "Synthetic non-heldout native-summary repair smoke; not benchmark evidence",
+  "started_at_utc": "2026-12-13T12:42:18.864405+00:00",
+  "finished_at_utc": "2026-12-13T12:43:00.803252+00:00",
+  "policy_version": "1.5.0",
+  "exit_code": 1,
+  "answer": null,
+  "calls": 3,
+  "model_switches": 1,
+  "cache_resets": 1,
+  "summary_attempts": 1,
+  "failure": null,
+  "unknown_usage": 1,
+  "passed": false
+}

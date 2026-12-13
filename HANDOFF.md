@@ -1,3 +1,25 @@
+# Latest continuation checkpoint ? 13 December 2026
+
+User reports reaching a rate limit. New inference has been paused. A question is pending: Codex/ChatGPT usage, Google quota, or NVIDIA/OpenRouter? Also pending: project RPD limit for gemini-3.5-flash-lite. Do not start more calls until the user clarifies. Never request key values in chat.
+
+Project C:/Users/Hp/TRP2-Week1. External credentials C:/Users/Hp/.config/trp2/runtime.env. Pi only inside containers. Preserve unrelated interim modifications. Do not restart Docker or disturb code-db/code-redis. All benchmark controllers and probes have finished; do not launch duplicate jobs.
+
+Completed: first full 15-pair matrix week1-recovery-20261213-r2, frozen policy1.4.1. Verifier passes A0/5,B1/5,Best0/5. B fusesoc passed tests despite a 1,800s execution timeout. B copier and fusesoc journals were recovered as incomplete prefixes (53/37 calls); original result metadata unchanged. Full sanitized evidence, portable manifest, reports, logs and exact old source are committed under evaluations/frozen-v1/. Original plugin SHA9c9c7b5ba94eddd582fbf2a0e8305df2f780d2ceb17a476d610ce9c0041ee32b matches archive. .gitattributes preserves evidence bytes to protect hashes.
+
+Current main includes repair commit11ae79e (policy1.5.0), cherry-picked from isolated branch repair/native-summary-caps commit81e2c14. Changes ONLY pi.mjs/policy.json/router tests: start summaries8,192, retry one metered length result at16,384, clampphysicalmax, shared90s deadline, preservecaller cancellation, no provider retries. Explicit primary Node test files pass30tests; Python accounting passes50. Use explicit Node filenames, otherwise Node discovers duplicate tests in jobs/summary-repair.
+
+Live synthetic smoke jobs/summary-smoke-v150-1 completed NVIDIA summary (2,910outputtokens), committed cache reset, attemptedGoogle then failed429. Quota error explicitly says GenerateRequestsPerDayPerProjectPerModel-FreeTier quotaValue20 for gemini-3.8-flash. This is a daily quota, not just temporary503. Smoke evidence copied under evidence/summary-repair-smoke-v150.*. No new held-out evaluation after repair yet. Current executable pool still NVIDIA + Gemini3.8Flash.
+
+Alternative probe succeeded: gemini-3.5-flash-lite two same-model SDK calls toolUse?stop, answer14, reasoning low. evidence/google-flash-lite-roundtrip.json; script scripts/google-roundtrip.mjs. Catalog input0.30/output2.50/cacheRead0.03/cacheWrite0; paid-Nemotron equivalent0.05/0.16 gives6x/15.625x list gap. Google billing not independently audited. Quota notverified; user asked for RPD on AIStudio. Official docs https://aistudio.google.com/docs/pricing and /docs/rate-limits confirm model-specific/project quotas; exact active quota is dashboard-specific. No pool change yet.
+
+Next after clarification: verify FlashLite free quota; select it only if viable, update policy/pricing/docs version1.6 and test a non-heldout end-to-end routing smoke. Preserve first evaluation and predictions unchanged. Any revised evaluation must be clearly labelled post-result engineering repair/newpool, not pristine heldout tuning. If model pool changes, A must be reevaluated. Do not replace legitimate old failures silently; archive all attempts. Consider adapter finally-download/graceful deadline so future timeouts preserve journals. Do not implement unmetered retries or bypass floors. No paid API authorization.
+
+Still needed: current root RESULTS/CLAIMS/MEMO/FAILURES/KNOWN_GAPS consistency; root runs/traces for counted final revision; honest forecast outcomes+Brier (scripts/score-predictions.py), estimate audit, independent token audit, secret scan, final tests/fresh clone, commit/push. PREDICTIONS/HELDOUT unchanged; no backdating. GitHub is publicly fetchable without credentials. Latest remote may still9e03ead; push checked local progress after secret scan.
+
+Historical checkpoint below is superseded.
+
+---
+
 # Current project status and continuation
 
 ## Current recovery session: 13 December 2026

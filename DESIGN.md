@@ -1,6 +1,6 @@
 # Design
 
-The harness separates a pure routing core, a task ledger, Pi integration, and Harbor evidence collection. Policy [1.4.1](routed/policy.json) selects direct NVIDIA Nemotron economy/off and Google Gemini 3.8 Flash review/low. Its constants are explicit implementation choices; confidence 0.5 is an uncalibrated heuristic.
+The harness separates a pure routing core, a task ledger, Pi integration, and Harbor evidence collection. Policy [1.5.0](routed/policy.json) selects direct NVIDIA Nemotron economy/off and Google Gemini 3.8 Flash review/low. Its constants are explicit implementation choices; confidence 0.5 is an uncalibrated heuristic.
 
 ## Dispatch and task state
 
@@ -12,7 +12,7 @@ The harness separates a pure routing core, a task ledger, Pi integration, and Ha
 
 ## Context integrity
 
-At a completed tool boundary, the turn_end handler previews the next physical model. When it changes, Pi's native summary helper runs on the previous model through a metered stream: no tools, at most 2,048 output tokens, 90-second abort signal. Summary usage is a real inference call, not hidden overhead.
+At a completed tool boundary, the turn_end handler previews the next physical model. When it changes, Pi's native summary helper runs on the previous model through a metered stream: no tools, initially at most 8,192 output tokens and one shared 90-second deadline. One completed, metered truncation may retry from the original context at up to 16,384 tokens; both caps are clamped to the physical model limit. Each attempt reserves and settles separately, and provider/unknown failures do not retry. Summary usage is a real inference call, not hidden overhead.
 
 The handler returns a native compaction entry with firstKeptEntryId=null, retaining its summary instead of replaying foreign tool structures. It includes pending turn entries in the projected context and continues the original task. Before the next virtual dispatch, scanning the committed session branch invalidates cache state once per compaction ID. This avoids depending on entry_appended being an extension callback; the offline protocol probe observed the committed entry without a session_compact event. Summary failures close the task. Ordinary compaction remains cancelled in Best and automatic compaction is disabled.
 
@@ -31,3 +31,5 @@ Journals contain decisions, usage, model mix, cache rates, normalized costs, pro
 The runner records source/prediction hashes and explicit trial paths. The summarizer validates the five official IDs × A/B/Best, identity, configuration, execution, receipt reconciliation and usage completeness. With versioned pricing it computes token costs at configured effective and list rates; billing is not independently audited. Provider and SDK monetary observations remain separate.
 
 Code and tests were authored here; no archive implementation or results were copied. The official heldout list is committed. Source and predictions were frozen before the week1-final launch; predictions retain their historical tuning context and are not claimed as independently proven pre-Wednesday forecasts.
+
+The 1.5.0 summary repair followed the preserved first held-out evaluation; it is not the source that produced those original results. Its synthetic smoke completed a 2,910-token summary and cache reset, then hit Gemini 3.8 Flash daily quota. No successful current-pool cross-provider generation or revised held-out result is claimed.

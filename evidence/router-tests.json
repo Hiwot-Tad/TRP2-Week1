@@ -1,0 +1,6 @@
+{
+  "command": "node --experimental-test-isolation=none --test tests/receipts.test.mjs tests/router.test.mjs",
+  "checked_at_utc": "2026-12-13T12:43:05.277844+00:00",
+  "exit_code": 0,
+  "scope": "Explicit primary test files only; excludes isolated worktree copies"
+}

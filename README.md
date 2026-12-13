@@ -2,7 +2,7 @@
 
 Pi 1.10.0 / Harbor 0.28.0 harness with a pinned baseline observer, per-request routing, metered native provider handoffs, and evidence accounting. The installer pins Node 24.24.0; the standalone Dockerfile uses the Node 24 image line. The Harbor adapter is 0.1.2.
 
-Policy [1.4.1](routed/policy.json) uses direct NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b` for economy and Google `gemini-3.8-flash` for review. A pins Google, B pins NVIDIA, and Best routes between them. Live calls require `GEMINI_API_KEY` and/or `NVIDIA_API_KEY` in an external environment file. Historical OpenRouter probes do not establish current NVIDIA switching behavior.
+Policy [1.5.0](routed/policy.json) uses direct NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b` for economy and Google `gemini-3.8-flash` for review. A pins Google, B pins NVIDIA, and Best routes between them. Live calls require `GEMINI_API_KEY` and/or `NVIDIA_API_KEY` in an external environment file. Historical OpenRouter probes do not establish current NVIDIA switching behavior.
 
 ## Run and validate
 
@@ -28,7 +28,7 @@ Use `--json-output summary.json` to save figures; explicit `--markdown RESULTS.m
 ## Local development
 
 ```powershell
-node --experimental-test-isolation=none --test
+node --experimental-test-isolation=none --test tests/receipts.test.mjs tests/router.test.mjs
 python -B -m unittest discover -s tests -p test_results.py
 docker build -t trp2-routed:0.1.0 .
 ```
@@ -37,17 +37,13 @@ The launcher accepts `interactive`, `prompt <text>`, or `subtask <json-file>`. B
 
 ## Verification status
 
-Updated 13 December 2026. The recovery matrix `week1-recovery-20261213-r2` is running against the original official task snapshots. One valid B ytmusicapi trial completed with reward 0 and 71 calls. Best's first Hermes trial failed after a metered native summary reached its 2,048-token cap; this is a plugin failure, retained rather than rerun for a better result. The final comparison is pending.
+The complete first 15-pair evaluation is preserved under [evaluations/frozen-v1](evaluations/frozen-v1/README.md): A 0/5, B 1/5, Best 0/5. The B fusesoc test pass occurred despite an execution timeout. Two B timeouts have recovered incomplete journal prefixes; unknown whole-run totals are not filled with zero. Google 503s and the original 2,048-token summary cap stopped other trials.
 
-All 21 router tests and 49 evidence-accounting tests pass. These tests do not establish task success. The current plugin hash matches the pre-evaluation freeze. Adapter 0.1.2 can upload a checksum-verified archive of the same Pi/Node runtime to reduce network installation delays. To prepare that optional local archive after building the image:
+Current policy 1.5.0 is a disclosed post-evaluation summary repair. All 30 explicit router tests and 50 accounting tests pass. Its non-heldout smoke completed a 2,910-token summary and cache reset, then Google returned a daily 20-request quota error for Gemini 3.8 Flash. It has no revised held-out evaluation yet. A separate Gemini 3.5 Flash-Lite same-model SDK tool round trip passed; that candidate's account quota and full Pi/Harbor routing remain unverified. The executable pool still uses Gemini 3.8 Flash pending selection.
 
-```powershell
-python scripts/prepare-runtime.py
-```
+Adapter 0.1.2 can upload a checksum-verified archive of the pinned runtime to reduce network installation delays. After building the image, `python scripts/prepare-runtime.py` prepares it under ignored jobs/runtime/. Setup differences are separated from agent execution in the results. The archived first plugin bytes match Harbor's recorded plugin SHA-256.
 
-The archive stays under ignored `jobs/runtime/`, contains no plugin or host credentials, and is not a substitute for the committed source installer. Installation method affects setup walltime; agent execution and full trial time are reported separately. Use `--task-cache jobs/task-cache/week1-final-r2` only to reuse the original downloaded five-task snapshot.
-
-See [POLICY.md](POLICY.md), [DESIGN.md](DESIGN.md), and [KNOWN_GAPS.md](KNOWN_GAPS.md) for exact behavior and limits.
+See [POLICY.md](POLICY.md), [DESIGN.md](DESIGN.md), and [KNOWN_GAPS.md](KNOWN_GAPS.md) for behavior and limits.
 
 ## Contributions and upstream credit
 

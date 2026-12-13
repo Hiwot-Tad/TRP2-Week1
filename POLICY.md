@@ -1,6 +1,6 @@
 # Routing policy
 
-The executable source is [routed/policy.json](routed/policy.json), version 1.4.1, together with [core.mjs](routed/core.mjs), [task.mjs](routed/task.mjs), [pi.mjs](routed/pi.mjs), and [paths.mjs](routed/paths.mjs). These rules describe Best; A/B differences are explicit below.
+The executable source is [routed/policy.json](routed/policy.json), version 1.5.0, together with [core.mjs](routed/core.mjs), [task.mjs](routed/task.mjs), [pi.mjs](routed/pi.mjs), and [paths.mjs](routed/paths.mjs). These rules describe Best; A/B differences are explicit below.
 
 | Tier | Physical provider / model | Requested effort | Latency forecast |
 |---|---|---|---|
@@ -33,7 +33,9 @@ One call may be pending at a time. Completion reconciles the reservation against
 
 ## Native provider handoff
 
-After a completed tool turn, Best previews the next work route. A physical provider/model change triggers Pi's native generateSummaryWithUsage helper on the previous physical model. The helper receives the projected context including pending turn entries. Its no-tools call is logged as decision.purpose=handoff-summary, capped at 2,048 output tokens with a 90-second abort signal, and consumes normal budget/request allowance.
+After a completed tool turn, Best previews the next work route. A physical provider/model change triggers Pi's native generateSummaryWithUsage helper on the previous physical model. The helper receives the projected context including pending turn entries. Its no-tools call is logged as decision.purpose=handoff-summary, initially capped at 8,192 output tokens, clamped to the physical model limit, with one shared 90-second deadline, and consumes normal budget/request allowance.
+
+A completed, metered summary ending at its token cap may retry once at up to 16,384 tokens, clamped to the physical limit. Both attempts regenerate the original context and are separately reserved and settled. There are at most two attempts, and only a complete summary can become a compaction. Provider errors, unknown usage, thrown streams, cancellation and budget rejection do not qualify for this retry. Caller cancellation is combined with the shared deadline.
 
 Only this summary purpose may use a previous-model pin below the current work floor: it must match the previous tier and have exactly that one model available. It cannot run tools. The turn_end handler returns a native compaction entry with firstKeptEntryId=null and continues the task. Before subsequent virtual dispatch, the session branch is scanned for committed compactions; IDs deduplicate cache invalidation. A session_compact hook also handles delivered compaction events. Summary failure emits task_error, records failure and stops further handoff dispatch. Ordinary manual/model-driven compaction is cancelled in Best; automatic compaction remains disabled.
 

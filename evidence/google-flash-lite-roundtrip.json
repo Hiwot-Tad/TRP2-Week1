@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-13T12:52:45.901Z",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "google",
+  "reasoning": "low",
+  "catalog": {
+    "cost": {
+      "input": 0.3,
+      "output": 2.5,
+      "cacheRead": 0.03,
+      "cacheWrite": 0
+    },
+    "maxTokens": 65536,
+    "reasoning": true
+  },
+  "calls": [
+    {
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "stopReason": "toolUse",
+      "usage": {
+        "input": 78,
+        "output": 16,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 94,
+        "cost": {
+          "input": 0.0000234,
+          "output": 0.00004,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0000634,
+          "totalFromProvider": false
+        }
+      },
+      "elapsedMs": 4525,
+      "error": null
+    },
+    {
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "stopReason": "stop",
+      "usage": {
+        "input": 107,
+        "output": 2,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 109,
+        "cost": {
+          "input": 0.0000321,
+          "output": 0.000005,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0000371,
+          "totalFromProvider": false
+        }
+      },
+      "elapsedMs": 773,
+      "error": null
+    }
+  ],
+  "passed": true,
+  "answer": "14"
+}
