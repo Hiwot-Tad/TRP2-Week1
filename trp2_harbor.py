@@ -14,11 +14,32 @@ class RoutedAgent(BaseInstalledAgent):
         return "trp2-routed"
 
     def version(self) -> str:
-        return "0.1.1"
+        return "0.1.2"
 
     async def install(self, environment: BaseEnvironment) -> None:
         result = await environment.exec(command="test -f /opt/pi/node_modules/@earendil-works/pi-coding-agent/package.json && pi --version")
         if result.return_code == 0 and (result.stdout or "").strip() == "1.10.0":
+            return
+        runtime = Path(__file__).resolve().parent / "jobs" / "runtime"
+        archive = runtime / "pi-runtime.tar.gz"
+        manifest_file = runtime / "runtime-manifest.json"
+        if archive.is_file() and manifest_file.is_file():
+            manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+            expected = manifest["sha256"]
+            if manifest["pi_version"] != "1.10.0" or manifest["node_version"] != "v24.24.0":
+                raise RuntimeError("Runtime manifest platform mismatch")
+            if hashlib.sha256(archive.read_bytes()).hexdigest() != expected:
+                raise RuntimeError("Runtime archive checksum mismatch")
+            await environment.upload_file(archive, "/tmp/trp2-pi-runtime.tar.gz")
+            installed = await self.exec_as_root(environment,
+                command="echo " + quote(expected + "  /tmp/trp2-pi-runtime.tar.gz") +
+                        " | sha256sum -c - && tar -xzf /tmp/trp2-pi-runtime.tar.gz -C / && chmod -R a+rX /opt/pi",
+                timeout_sec=180)
+            if installed.return_code:
+                raise RuntimeError("Pinned offline runtime installation failed")
+            verified = await self.exec_as_agent(environment, command="/usr/local/bin/pi --version && /usr/local/bin/node --version")
+            if (verified.stdout or "").strip().splitlines() != ["1.10.0", "v24.24.0"]:
+                raise RuntimeError("Pinned offline runtime did not verify")
             return
         await self.ensure_system_dependencies(environment, ("curl",))
         installer = Path(__file__).resolve().parent / "scripts" / "install-pi.sh"
@@ -47,7 +68,7 @@ class RoutedAgent(BaseInstalledAgent):
         trace = "/tmp/trp2-harbor-receipts.jsonl"
         configuration = self.extra_env.get("TRP2_CONFIGURATION", "Best")
         result = await environment.exec(
-            command="node /opt/trp2/routed/launch.mjs prompt " + quote(instruction),
+            command="PATH=/usr/local/bin:$PATH /usr/local/bin/node /opt/trp2/routed/launch.mjs prompt " + quote(instruction),
             env={"TRP2_TRACE": trace}, timeout_sec=1800,
         )
         logs = Path(self.logs_dir)

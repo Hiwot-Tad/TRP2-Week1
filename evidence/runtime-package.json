@@ -1,0 +1,11 @@
+{
+  "archive": "pi-runtime.tar.gz",
+  "sha256": "08306716b5848076ffe9fc7fe8c4775b5f0d4ea169b280ffc59e9248faedd2ef",
+  "bytes": 72818331,
+  "entries": 17482,
+  "source_image": "sha256:7089d18230385223e32d19aa6a9496c11a33f6f68b6c3daead7a31ba714adbb3",
+  "pi_version": "1.10.0",
+  "node_version": "v24.24.0",
+  "contains_plugin": false,
+  "contains_credentials": false
+}
