@@ -61,7 +61,9 @@ NOTES = {
     "computed_cost_per_passed": "For computed_effective/list fields, sum token-derived configured bucket costs across all counted tasks / passes; null for zero passes. cached input = cacheRead, uncached input = input + cacheWrite. No configured amount is labeled provider-reported.",
     "cache_hit_rate": "sum(cacheRead tokens) / sum(input + cacheRead + cacheWrite tokens); null for zero denominator.",
     "median_call_elapsed": "Median of usage.elapsedMs over calls, in milliseconds; not median of trial medians.",
-    "walltime": "Trial finished_at - started_at, seconds, including environment/agent setup and verification.",
+    "walltime": "Trial finished_at - started_at, seconds, including environment/agent setup and verification. Setup/cache differences do not establish routing speed improvements.",
+    "agent_execution": "Harbor agent_execution.finished_at - started_at, seconds; separate from full trial walltime. Missing legacy phase timestamps remain null.",
+    "blocked": "Explicit blocked=true with no selected route or usage is non-dispatched; no zero usage is fabricated. Only usage-paired decisions establish dispatch.",
     "switchcount": "Adjacent admitted-route changes in (provider, model); effort_changes counts effort changes independently, including simultaneous model changes. In complete evidence each route has one completed call. First route is not a switch; reset per task.",
     "pinnedA": "pinnedACounterfactualUsd (legacy pinnedAUsd), if non-null, is a counterfactual estimate, never measured baseline evidence.",
     "null": "Unknown/unsupported (or zero-denominator ratio); see errors. No missing value becomes zero.",
@@ -165,6 +167,31 @@ def official_ids():
     return sorted(ids)
 
 
+def matches_task_name(name, task_id):
+    # Never strip arbitrary prefixes, whitespace, paths, or repeated namespaces.
+    return name == task_id or name == "swe-rebench/" + task_id
+
+
+def phase_duration(result, require):
+    phase = result.get("agent_execution")
+    if phase is None:
+        return None
+    try:
+        start, end = [datetime.fromisoformat(phase[k].replace("Z", "+00:00")) for k in ("started_at", "finished_at")]
+        duration = (end - start).total_seconds()
+        require(number(duration), "negative/nonfinite agent_execution duration")
+        trial_start, trial_end = [datetime.fromisoformat(result[k].replace("Z", "+00:00")) for k in ("started_at", "finished_at")]
+        require(trial_start <= start <= end <= trial_end, "agent_execution outside trial timestamps")
+        return duration if number(duration) else None
+    except (KeyError, ValueError, TypeError, AttributeError):
+        require(False, "missing/invalid agent_execution timestamps")
+        return None
+
+
+def blocked_decision(decision):
+    return decision.get("blocked") is True and decision.get("selected") is None and decision.get("dispatched") is not True
+
+
 def analyze_trial(directory, task_id, configuration, pricing=None):
     errors = []
     warnings = []
@@ -182,7 +209,7 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
     if not all(isinstance(r, dict) for r in records):
         raise ValueError("receipt lines must be objects")
     require(result.get("schema_version", 1) == 1, "unsupported Harbor result schema")
-    require(result.get("task_name") == task_id, "trial task_name differs from manifest official ID")
+    require(matches_task_name(result.get("task_name"), task_id), "trial task_name differs from manifest official ID")
     require(isinstance(result.get("id"), str) and bool(result["id"]), "missing trial id")
     require(not result.get("exception_info"), "trial execution exception")
     require(not result.get("step_results"), "multi-step evidence unsupported")
@@ -198,6 +225,7 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
             walltime = None
     except (KeyError, ValueError, TypeError):
         errors.append("missing/invalid trial timestamps")
+    agent_duration = phase_duration(result, require)
     agent = result.get("agent_result") or {}
     metadata = agent.get("metadata") or {}
     require(metadata.get("exit_code") == 0 and type(metadata.get("exit_code")) is int, "missing/nonzero agent exit_code")
@@ -225,16 +253,20 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
     require(not task_failed, "task_error event or non-null task_receipt.failure")
     require(not any(r.get("type") in ("usage_missing", "error", "exception", "provider_error") or r.get("exception") or r.get("error") for r in records), "provider exception or missing usage event")
     require(bool(calls), "no usage records")
+    admitted = [d for d in decisions if not blocked_decision(d)]
+    decision_sequences = [d.get("sequence") for d in decisions]
+    require(all(integer(s) and s > 0 for s in decision_sequences) and decision_sequences == list(range(1, len(decisions) + 1)), "duplicate/missing/out-of-order decision sequence")
     sequences = [r.get("sequence") for r in calls]
-    require(all(integer(s) and s > 0 for s in sequences) and sequences == list(range(1, len(calls) + 1)), "duplicate/missing/out-of-order counted call sequence")
-    require([r.get("sequence") for r in decisions] == sequences, "decision/usage sequences do not reconcile")
+    require(all(integer(s) and s > 0 for s in sequences) and sequences == sorted(set(sequences)), "duplicate/missing/out-of-order counted call sequence")
+    require([r.get("sequence") for r in admitted] == sequences, "decision/usage sequences do not reconcile")
+    require(all(isinstance(d.get("selected"), dict) and not d.get("blocked") and d.get("dispatched") is not False for d in admitted), "invalid/blocked admitted decision")
     selected = {d.get("sequence"): d.get("selected") or {} for d in decisions}
     purposes = {d.get("sequence"): d.get("purpose") for d in decisions}
     pending_sequence = None
     for record in records:
         if record.get("type") == "decision":
             require(pending_sequence is None, "new decision before previous call settled")
-            pending_sequence = record.get("sequence")
+            pending_sequence = None if blocked_decision(record) else record.get("sequence")
         elif record.get("type") == "usage":
             require(pending_sequence is not None and pending_sequence == record.get("sequence"), "usage precedes or mismatches decision")
             pending_sequence = None
@@ -252,6 +284,7 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
             require(sum(call[k] for k in TOKENS) == call["totalTokens"], "token buckets do not sum to totalTokens")
         require(number(call.get("elapsedMs")), "unknown required per-call elapsedMs")
         require(all(isinstance(call.get(k), str) and call[k] for k in ("provider", "model", "effort")), "unknown call identity")
+        require(call.get("dispatched") is not False, "usage contradicts non-dispatched status")
         decision = selected.get(call.get("sequence"), {})
         require(all(call.get(k) == decision.get(k) for k in ("provider", "model", "effort")), "usage identity differs from selected decision")
         require(number(call.get("usd")) or pricing is not None and call.get("usd") is None, "unknown usage cost")
@@ -305,7 +338,7 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
     pricing_models = {}
     if pricing is not None:
         computed, pricing_models = priced_costs(calls, pricing, require)
-    identities = [tuple((d.get("selected") or {}).get(k) for k in ("provider", "model", "effort")) for d in decisions if d.get("selected")]
+    identities = [tuple((d.get("selected") or {}).get(k) for k in ("provider", "model", "effort")) for d in admitted if d.get("selected")]
     switches = sum(a[:2] != b[:2] for a, b in zip(identities, identities[1:]))
     effort_changes = sum(a[2] != b[2] for a, b in zip(identities, identities[1:]))
     for key, expected in (("providerModelSwitches", switches), ("effortChanges", effort_changes)):
@@ -322,7 +355,9 @@ def analyze_trial(directory, task_id, configuration, pricing=None):
                                    "plugin_loaded": metadata.get("plugin_loaded"), "observer_loaded": metadata.get("observer_loaded")},
         "sources": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (result_path, receipts_path)},
         "passed": reward == 1 if valid_reward and not result.get("exception_info") and not task_failed else None,
-        "walltime_seconds": walltime, "calls": len(calls), "tokens": tokens,
+        "walltime_seconds": walltime, "agent_execution_seconds": agent_duration,
+        "calls": len(calls), "dispatched_calls": len(calls),
+        "blocked_decisions": sum(blocked_decision(d) for d in decisions), "tokens": tokens,
         "handoff_summary_calls": sum(purposes.get(c.get("sequence")) == "handoff-summary" for c in calls),
         "total_cost_usd_actual": actual, "cost_buckets_usd_actual": buckets,
         "cost_basis": EFFECTIVE_BASIS if pricing is not None else "provider-reported actuals required; no configured pricing",
@@ -370,7 +405,10 @@ def figures(trials):
             "switchcount": sum(t["switchcount"] for t in trials),
             "provider_model_switches": sum(t["provider_model_switches"] for t in trials),
             "effort_changes": sum(t["effort_changes"] for t in trials),
-            "per_task_walltime_seconds": {t["task_id"]: t["walltime_seconds"] for t in trials}}
+            "per_task_walltime_seconds": {t["task_id"]: t["walltime_seconds"] for t in trials},
+            "per_task_agent_execution_seconds": {t["task_id"]: t["agent_execution_seconds"] for t in trials},
+            "dispatched_calls": sum(t["dispatched_calls"] for t in trials),
+            "blocked_decisions": sum(t["blocked_decisions"] for t in trials)}
     for basis, values in computed.items():
         suffix = "_usd_computed_" + basis
         computed_total = known_sum(values.values())

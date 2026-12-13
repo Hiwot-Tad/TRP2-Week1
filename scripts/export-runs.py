@@ -16,10 +16,12 @@ import json
 import math
 from pathlib import Path
 import re
+import runpy
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIGS = ("A", "B", "Best")
+ACCOUNTING = runpy.run_path(str(ROOT / "scripts" / "summarize-results.py"))
 # No broad glob or recursive copy: add other audited Harbor log names explicitly.
 OPTIONAL = ("agent/stdout.txt", "agent/stderr.txt",
             "agent/agent.log", "agent/setup-stdout.txt", "agent/setup-stderr.txt",
@@ -27,7 +29,7 @@ OPTIONAL = ("agent/stdout.txt", "agent/stderr.txt",
 RESULT_FIELDS = ("schema_version", "id", "task_name", "trial_name", "trial_uri",
                  "task_id", "source", "task_checksum", "started_at", "finished_at",
                  "agent_result", "verifier_result", "reward_valid", "exception_info",
-                 "step_results")
+                 "step_results", "agent_execution", "environment_setup", "agent_setup", "verifier")
 SENSITIVE_KEY = re.compile(r"(^|[_-])(env|environment|config|credentials?|secrets?|password|authorization|cookie|api[_-]?key|access[_-]?token|refresh[_-]?token|private[_-]?key)(s|[_-].*)?$", re.I)
 ASSIGNMENT = re.compile(r"(?i)(\b[A-Z0-9_-]*(?:API[_-]?KEY|ACCESS[_-]?TOKEN|REFRESH[_-]?TOKEN|PASSWORD|SECRET|AUTHORIZATION|COOKIE)\b[\"']?\s*[:=]\s*)(?:\"[^\"\r\n]*\"|'[^'\r\n]*'|[^\s,;}]+)")
 TOKEN = re.compile(r"\b(?:sk-(?:or-v1-)?[A-Za-z0-9_-]{16,}|AIza[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9_]{20,})\b")
@@ -118,13 +120,15 @@ def trial(directory, task, config):
             raw[name], sources[name] = read_evidence(directory, name)
     result = parse(raw["result.json"].decode("utf-8-sig"))
     require(isinstance(result, dict), "result must be an object")
-    require(result.get("task_name") == task, "result task_name differs from official ID")
+    require(result.get("schema_version", 1) == 1, "unsupported Harbor result schema")
+    require(ACCOUNTING["matches_task_name"](result.get("task_name"), task), "result task_name differs from official ID")
     require(isinstance(result.get("id"), str) and result["id"], "missing trial ID")
     require(not result.get("exception_info") and not result.get("step_results"), "execution exception/multi-step trial is not complete evidence")
     for key in ("started_at", "finished_at"):
         require(isinstance(result.get(key), str), "missing trial timestamp")
     start, end = [datetime.fromisoformat(result[k].replace("Z", "+00:00")) for k in ("started_at", "finished_at")]
     require(end >= start, "negative trial duration")
+    agent_duration = ACCOUNTING["phase_duration"](result, require)
     agent = result.get("agent_result") or {}
     metadata = agent.get("metadata") or {}
     require(metadata.get("configuration") == config, "configuration metadata mismatch")
@@ -139,7 +143,7 @@ def trial(directory, task, config):
     require(records and all(isinstance(r, dict) for r in records), "empty/invalid journal")
     starts = [r for r in records if r.get("type") == "task_start"]
     receipts = [r for r in records if r.get("type") == "task_receipt"]
-    require(len(starts) == len(receipts) == 1 and records[-1].get("type") == "task_receipt", "require one start and final receipt")
+    require(len(starts) == len(receipts) == 1 and records[0].get("type") == "task_start" and records[-1].get("type") == "task_receipt", "require one start and final receipt")
     identity = starts[0].get("id")
     require(isinstance(identity, str) and identity and all(r.get("id") == identity for r in records), "mixed/missing journal identities")
     for r in records:
@@ -147,39 +151,66 @@ def trial(directory, task, config):
     if config != "Best":
         require(starts[0].get("configuration") == config, "missing baseline journal configuration")
     receipt = receipts[0]
-    require(not receipt.get("failure") and not any(r.get("type") in ("task_error", "usage_missing") for r in records), "incomplete/failed task execution")
-    require(receipt.get("unknownUsage") == 0, "unknown usage evidence")
+    require(receipt.get("failure") is None and not any(r.get("type") in ("task_error", "usage_missing", "error", "exception", "provider_error") or r.get("exception") or r.get("error") for r in records), "incomplete/failed task execution")
+    require(type(receipt.get("unknownUsage")) is int and receipt["unknownUsage"] == 0, "unknown usage evidence")
     decisions = [r for r in records if r.get("type") == "decision"]
     usages = [r for r in records if r.get("type") == "usage"]
-    require(decisions and len(usages) == len(decisions), "missing decision/usage pairs")
-    require(receipt.get("completed") == len(usages) and receipt.get("decisions") == len(decisions), "receipt call counts disagree")
+    admitted = [d for d in decisions if not ACCOUNTING["blocked_decision"](d)]
+    require(decisions and usages and len(usages) == len(admitted), "missing decision/usage pairs")
+    require(type(receipt.get("completed")) is int and type(receipt.get("decisions")) is int and receipt["completed"] == len(usages) and receipt["decisions"] == len(decisions), "receipt call counts disagree")
+    require(type(receipt.get("successful")) is int and receipt["successful"] == len(usages), "receipt successful calls disagree")
     by_sequence = {}
     for usage in usages:
         sequence = usage.get("sequence")
         require(type(sequence) is int and sequence > 0 and sequence not in by_sequence, "duplicate/invalid usage sequence")
         require(all(number(usage.get(k)) for k in ("input", "output", "cacheRead", "cacheWrite", "totalTokens", "usd")), "missing/nonfinite actual usage; no values inferred")
+        require(usage.get("stopReason") in ("stop", "length", "toolUse"), "provider execution failure/unknown stopReason")
+        require(usage.get("dispatched") is not False, "usage contradicts non-dispatched status")
+        require(all(type(usage.get(k)) is int and usage[k] >= 0 for k in ("input", "output", "cacheRead", "cacheWrite", "totalTokens")), "unknown required token usage")
+        require(sum(usage[k] for k in ("input", "output", "cacheRead", "cacheWrite")) == usage["totalTokens"], "token buckets do not sum")
+        require(number(usage.get("elapsedMs")), "unknown call elapsedMs")
         require(usage.get("modelMatches") is True and usage.get("measured") is True, "unmatched/unmeasured usage")
+        require(all(isinstance(usage.get(k), str) and usage[k] for k in ("provider", "model", "effort")), "unknown usage identity")
+        require(usage.get("costSource") in ("provider", "catalog"), "unknown cost provenance")
+        require((usage["costSource"] == "provider") == (usage.get("costFromProvider") is True), "inconsistent cost provenance")
         by_sequence[sequence] = usage
     require([d.get("sequence") for d in decisions] == list(range(1, len(decisions) + 1)), "decision sequence gaps/duplicates")
+    require([d.get("sequence") for d in admitted] == list(by_sequence), "decision/usage sequences do not reconcile")
+    pending = None
+    for record in records:
+        if record.get("type") == "decision":
+            require(pending is None, "new decision before previous usage")
+            pending = None if ACCOUNTING["blocked_decision"](record) else record.get("sequence")
+        elif record.get("type") == "usage":
+            require(pending is not None and pending == record.get("sequence"), "usage precedes/mismatches decision")
+            pending = None
+    require(pending is None, "unsettled decision")
+    require(metadata.get("usage_records") == len(usages), "Harbor usage_records mismatch")
+    for key, buckets in (("n_input_tokens", ("input", "cacheRead", "cacheWrite")), ("n_cache_tokens", ("cacheRead",)), ("n_output_tokens", ("output",))):
+        require(agent.get(key) == sum(u[k] for u in usages for k in buckets), "Harbor token totals mismatch: " + key)
     outcome = {"reward": reward, "passed": reward == 1, "reward_valid": True,
                "verifier_result": clean(result["verifier_result"]), "source_trial": str(directory)}
     trace = []
     for decision in decisions:
-        require(isinstance(decision.get("selected"), dict) and not decision.get("blocked"), "uncompleted/blocked decision")
-        require(all(key in decision for key in ("engineInput", "advice", "policyRule", "estimates")), "missing original engine/advice/rule/estimates")
-        require(isinstance(decision["estimates"], list) and decision["estimates"], "missing estimates")
+        blocked = ACCOUNTING["blocked_decision"](decision)
+        if not blocked:
+            require(isinstance(decision.get("selected"), dict) and not decision.get("blocked") and decision.get("dispatched") is not False, "uncompleted/blocked decision")
+        if config == "Best":
+            require(all(key in decision for key in ("engineInput", "advice", "policyRule", "estimates")), "missing original engine/advice/rule/estimates")
+            require(isinstance(decision["estimates"], list) and decision["estimates"], "missing estimates")
         usage = by_sequence.get(decision["sequence"])
-        require(usage is not None, "decision has no usage")
-        require(all(usage.get(k) == decision["selected"].get(k) for k in ("provider", "model")), "selected model differs from usage")
+        require((usage is None) == blocked, "decision has missing or contradictory usage")
+        if usage is not None:
+            require(all(usage.get(k) == decision["selected"].get(k) for k in ("provider", "model", "effort")), "selected identity differs from usage")
         errors = []
-        actual = usage["usd"] if usage.get("costFromProvider") is True and usage.get("costSource") == "provider" else None
-        if actual is None:
+        actual = usage["usd"] if usage is not None and usage.get("costFromProvider") is True and usage.get("costSource") == "provider" else None
+        if usage is not None and actual is None:
             errors.append("Provider actual spend unknown; usd is normalized/catalog or unprovenanced.")
-        if usage.get("stopReason") in ("error", "aborted"):
+        if usage is not None and usage.get("stopReason") in ("error", "aborted"):
             errors.append("Recorded call failure retained; see original journal.")
         trace.append({"task_id": task, "configuration": config, "sequence": decision["sequence"],
                       "purpose": decision.get("purpose"), "decision": clean(decision),
-                      "actualUsage": clean(usage), "providerActualUsd": actual,
+                      "actualUsage": clean(usage), "dispatched": usage is not None, "providerActualUsd": actual,
                       "taskVerifierOutcome": outcome, "taskReceipt": clean(receipt),
                       "sources": sources, "errors": errors})
     files = {}
@@ -195,7 +226,9 @@ def trial(directory, task, config):
             files[name] = redact(data.decode("utf-8-sig", errors="replace")).encode("utf-8")
     return files, trace, {"task_id": task, "configuration": config, "trial_id": result["id"],
         "receipt_id": identity, "source_trial": str(directory), "reward": reward,
-        "passed": reward == 1, "recorded_call_failures": [u["sequence"] for u in usages if u.get("stopReason") in ("error", "aborted")],
+        "passed": reward == 1, "walltime_seconds": (end - start).total_seconds(),
+        "agent_execution_seconds": agent_duration, "dispatched_calls": len(usages),
+        "blocked_decisions": len(decisions) - len(admitted), "recorded_call_failures": [u["sequence"] for u in usages if u.get("stopReason") in ("error", "aborted")],
         "handoff_summary_calls": sum(d.get("purpose") == "handoff-summary" for d in decisions),
         "sources": sources}, sources["agent/trp2-receipts.jsonl"]["sha256"]
 
@@ -236,7 +269,7 @@ def prepare(manifest, output):
         "manifest": {"path": str(manifest), "sha256": sha(content)},
         "official_ids": {"path": str(heldout), "sha256": sha(heldout.read_bytes())},
         "sanitization": "Allowlisted evidence only; config/env/auth excluded, result config omitted, text patterns redacted. Parent credential audit required.",
-        "selection": "Only the 15 explicitly manifested trials are exported, including reward-0 trials and recorded call failures. Other attempts remain at their original paths; no discovery, replacement or reruns performed."}
+        "selection": "Only the 15 explicitly manifested trials are exported, including reward-0 trials. Infrastructure/provider failures and unknown usage are rejected. Other attempts remain at their original paths; no discovery, replacement or reruns performed."}
     planned[Path("runs") / "export-index.json"] = dump(export_index).encode("utf-8")
     protected = [manifest, heldout] + list(seen_paths)
     for relative in planned:

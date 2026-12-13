@@ -464,6 +464,148 @@ class ResultsTests(unittest.TestCase):
         self.assertEqual(report["median_call_elapsed_ms"], 6)
         self.assertEqual(report["switchcount"], 2)
 
+    def test_exact_task_namespace_only(self):
+        result, records = fixture()
+        result["task_name"] = "swe-rebench/synthetic-task"
+        self.assertTrue(self.analyze(result, records)["complete"])
+        for name in ("other/synthetic-task", "swe-rebench/swe-rebench/synthetic-task",
+                     "swe-rebench/../synthetic-task", "swe-rebench/synthetic-task ", "synthetic-task/extra"):
+            result["task_name"] = name
+            self.assertFalse(self.analyze(result, records)["complete"], name)
+
+    def test_agent_execution_separate_from_walltime(self):
+        result, records = fixture()
+        result["agent_execution"] = {"started_at": "2026-01-01T00:00:01Z", "finished_at": "2026-01-01T00:00:03Z"}
+        report = self.analyze(result, records)
+        self.assertTrue(report["complete"], report["errors"])
+        self.assertEqual(report["walltime_seconds"], 4)
+        self.assertEqual(report["agent_execution_seconds"], 2)
+        self.assertEqual(report["per_task_agent_execution_seconds"], {"synthetic-task": 2})
+        result.pop("agent_execution")
+        self.assertIsNone(self.analyze(result, records)["agent_execution_seconds"])
+        for phase in ({}, {"started_at": "invalid", "finished_at": "invalid"},
+                      {"started_at": "2026-01-01T00:00:03Z", "finished_at": "2026-01-01T00:00:01Z"},
+                      {"started_at": "2025-12-31T23:59:59Z", "finished_at": "2026-01-01T00:00:03Z"}):
+            result["agent_execution"] = phase
+            self.assertFalse(self.analyze(result, records)["complete"])
+
+    def blocked_fixture(self):
+        result, records = fixture(configuration="Best")
+        records.insert(1, {"type": "decision", "id": "synthetic-session", "sequence": 1,
+                           "blocked": True, "dispatched": False, "selected": None,
+                           "engineInput": {}, "advice": {}, "policyRule": "budget", "estimates": [{}]})
+        records[2]["sequence"] = records[3]["sequence"] = 2
+        records[2].update(engineInput={}, advice={}, policyRule="admit", estimates=[{}])
+        records[-1]["decisions"] = 2
+        result["verifier_result"]["rewards"]["reward"] = 0
+        return result, records
+
+    def test_blocked_decision_has_no_usage_and_reward_zero_counts(self):
+        result, records = self.blocked_fixture()
+        report = self.analyze(result, records, "Best")
+        self.assertTrue(report["complete"], report["errors"])
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["calls"], 1)
+        self.assertEqual(report["dispatched_calls"], 1)
+        self.assertEqual(report["blocked_decisions"], 1)
+        self.assertEqual(report["tokens"]["output"], 10)
+        self.assertEqual(report["switchcount"], 0)
+        self.assertEqual(report["total"], 1)
+        for changes in ({"blocked": False}, {"dispatched": True}, {"selected": records[2]["selected"]}):
+            bad = copy.deepcopy(records)
+            bad[1].update(changes)
+            self.assertFalse(self.analyze(result, bad, "Best")["complete"])
+
+    def export_fixture(self, result, records, config="A"):
+        exporter = runpy.run_path(str(ROOT / "scripts" / "export-runs.py"))
+        raw = {"result.json": json.dumps(result).encode(),
+               "agent/trp2-receipts.jsonl": "\n".join(json.dumps(r) for r in records).encode(),
+               "verifier/reward.txt": str(result["verifier_result"]["rewards"]["reward"]).encode()}
+        def read(directory, name):
+            data = raw.get(name, b"synthetic log")
+            return data, {"path": str(directory / name), "sha256": exporter["sha"](data)}
+        with patch.dict(exporter["trial"].__globals__, read_evidence=read), patch.object(Path, "exists", return_value=False):
+            return exporter["trial"](Path("synthetic-trial"), "synthetic-task", config)
+
+    def test_export_baseline_namespace_reward_zero_and_phase(self):
+        result, records = fixture()
+        result["task_name"] = "swe-rebench/synthetic-task"
+        result["verifier_result"]["rewards"]["reward"] = 0
+        result["agent_execution"] = {"started_at": "2026-01-01T00:00:01Z", "finished_at": "2026-01-01T00:00:03Z"}
+        files, trace, info, _ = self.export_fixture(result, records)
+        self.assertFalse(info["passed"])
+        self.assertEqual(info["walltime_seconds"], 4)
+        self.assertEqual(info["agent_execution_seconds"], 2)
+        self.assertEqual(json.loads(files["result.json"])["agent_execution"], result["agent_execution"])
+        self.assertTrue(trace[0]["dispatched"])
+        result["task_name"] = "wrong/synthetic-task"
+        with self.assertRaisesRegex(ValueError, "official ID"):
+            self.export_fixture(result, records)
+
+    def test_export_blocked_null_usage_and_dispatch_count(self):
+        result, records = self.blocked_fixture()
+        _, trace, info, _ = self.export_fixture(result, records, "Best")
+        self.assertIsNone(trace[0]["actualUsage"])
+        self.assertIsNone(trace[0]["providerActualUsd"])
+        self.assertFalse(trace[0]["dispatched"])
+        self.assertTrue(trace[1]["dispatched"])
+        self.assertEqual(info["blocked_decisions"], 1)
+        self.assertEqual(info["dispatched_calls"], 1)
+        self.assertFalse(info["passed"])
+        records[1]["dispatched"] = True
+        with self.assertRaises(ValueError):
+            self.export_fixture(result, records, "Best")
+
+    def test_export_rejects_errors_unknown_usage_and_reordered_journal(self):
+        for change in ("provider", "unknown", "order", "failure", "mismatch", "blocked_usage"):
+            with self.subTest(change=change):
+                result, records = fixture()
+                if change == "provider":
+                    records[2]["stopReason"] = "error"
+                elif change == "unknown":
+                    records[2]["input"] = None
+                elif change == "order":
+                    records[1], records[2] = records[2], records[1]
+                elif change == "failure":
+                    records[-1]["failure"] = False
+                elif change == "mismatch":
+                    result["agent_result"]["n_input_tokens"] = 0
+                else:
+                    records[1].update(blocked=True, selected=None, dispatched=False)
+                with self.assertRaises(ValueError):
+                    self.export_fixture(result, records)
+
+    def test_export_full_matrix_dry_run_retains_reward_zero(self):
+        exporter = runpy.run_path(str(ROOT / "scripts" / "export-runs.py"))
+        manifest, files = self.build_manifest()
+        original = Path.read_bytes
+        def read_bytes(path):
+            if path.name == "HELDOUT.md":
+                return original(path)
+            return files["manifest.json" if path.name == "manifest.json" else str(path.resolve())].encode()
+        def read_evidence(directory, name):
+            if name == "result.json":
+                result = json.loads(files[str((directory / name).resolve())])
+                result["task_name"] = "swe-rebench/" + result["task_name"]
+                result["verifier_result"]["rewards"]["reward"] = 0
+                data = json.dumps(result).encode()
+            elif name == "agent/trp2-receipts.jsonl":
+                records = [json.loads(line) for line in files[str((directory / name).resolve())].splitlines()]
+                if records[0]["configuration"] == "Best":
+                    records[1].update(engineInput={}, advice={}, policyRule="synthetic", estimates=[{}])
+                data = "\n".join(json.dumps(r) for r in records).encode()
+            elif name == "verifier/reward.txt":
+                data = b"0"
+            else:
+                data = b"synthetic log"
+            return data, {"path": str(directory / name), "sha256": exporter["sha"](data)}
+        with patch.object(Path, "read_bytes", read_bytes), patch.object(Path, "exists", return_value=False), patch.object(Path, "is_symlink", return_value=False), patch.dict(exporter["prepare"].__globals__, read_evidence=read_evidence):
+            planned, report = exporter["prepare"]((ROOT / "manifest.json").resolve(), (ROOT / "synthetic-export").resolve())
+        self.assertEqual(report["status"], "validated", report)
+        self.assertEqual(report["pairs"], 15)
+        self.assertEqual(report["failed_verifier_pairs"], 15)
+        self.assertEqual(len([p for p in planned if p.parts[0] == "traces"]), 5)
+
     def build_manifest(self):
         ids = MODULE["official_ids"]()
         manifest = {task: {config: f"trials/{index}-{config}" for config in MODULE["CONFIGS"]} for index, task in enumerate(ids)}
