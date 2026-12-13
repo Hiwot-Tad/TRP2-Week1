@@ -125,7 +125,7 @@ def trial(directory, task, config):
     require(isinstance(result.get("id"), str) and result["id"], "missing trial ID")
     records = [parse(line) for line in raw["agent/trp2-receipts.jsonl"].decode("utf-8-sig").splitlines() if line.strip()]
     require(records and all(isinstance(r, dict) for r in records), "empty/invalid journal")
-    retained_failure = ACCOUNTING["retained_summary_failure"](result, records, config)
+    retained_failure = ACCOUNTING["retained_metered_failure"](result, records, config)
     execution = ACCOUNTING["execution_fields"](result, records, retained_failure)
     require((not result.get("exception_info") or retained_failure) and not result.get("step_results"), "execution exception/multi-step trial is not complete evidence")
     for key in ("started_at", "finished_at"):
@@ -260,7 +260,7 @@ def snapshot_trial(directory, task, config):
     require(all("configuration" not in r or r["configuration"] == config for r in records), "journal configuration mismatch")
     reward = ((result.get("verifier_result") or {}).get("rewards") or {}).get("reward")
     valid = result.get("reward_valid") is True and type(reward) in (int, float) and reward in (0, 1)
-    retained = ACCOUNTING["retained_summary_failure"](result, records, config)
+    retained = ACCOUNTING["retained_metered_failure"](result, records, config)
     execution = ACCOUNTING["execution_fields"](result, records, retained)
     usages = [r for r in records if r.get("type") == "usage"]
     decisions = [r for r in records if r.get("type") == "decision"]
@@ -357,7 +357,7 @@ def prepare(manifest, output, allow_incomplete_evidence=False):
                     row["manifestSource"] = {"path": str(manifest), "sha256": sha(content)}
                     row["officialIdsSource"] = {"path": str(heldout), "sha256": sha(heldout.read_bytes())}
                 planned[Path("traces") / (task + ".jsonl")] = "".join(dump(row) for row in trace).encode("utf-8")
-            info["exports"] = {str(Path("runs") / config / task / name): sha(data) for name, data in files.items()}
+            info["exports"] = {(Path("runs") / config / task / name).as_posix(): sha(data) for name, data in files.items()}
             index.append(info)
         except (ValueError, OSError, TypeError, KeyError, UnicodeError, OverflowError) as exc:
             errors.append({"task_id": task, "configuration": config, "source_trial": str(directory),

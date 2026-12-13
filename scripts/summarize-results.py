@@ -234,6 +234,28 @@ def retained_summary_failure(result, records, configuration):
         or r.get("exception") or r.get("error") for r in records)
 
 
+def retained_metered_failure(result, records, configuration):
+    if retained_summary_failure(result, records, configuration):
+        return True
+    metadata = (result.get("agent_result") or {}).get("metadata") or {}
+    exception = result.get("exception_info") or {}
+    reward = ((result.get("verifier_result") or {}).get("rewards") or {}).get("reward")
+    calls = [r for r in records if r.get("type") == "usage"]
+    decisions = [r for r in records if r.get("type") == "decision"]
+    endings = [r for r in records if r.get("type") == "task_receipt"]
+    return (metadata.get("configuration") == configuration and metadata.get("exit_code") == 1
+            and exception.get("exception_type") == "RuntimeError"
+            and exception.get("exception_message") == "Routed Pi exited with status 1"
+            and result.get("reward_valid") is True and type(reward) in (int, float) and reward in (0, 1)
+            and len(endings) == 1 and records[-1] is endings[0]
+            and endings[0].get("unknownUsage") == 0 and bool(calls) and bool(decisions)
+            and blocked_decision(decisions[-1]) and decisions[-1].get("blocked") in ("request-limit", "budget")
+            and all(c.get("measured") is True and c.get("modelMatches") is True
+                    and c.get("stopReason") in ("stop", "toolUse", "length")
+                    and all(integer(c.get(k)) for k in (*TOKENS, "totalTokens"))
+                    and number(c.get("usd")) and number(c.get("elapsedMs")) for c in calls))
+
+
 def execution_fields(result, records, retained):
     metadata = (result.get("agent_result") or {}).get("metadata") or {}
     reasons = [r.get("reason") for r in records if r.get("type") == "task_error"]
@@ -241,7 +263,7 @@ def execution_fields(result, records, retained):
     failed = bool(result.get("exception_info")) or bool(reasons) or failure is not None or metadata.get("exit_code") not in (0, None)
     return {"execution_status": "failed" if failed else "succeeded" if type(metadata.get("exit_code")) is int and metadata["exit_code"] == 0 else "unknown",
             "execution_exit_code": metadata.get("exit_code"),
-            "execution_failure_reason": SUMMARY_FAILURE if retained else failure if failure is not None else reasons[0] if reasons else (result.get("exception_info") or {}).get("exception_message"),
+            "execution_failure_reason": next((r.get("blocked") for r in reversed(records) if r.get("type") == "decision" and blocked_decision(r)), SUMMARY_FAILURE) if retained else failure if failure is not None else reasons[0] if reasons else (result.get("exception_info") or {}).get("exception_message"),
             "retained_agent_runtime_failure": retained}
 
 
@@ -282,7 +304,7 @@ def analyze_trial(directory, task_id, configuration, pricing=None, allow_incompl
     require(result.get("schema_version", 1) == 1, "unsupported Harbor result schema")
     require(matches_task_name(result.get("task_name"), task_id), "trial task_name differs from manifest official ID")
     require(isinstance(result.get("id"), str) and bool(result["id"]), "missing trial id")
-    retained_failure = retained_summary_failure(result, records, configuration)
+    retained_failure = retained_metered_failure(result, records, configuration)
     require(not result.get("exception_info") or retained_failure, "trial execution exception")
     require(not result.get("step_results"), "multi-step evidence unsupported")
     reward = (result.get("verifier_result") or {}).get("rewards", {}).get("reward")
@@ -421,8 +443,10 @@ def analyze_trial(directory, task_id, configuration, pricing=None, allow_incompl
     if pinned:
         require(len(pinned) == 1 and number(pinned[0]), "pinnedAUsd must be one finite counterfactual estimate per trial")
     journal_complete = bool(records) and len(endings) == 1 and records[-1].get("type") == "task_receipt"
+    response_sequence_complete = (journal_complete and not any(r.get("type") == "usage_missing" for r in records)
+                                  and [d.get("sequence") for d in admitted] == [c.get("sequence") for c in calls])
     observed_tokens = dict(tokens)
-    if not journal_complete:
+    if not response_sequence_complete:
         warnings.append("Journal is an incomplete prefix; observed responses are not certified whole-run totals.")
         tokens = {k: None for k in TOKENS}
         actual = normalized_usd = None
@@ -430,7 +454,7 @@ def analyze_trial(directory, task_id, configuration, pricing=None, allow_incompl
         buckets = {k: None for k in TOKENS}
         computed = {basis: {k: None for k in TOKENS} for basis in ("effective", "list")}
     if retained_failure:
-        warnings.append("Fully metered plugin handoff summary hit its token cap; agent execution failed and verifier reward 0 counts as a failed task.")
+        warnings.append("Fully metered runtime/policy stop retained with its actual verifier outcome; execution failure does not erase measured costs.")
     report = {
         **execution_fields(result, records, retained_failure),
         "task_id": task_id, "configuration": configuration, "trial_directory": str(directory),
@@ -439,12 +463,13 @@ def analyze_trial(directory, task_id, configuration, pricing=None, allow_incompl
                                    "task_start_configuration": starts[0].get("configuration") if len(starts) == 1 else None,
                                    "plugin_loaded": metadata.get("plugin_loaded"), "observer_loaded": metadata.get("observer_loaded")},
         "sources": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (result_path, receipts_path) if p == result_path or records},
-        "passed": reward == 1 if allow_incomplete_evidence and valid_reward else False if retained_failure else reward == 1 if valid_reward and not result.get("exception_info") and not task_failed else None,
+        "passed": reward == 1 if allow_incomplete_evidence and valid_reward else reward == 1 if retained_failure else reward == 1 if valid_reward and not result.get("exception_info") and not task_failed else None,
         "evidence_mode": "incomplete-evidence-snapshot" if allow_incomplete_evidence else "strict",
         "unknown_usage_records": sum(c.get("evidence_issue") is not None for c in calls) if records else None,
         "walltime_seconds": walltime, "agent_execution_seconds": agent_duration,
         "recorded_calls": len(calls) if records else None, "journal_complete": journal_complete, "observed_response_tokens": observed_tokens,
-        "calls": len(calls) if journal_complete else None, "dispatched_calls": len(calls) if journal_complete else None,
+        "response_sequence_complete": response_sequence_complete,
+        "calls": len(calls) if response_sequence_complete else None, "dispatched_calls": len(calls) if response_sequence_complete else None,
         "blocked_decisions": sum(blocked_decision(d) for d in decisions) if records else None, "tokens": tokens,
         "handoff_summary_calls": sum(purposes.get(c.get("sequence")) == "handoff-summary" for c in calls) if records else None,
         "total_cost_usd_actual": actual, "cost_buckets_usd_actual": buckets,
@@ -455,8 +480,8 @@ def analyze_trial(directory, task_id, configuration, pricing=None, allow_incompl
         "normalized_usd": normalized_usd, "normalized_cost_buckets_usd_estimate": normalized,
         "provider_reported_usd_known_subtotal": known_sum(c.get("usd") for c in calls if c.get("costSource") == "provider"),
         "catalog_estimate_usd_known_subtotal": known_sum(c.get("usd") for c in calls if c.get("costSource") == "catalog"),
-        "call_elapsed_ms": [c.get("elapsedMs") for c in calls] + ([] if journal_complete else [None]),
-        "switchcount": switches if journal_complete else None, "provider_model_switches": switches if journal_complete else None, "effort_changes": effort_changes if journal_complete else None,
+        "call_elapsed_ms": [c.get("elapsedMs") for c in calls] + ([] if response_sequence_complete else [None]),
+        "switchcount": switches if response_sequence_complete else None, "provider_model_switches": switches if response_sequence_complete else None, "effort_changes": effort_changes if response_sequence_complete else None,
         "pinnedA_counterfactual_estimate_usd": pinned[0] if len(pinned) == 1 and number(pinned[0]) else None,
         "errors": sorted(set(errors)), "warnings": warnings, "complete": not errors,
     }

@@ -517,6 +517,36 @@ class ResultsTests(unittest.TestCase):
         self.assertIsNone(report["total_cost_usd_computed_effective"])
         self.assertIsNone(report["median_call_elapsed_ms"])
 
+    def test_fully_metered_request_limit_keeps_true_verifier_outcome(self):
+        for reward in (0, 1):
+            result, records = fixture(configuration="Best")
+            result["exception_info"] = {"exception_type": "RuntimeError", "exception_message": "Routed Pi exited with status 1"}
+            result["agent_result"]["metadata"]["exit_code"] = 1
+            result["verifier_result"]["rewards"]["reward"] = reward
+            records.insert(-1, {"type": "decision", "id": "synthetic-session", "sequence": 2, "blocked": "request-limit"})
+            records[-1]["decisions"] = 2
+            report = self.analyze(result, records, "Best")
+            self.assertTrue(report["complete"], report["errors"])
+            self.assertEqual(report["passed"], reward == 1)
+            self.assertEqual(report["calls"], 1)
+            self.assertEqual(report["execution_status"], "failed")
+            self.assertEqual(report["execution_failure_reason"], "request-limit")
+            self.assertEqual(report["total_cost_usd_actual"], 1)
+
+    def test_unsettled_attempt_cannot_become_known_whole_run_tokens(self):
+        result, records = fixture()
+        records.insert(-1, {"type": "decision", "id": "synthetic-session", "sequence": 2, "selected": records[1]["selected"]})
+        records.insert(-1, {"type": "usage_missing", "id": "synthetic-session", "sequence": 2})
+        records[-1].update(decisions=2, unknownUsage=1)
+        report = self.analyze(result, records, pricing=pricing_fixture(), allow_incomplete_evidence=True)
+        self.assertFalse(report["complete"])
+        self.assertTrue(report["journal_complete"])
+        self.assertFalse(report["response_sequence_complete"])
+        self.assertEqual(report["recorded_calls"], 1)
+        self.assertIsNone(report["tokens"]["input"])
+        self.assertIsNone(report["calls"])
+        self.assertIsNone(report["switchcount"])
+
     def test_actual_router_string_reasons_are_non_dispatched(self):
         blocked = MODULE["blocked_decision"]
         for reason in ("request-limit", "budget", "floor-or-unavailable", "invalid-engine-choice", "invalid-summary-route", "routing-state-unavailable"):
