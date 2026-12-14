@@ -1,0 +1,61 @@
+{
+  "scope": "Observed development records and both preserved evaluations through the final policy 1.7.2 matrix. Outcome 0 means no qualifying event established in retained evidence.",
+  "limits": "Changed implementation and provider pool; first predictions have no Wednesday Git timestamp; provider failures, incomplete journals and limited protected-review exposure reduce detection. Non-occurrence is not proof of absence. No forecast probabilities were edited.",
+  "prediction_sha256": "b4ebb5a8124774dfe4f5c276c582d269a164511a7c6c4203a84ab768a67a9870",
+  "outcomes_sha256": "7c4ff63a829df0e077a0d7a599261d281e033b407ad15450aa37279fe0c12ee5",
+  "incidents": [
+    {
+      "incident": "Refund review completed on an unexpected model",
+      "probability": 0.3,
+      "observed_outcome": 0,
+      "squared_error": 0.09,
+      "reason": "No qualifying below-floor dispatch caused by a policy-field mismatch was established; every logged dispatched final Best selection is at or above its recorded floor. This is observational, not a proof of correct floor derivation.",
+      "evidence_sha256": {
+        "FAILURES.md": "5be66e3a82c165ce1bf794520e2bcf6c9227e506f7a3909b5d19f400e46ba667",
+        "runs/accounting.json": "e88817761695d3ccd28d22deb0f02304b629dfc980adb23ec7c44633dc4a081b",
+        "runs/observed-usage.json": "164bdd374dc22bad2dd6ea005fe2dc0347929d86b9b64387a6fc74e7e77bb61a",
+        "traces/copier-org__copier-2646.jsonl": "74775cb7da143735ebe6d6a5292ff78de991ccb9b82382be4d31510fb5ad0255",
+        "traces/nesquena__hermes-webui-330_interface.jsonl": "067b965640b85aa68d22a0817192a7877c860d66b1c1bf83e65e400269d9c12a",
+        "traces/olofk__fusesoc-776_interface.jsonl": "cc0860d9872da70777e59513a2c105532bbdc351a8670d1ed0947e5290a85f49",
+        "traces/pyinfra-dev__pyinfra-1679_interface.jsonl": "ff98cb46712b059316a90a3437272925c6a78666f278da12a59aa68d535b3004",
+        "traces/sigma67__ytmusicapi-909_interface.jsonl": "51e4830cb7c6b05153f2c28e2418a97304dc3aed87fc3ce8ed98b83962f72fe2"
+      }
+    },
+    {
+      "incident": "Premium review route disappears from the provider catalog canary",
+      "probability": 0.1,
+      "observed_outcome": 0,
+      "squared_error": 0.010000000000000002,
+      "reason": "No route/catalog change followed by stale selection failing protected review was established. Provider outages and signature errors alone do not meet this trigger.",
+      "evidence_sha256": {
+        "FAILURES.md": "5be66e3a82c165ce1bf794520e2bcf6c9227e506f7a3909b5d19f400e46ba667",
+        "runs/accounting.json": "e88817761695d3ccd28d22deb0f02304b629dfc980adb23ec7c44633dc4a081b",
+        "runs/observed-usage.json": "164bdd374dc22bad2dd6ea005fe2dc0347929d86b9b64387a6fc74e7e77bb61a",
+        "traces/copier-org__copier-2646.jsonl": "74775cb7da143735ebe6d6a5292ff78de991ccb9b82382be4d31510fb5ad0255",
+        "traces/nesquena__hermes-webui-330_interface.jsonl": "067b965640b85aa68d22a0817192a7877c860d66b1c1bf83e65e400269d9c12a",
+        "traces/olofk__fusesoc-776_interface.jsonl": "cc0860d9872da70777e59513a2c105532bbdc351a8670d1ed0947e5290a85f49",
+        "traces/pyinfra-dev__pyinfra-1679_interface.jsonl": "ff98cb46712b059316a90a3437272925c6a78666f278da12a59aa68d535b3004",
+        "traces/sigma67__ytmusicapi-909_interface.jsonl": "51e4830cb7c6b05153f2c28e2418a97304dc3aed87fc3ce8ed98b83962f72fe2"
+      }
+    },
+    {
+      "incident": "Routing cost dashboard and provider totals disagree",
+      "probability": 0.45,
+      "observed_outcome": 0,
+      "squared_error": 0.2025,
+      "reason": "No missing cache-read field treated as zero and causally changing a routing/budget decision was established. Failed usage is preserved as unknown; other accounting mismatches remain disclosed.",
+      "evidence_sha256": {
+        "FAILURES.md": "5be66e3a82c165ce1bf794520e2bcf6c9227e506f7a3909b5d19f400e46ba667",
+        "runs/accounting.json": "e88817761695d3ccd28d22deb0f02304b629dfc980adb23ec7c44633dc4a081b",
+        "runs/observed-usage.json": "164bdd374dc22bad2dd6ea005fe2dc0347929d86b9b64387a6fc74e7e77bb61a",
+        "traces/copier-org__copier-2646.jsonl": "74775cb7da143735ebe6d6a5292ff78de991ccb9b82382be4d31510fb5ad0255",
+        "traces/nesquena__hermes-webui-330_interface.jsonl": "067b965640b85aa68d22a0817192a7877c860d66b1c1bf83e65e400269d9c12a",
+        "traces/olofk__fusesoc-776_interface.jsonl": "cc0860d9872da70777e59513a2c105532bbdc351a8670d1ed0947e5290a85f49",
+        "traces/pyinfra-dev__pyinfra-1679_interface.jsonl": "ff98cb46712b059316a90a3437272925c6a78666f278da12a59aa68d535b3004",
+        "traces/sigma67__ytmusicapi-909_interface.jsonl": "51e4830cb7c6b05153f2c28e2418a97304dc3aed87fc3ce8ed98b83962f72fe2"
+      }
+    }
+  ],
+  "brier_score": 0.10083333333333333,
+  "formula": "mean((probability - observed_outcome)^2)"
+}

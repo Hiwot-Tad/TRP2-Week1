@@ -1,3 +1,9 @@
+# Final evaluation completed
+
+All 15 policy 1.7.2 trials finished; no benchmark process needs to remain running. Final verifier passes A 2/5, B 1/5, Best 0/5. Root runs/ and traces/ preserve every planned first trial. Source freeze e378a6e. Unknown usage, receipt reconciliation differences, two baseline timeout journals, summary overhead and quota constraints are disclosed. Recommendation: do not deploy. No paid access or additional benchmark run is needed. Credentials remain external.
+
+Historical checkpoints below are superseded.
+
 # ACTIVE final evaluation ? latest checkpoint
 
 Policy1.7.2 source freeze e378a6e. Controller is RUNNING under run tag week1-final-v172, serial, official snapshot jobs/task-cache/week1-final-r2. Do not launch duplicate controllers or change routed/adapter during it. Source hash1bb014d35294... recorded in jobs/runner-configs/week1-final-v172/plan.json. Keys remain outside repo at C:/Users/Hp/.config/trp2/runtime.env. Pi only inside Docker. Preserve unrelated interim changes and code-db/code-redis containers.

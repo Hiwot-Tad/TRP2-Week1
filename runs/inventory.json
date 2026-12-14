@@ -1,0 +1,142 @@
+{
+  "plan_source_sha256": "1bb014d35294c1b637c831d77be139c5716ad39747a5ae3c1b1e3d243c6aa262",
+  "source_commit": "e378a6ec48ffe73a9a3a101a29a66071b2ea3101",
+  "selection": "Every first planned trial, no outcome filtering",
+  "pairs": [
+    {
+      "task": "nesquena__hermes-webui-330_interface",
+      "configuration": "Best",
+      "result_sha256": "005e57bb86b8c31df0a3585792fc99e97eb307b907f5a485671a47a508e4f028",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "nesquena__hermes-webui-330_interface",
+      "configuration": "A",
+      "result_sha256": "da731ff3de9bd1243b4c3a1651554c02e64b0061ac017a7f5d3bb2a09d4704f3",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "nesquena__hermes-webui-330_interface",
+      "configuration": "B",
+      "result_sha256": "5e780c16a8cc7a67058b6b701ddb7fb10cf3cfeed1ed2fc2fb4bdee9d1c5e315",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "configuration": "Best",
+      "result_sha256": "097eb28187e3c84d7ec9aeb41590eebb3d33c6885f8db6bc4b1b2d8a8bc753d2",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "configuration": "A",
+      "result_sha256": "5e3794ded22775796216927cd1652008c6c4960fad7aeed98d996c6a37b132e7",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null
+    },
+    {
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "configuration": "B",
+      "result_sha256": "b6a8d41ea64936572621837d22a759103d34bed7a97229c336b9b82cdcc1a055",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "copier-org__copier-2646",
+      "configuration": "Best",
+      "result_sha256": "bb367e9405054b4dedbe60d4910b93d2b9db7e7c16ff95378ecf69adac39a83f",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "copier-org__copier-2646",
+      "configuration": "A",
+      "result_sha256": "7fa8c4950fbb5734c8571ee7d7c451b73b3dabe17be078c75d098832229f6541",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "copier-org__copier-2646",
+      "configuration": "B",
+      "result_sha256": "f077228b817bb13cfba61b15d0217bb786c509f967938a3715f08c00908e4426",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "olofk__fusesoc-776_interface",
+      "configuration": "Best",
+      "result_sha256": "ca076b4092c108509a7731dc604cbfabde2389806e41a551c29b4135d9e58b3a",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "olofk__fusesoc-776_interface",
+      "configuration": "A",
+      "result_sha256": "31fa83838e48ece2b9fb67af8fe9961fd1b95b0c2e1fba5c4c6481d25bd8e2be",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "olofk__fusesoc-776_interface",
+      "configuration": "B",
+      "result_sha256": "d075e1c69ef69cc6098c2ec0b49ee4ec93326f06b998e78da42e15936c238415",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null
+    },
+    {
+      "task": "sigma67__ytmusicapi-909_interface",
+      "configuration": "Best",
+      "result_sha256": "690ffbefbe0563fe1aa73de097087d03eb5b9a029df21d68bf591a0e7a109276",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "sigma67__ytmusicapi-909_interface",
+      "configuration": "A",
+      "result_sha256": "625ba189e008f67c6b6f116bac01c8bc4715d36a14d8176d2ef812fbf88677d4",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    },
+    {
+      "task": "sigma67__ytmusicapi-909_interface",
+      "configuration": "B",
+      "result_sha256": "ba8b28004b50dc62610ce2437a327a997efa8205e093499162049afc200f4330",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError"
+    }
+  ]
+}

@@ -54,3 +54,23 @@ All 15 shared-task/configuration pairs were attempted. Verifier passes were A 0/
 All five A runs ended on Google 503 errors. Best exhausted the native 2,048-token summary cap on Hermes, copier, fusesoc and ytmusicapi. On pyinfra, a complete NVIDIA summary was followed by a Google dispatch attempt that returned 503. No successful Google generation after a current-pool handoff is established.
 
 The entire first evaluation is preserved at evaluations/frozen-v1/, including a portable manifest, result/receipt files, verifier evidence, traces, independent observed-usage accounting and recovery provenance. Later engineering repairs are not retroactively presented as the source that produced these outcomes.
+
+## Final policy 1.7.2 evaluation, completed 14 December 2026
+
+All 15 first planned trials are retained in runs/manifest.json; source freeze e378a6e. Verifier passes: A 2/5, B 1/5, Best 0/5. A passed copier and pyinfra; B passed fusesoc. A copier passed tests despite a runtime error. No failed final trial was replaced. Earlier evaluations are retained separately.
+
+| Best task | Recorded calls | Summary calls | Physical switches | Provider error records | Final recorded condition |
+|---|---:|---:|---:|---:|---|
+| copier-org__copier-2646 | 40 | 11 | 11 | 0 | request-limit observed; request-limit |
+| nesquena__hermes-webui-330_interface | 40 | 11 | 11 | 0 | request-limit observed; request-limit |
+| olofk__fusesoc-776_interface | 40 | 6 | 6 | 3 | request-limit observed; native-provider-handoff-summary-failed |
+| pyinfra-dev__pyinfra-1679_interface | 36 | 10 | 9 | 3 | native-provider-handoff-summary-failed |
+| sigma67__ytmusicapi-909_interface | 40 | 9 | 9 | 2 | request-limit observed; Routed Pi exited with status 1 |
+
+Repeated handoffs are an observed router weakness: 47 summary calls across 196 recorded Best dispatches, with 46 physical model switches. The generic shell-review floor and later step-down repeatedly require native summaries and replace detailed history with summaries. This consumes a shared 40-call allowance without completing a task. The traces establish overhead and the observed stops; they do not prove what an unrestricted router would have achieved.
+
+Best pyinfra ended on a failed Google summary response. Hermes and copier reached request-limit with all 40 recorded usages known; fusesoc and ytmusicapi also record request-limit alongside earlier provider errors. Baseline B copier and ytmusicapi exceeded the execution timeout and have incomplete journals. Unknown usage and receipt/Harbor reconciliation issues remain in runs/accounting.json; they are not repaired by substituting zeros or editing original evidence.
+
+These additional failures do not satisfy the three forecasts merely because they involve routing or metering. No observed dispatched Best record is below its logged floor. No protected-review stale-catalog sequence or missing-cache-read-as-zero decision chain was established. The observational Brier calculation is 0.1008333333 for three recorded non-occurrences, with limited exposure and incomplete journals; it is not proof that these failures are impossible.
+
+Independent known-response subtotals are in evidence/final-observations.md and runs/observed-usage.json. Complete costs and cache totals remain unknown. Unknown execution accounting limits this submission even though all task/configuration outcomes are present.

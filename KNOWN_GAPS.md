@@ -39,3 +39,7 @@ Current runtime freeze: policy 1.7.2 at e378a6e; Pi 1.10.0, Harbor 0.28.0, adapt
 - Predictions remain unchanged at 0.30/0.10/0.45. Their pre-held-out commit does not prove the earlier Wednesday deadline. Exact qualifying mechanisms and limited exposure must be respected; newly observed failures are not retroactively renamed as predicted events.
 
 All actual failures and source provenance remain in FAILURES.md and the submitted runs. Current accounting validation can be stricter than a task's verifier result; read status labels and unknown values explicitly.
+
+## Final measurement limits
+
+All 15 final outcomes are present, but numeric accounting is incomplete. A has 15 unknown response records, Best eight, and B one plus two incomplete timeout journals. Strict checks also flag receipt and Harbor-total reconciliation differences. runs/accounting.json retains each issue. Best recorded 47 summaries and 46 switches, consuming its shared request allowance; its zero passes do not support deployment or savings. The forecast score uses observed non-occurrences and limited exposure, not proof of absence.

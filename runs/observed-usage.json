@@ -1,0 +1,69 @@
+{
+  "scope": "Known completed provider responses only, not complete-run totals when unknown responses exist. Excluding unknown responses never asserts their usage/cost was zero.",
+  "configurations": {
+    "A": {
+      "trials": 5,
+      "verifier_passes": 2,
+      "known_provider_responses": 176,
+      "unknown_responses_or_missing_usage": 15,
+      "incomplete_journals": 0,
+      "observed_tokens": {
+        "input": 1194532,
+        "cacheRead": 6616242,
+        "cacheWrite": 0,
+        "output": 93068
+      },
+      "observed_cache_hit_rate": 0.8470661166230133,
+      "observed_median_call_ms": 7804.0,
+      "observed_configured_effective_usd": 0.0,
+      "observed_comparison_list_usd": 0.7895168600000001,
+      "observed_model_mix": {
+        "google/gemini-3.5-flash-lite": 176
+      },
+      "billing_verified": false
+    },
+    "B": {
+      "trials": 5,
+      "verifier_passes": 1,
+      "known_provider_responses": 194,
+      "unknown_responses_or_missing_usage": 1,
+      "incomplete_journals": 2,
+      "observed_tokens": {
+        "input": 333597,
+        "cacheRead": 3619968,
+        "cacheWrite": 0,
+        "output": 57403
+      },
+      "observed_cache_hit_rate": 0.9156212178122782,
+      "observed_median_call_ms": 4472.5,
+      "observed_configured_effective_usd": 0.0,
+      "observed_comparison_list_usd": 0.20686273,
+      "observed_model_mix": {
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": 194
+      },
+      "billing_verified": false
+    },
+    "Best": {
+      "trials": 5,
+      "verifier_passes": 0,
+      "known_provider_responses": 188,
+      "unknown_responses_or_missing_usage": 8,
+      "incomplete_journals": 0,
+      "observed_tokens": {
+        "input": 556549,
+        "cacheRead": 132816,
+        "cacheWrite": 0,
+        "output": 39663
+      },
+      "observed_cache_hit_rate": 0.19266426348886295,
+      "observed_median_call_ms": 2331.0,
+      "observed_configured_effective_usd": 0.0,
+      "observed_comparison_list_usd": 0.1750696300000001,
+      "observed_model_mix": {
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": 50,
+        "google/gemini-3.5-flash-lite": 138
+      },
+      "billing_verified": false
+    }
+  }
+}

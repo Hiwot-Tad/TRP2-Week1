@@ -1,0 +1,48 @@
+{
+  "scope": "Observed development records and both preserved evaluations through the final policy 1.7.2 matrix. Outcome 0 means no qualifying event established in retained evidence.",
+  "limits": "Changed implementation and provider pool; first predictions have no Wednesday Git timestamp; provider failures, incomplete journals and limited protected-review exposure reduce detection. Non-occurrence is not proof of absence. No forecast probabilities were edited.",
+  "outcomes": {
+    "Refund review completed on an unexpected model": {
+      "outcome": 0,
+      "reason": "No qualifying below-floor dispatch caused by a policy-field mismatch was established; every logged dispatched final Best selection is at or above its recorded floor. This is observational, not a proof of correct floor derivation.",
+      "evidence": [
+        "FAILURES.md",
+        "runs/accounting.json",
+        "runs/observed-usage.json",
+        "traces/copier-org__copier-2646.jsonl",
+        "traces/nesquena__hermes-webui-330_interface.jsonl",
+        "traces/olofk__fusesoc-776_interface.jsonl",
+        "traces/pyinfra-dev__pyinfra-1679_interface.jsonl",
+        "traces/sigma67__ytmusicapi-909_interface.jsonl"
+      ]
+    },
+    "Premium review route disappears from the provider catalog canary": {
+      "outcome": 0,
+      "reason": "No route/catalog change followed by stale selection failing protected review was established. Provider outages and signature errors alone do not meet this trigger.",
+      "evidence": [
+        "FAILURES.md",
+        "runs/accounting.json",
+        "runs/observed-usage.json",
+        "traces/copier-org__copier-2646.jsonl",
+        "traces/nesquena__hermes-webui-330_interface.jsonl",
+        "traces/olofk__fusesoc-776_interface.jsonl",
+        "traces/pyinfra-dev__pyinfra-1679_interface.jsonl",
+        "traces/sigma67__ytmusicapi-909_interface.jsonl"
+      ]
+    },
+    "Routing cost dashboard and provider totals disagree": {
+      "outcome": 0,
+      "reason": "No missing cache-read field treated as zero and causally changing a routing/budget decision was established. Failed usage is preserved as unknown; other accounting mismatches remain disclosed.",
+      "evidence": [
+        "FAILURES.md",
+        "runs/accounting.json",
+        "runs/observed-usage.json",
+        "traces/copier-org__copier-2646.jsonl",
+        "traces/nesquena__hermes-webui-330_interface.jsonl",
+        "traces/olofk__fusesoc-776_interface.jsonl",
+        "traces/pyinfra-dev__pyinfra-1679_interface.jsonl",
+        "traces/sigma67__ytmusicapi-909_interface.jsonl"
+      ]
+    }
+  }
+}

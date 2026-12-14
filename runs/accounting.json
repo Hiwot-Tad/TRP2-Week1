@@ -1,0 +1,3838 @@
+{
+  "complete": false,
+  "configurations": {
+    "A": {
+      "blocked_decisions": 19.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "calls": 191.0,
+      "catalog_estimate_usd_known_subtotal": null,
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 191.0,
+      "effort_changes": 0.0,
+      "handoff_summary_calls": 0.0,
+      "median_call_elapsed_ms": 7283,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passes": 2,
+      "per_task_agent_execution_seconds": {
+        "copier-org__copier-2646": 960.553827,
+        "nesquena__hermes-webui-330_interface": 918.709997,
+        "olofk__fusesoc-776_interface": 576.847168,
+        "pyinfra-dev__pyinfra-1679_interface": 418.696368,
+        "sigma67__ytmusicapi-909_interface": 1140.69283
+      },
+      "per_task_walltime_seconds": {
+        "copier-org__copier-2646": 1208.616301,
+        "nesquena__hermes-webui-330_interface": 1212.280172,
+        "olofk__fusesoc-776_interface": 813.88879,
+        "pyinfra-dev__pyinfra-1679_interface": 586.57653,
+        "sigma67__ytmusicapi-909_interface": 1374.849644
+      },
+      "provider_model_switches": 0.0,
+      "provider_reported_usd_known_subtotal": null,
+      "switchcount": 0.0,
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 5,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null
+    },
+    "B": {
+      "blocked_decisions": 361.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "calls": null,
+      "catalog_estimate_usd_known_subtotal": 0.0,
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": null,
+      "effort_changes": null,
+      "handoff_summary_calls": 0.0,
+      "median_call_elapsed_ms": null,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passes": 1,
+      "per_task_agent_execution_seconds": {
+        "copier-org__copier-2646": 1807.419735,
+        "nesquena__hermes-webui-330_interface": 751.909988,
+        "olofk__fusesoc-776_interface": 148.703566,
+        "pyinfra-dev__pyinfra-1679_interface": 1082.844854,
+        "sigma67__ytmusicapi-909_interface": 1812.822312
+      },
+      "per_task_walltime_seconds": {
+        "copier-org__copier-2646": 2132.845925,
+        "nesquena__hermes-webui-330_interface": 933.639822,
+        "olofk__fusesoc-776_interface": 364.510357,
+        "pyinfra-dev__pyinfra-1679_interface": 1310.457689,
+        "sigma67__ytmusicapi-909_interface": 2052.887373
+      },
+      "provider_model_switches": null,
+      "provider_reported_usd_known_subtotal": null,
+      "switchcount": null,
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 5,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null
+    },
+    "Best": {
+      "blocked_decisions": 4.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "calls": 196.0,
+      "catalog_estimate_usd_known_subtotal": null,
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 196.0,
+      "effort_changes": 46.0,
+      "handoff_summary_calls": 47.0,
+      "median_call_elapsed_ms": 2284.5,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "copier-org__copier-2646": 196.703159,
+        "nesquena__hermes-webui-330_interface": 160.975052,
+        "olofk__fusesoc-776_interface": 687.483488,
+        "pyinfra-dev__pyinfra-1679_interface": 199.399381,
+        "sigma67__ytmusicapi-909_interface": 404.358967
+      },
+      "per_task_walltime_seconds": {
+        "copier-org__copier-2646": 481.8884,
+        "nesquena__hermes-webui-330_interface": 295.746244,
+        "olofk__fusesoc-776_interface": 913.838861,
+        "pyinfra-dev__pyinfra-1679_interface": 363.045167,
+        "sigma67__ytmusicapi-909_interface": 595.745661
+      },
+      "provider_model_switches": 46.0,
+      "provider_reported_usd_known_subtotal": null,
+      "switchcount": 46.0,
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 5,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null
+    }
+  },
+  "cost_basis": "computed at configured effective rates, billing not independently audited",
+  "errors": [
+    "copier-org__copier-2646/A: Harbor n_cache_tokens does not reconcile",
+    "copier-org__copier-2646/A: Harbor n_input_tokens does not reconcile",
+    "copier-org__copier-2646/A: Harbor n_output_tokens does not reconcile",
+    "copier-org__copier-2646/A: missing/nonzero agent exit_code",
+    "copier-org__copier-2646/A: provider execution failure/unknown stopReason",
+    "copier-org__copier-2646/A: task_receipt normalizedCost does not reconcile",
+    "copier-org__copier-2646/A: task_receipt normalizedUsd does not reconcile",
+    "copier-org__copier-2646/A: task_receipt successful does not reconcile",
+    "copier-org__copier-2646/A: trial execution exception",
+    "copier-org__copier-2646/A: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+    "copier-org__copier-2646/A: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "copier-org__copier-2646/A: unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+    "copier-org__copier-2646/A: unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+    "copier-org__copier-2646/A: unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+    "copier-org__copier-2646/A: unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "copier-org__copier-2646/A: unknown computed list cost: google/gemini-3.5-flash-lite/input",
+    "copier-org__copier-2646/A: unknown computed list cost: google/gemini-3.5-flash-lite/output",
+    "copier-org__copier-2646/A: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "copier-org__copier-2646/A: unmeasured usage or model mismatch",
+    "copier-org__copier-2646/B: Harbor n_cache_tokens does not reconcile",
+    "copier-org__copier-2646/B: Harbor n_input_tokens does not reconcile",
+    "copier-org__copier-2646/B: Harbor n_output_tokens does not reconcile",
+    "copier-org__copier-2646/B: legacy task_receipt actualUsd mixed sum does not reconcile",
+    "copier-org__copier-2646/B: missing/nonzero agent exit_code",
+    "copier-org__copier-2646/B: receipts truncated or not ordered start-to-finish",
+    "copier-org__copier-2646/B: require exactly one task_start and final task_receipt",
+    "copier-org__copier-2646/B: task_receipt completed does not reconcile",
+    "copier-org__copier-2646/B: task_receipt decisions does not reconcile",
+    "copier-org__copier-2646/B: task_receipt successful does not reconcile",
+    "copier-org__copier-2646/B: trial execution exception",
+    "copier-org__copier-2646/B: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "nesquena__hermes-webui-330_interface/A: Harbor n_cache_tokens does not reconcile",
+    "nesquena__hermes-webui-330_interface/A: Harbor n_input_tokens does not reconcile",
+    "nesquena__hermes-webui-330_interface/A: Harbor n_output_tokens does not reconcile",
+    "nesquena__hermes-webui-330_interface/A: missing/nonzero agent exit_code",
+    "nesquena__hermes-webui-330_interface/A: provider execution failure/unknown stopReason",
+    "nesquena__hermes-webui-330_interface/A: task_receipt normalizedCost does not reconcile",
+    "nesquena__hermes-webui-330_interface/A: task_receipt normalizedUsd does not reconcile",
+    "nesquena__hermes-webui-330_interface/A: task_receipt successful does not reconcile",
+    "nesquena__hermes-webui-330_interface/A: trial execution exception",
+    "nesquena__hermes-webui-330_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+    "nesquena__hermes-webui-330_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "nesquena__hermes-webui-330_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+    "nesquena__hermes-webui-330_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+    "nesquena__hermes-webui-330_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+    "nesquena__hermes-webui-330_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "nesquena__hermes-webui-330_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/input",
+    "nesquena__hermes-webui-330_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/output",
+    "nesquena__hermes-webui-330_interface/A: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "nesquena__hermes-webui-330_interface/A: unmeasured usage or model mismatch",
+    "olofk__fusesoc-776_interface/A: Harbor n_cache_tokens does not reconcile",
+    "olofk__fusesoc-776_interface/A: Harbor n_input_tokens does not reconcile",
+    "olofk__fusesoc-776_interface/A: Harbor n_output_tokens does not reconcile",
+    "olofk__fusesoc-776_interface/A: missing/nonzero agent exit_code",
+    "olofk__fusesoc-776_interface/A: provider execution failure/unknown stopReason",
+    "olofk__fusesoc-776_interface/A: task_receipt normalizedCost does not reconcile",
+    "olofk__fusesoc-776_interface/A: task_receipt normalizedUsd does not reconcile",
+    "olofk__fusesoc-776_interface/A: task_receipt successful does not reconcile",
+    "olofk__fusesoc-776_interface/A: trial execution exception",
+    "olofk__fusesoc-776_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+    "olofk__fusesoc-776_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "olofk__fusesoc-776_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+    "olofk__fusesoc-776_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+    "olofk__fusesoc-776_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+    "olofk__fusesoc-776_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "olofk__fusesoc-776_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/input",
+    "olofk__fusesoc-776_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/output",
+    "olofk__fusesoc-776_interface/A: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "olofk__fusesoc-776_interface/A: unmeasured usage or model mismatch",
+    "olofk__fusesoc-776_interface/Best: Harbor n_cache_tokens does not reconcile",
+    "olofk__fusesoc-776_interface/Best: Harbor n_input_tokens does not reconcile",
+    "olofk__fusesoc-776_interface/Best: Harbor n_output_tokens does not reconcile",
+    "olofk__fusesoc-776_interface/Best: missing/nonzero agent exit_code",
+    "olofk__fusesoc-776_interface/Best: provider execution failure/unknown stopReason",
+    "olofk__fusesoc-776_interface/Best: task_error event or non-null task_receipt.failure",
+    "olofk__fusesoc-776_interface/Best: task_receipt normalizedCost does not reconcile",
+    "olofk__fusesoc-776_interface/Best: task_receipt normalizedUsd does not reconcile",
+    "olofk__fusesoc-776_interface/Best: task_receipt successful does not reconcile",
+    "olofk__fusesoc-776_interface/Best: trial execution exception",
+    "olofk__fusesoc-776_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+    "olofk__fusesoc-776_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "olofk__fusesoc-776_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+    "olofk__fusesoc-776_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+    "olofk__fusesoc-776_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+    "olofk__fusesoc-776_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "olofk__fusesoc-776_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/input",
+    "olofk__fusesoc-776_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/output",
+    "olofk__fusesoc-776_interface/Best: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "olofk__fusesoc-776_interface/Best: unmeasured usage or model mismatch",
+    "pyinfra-dev__pyinfra-1679_interface/A: Harbor n_cache_tokens does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/A: Harbor n_input_tokens does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/A: Harbor n_output_tokens does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/A: provider execution failure/unknown stopReason",
+    "pyinfra-dev__pyinfra-1679_interface/A: task_receipt normalizedCost does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/A: task_receipt normalizedUsd does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/A: task_receipt successful does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+    "pyinfra-dev__pyinfra-1679_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "pyinfra-dev__pyinfra-1679_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+    "pyinfra-dev__pyinfra-1679_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+    "pyinfra-dev__pyinfra-1679_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+    "pyinfra-dev__pyinfra-1679_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "pyinfra-dev__pyinfra-1679_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/input",
+    "pyinfra-dev__pyinfra-1679_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/output",
+    "pyinfra-dev__pyinfra-1679_interface/A: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "pyinfra-dev__pyinfra-1679_interface/A: unmeasured usage or model mismatch",
+    "pyinfra-dev__pyinfra-1679_interface/B: Harbor n_cache_tokens does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/B: Harbor n_input_tokens does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/B: Harbor n_output_tokens does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/B: missing/nonzero agent exit_code",
+    "pyinfra-dev__pyinfra-1679_interface/B: provider execution failure/unknown stopReason",
+    "pyinfra-dev__pyinfra-1679_interface/B: task_receipt normalizedCost does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/B: task_receipt normalizedUsd does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/B: task_receipt successful does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/B: trial execution exception",
+    "pyinfra-dev__pyinfra-1679_interface/B: unknown computed effective cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/cacheRead",
+    "pyinfra-dev__pyinfra-1679_interface/B: unknown computed effective cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/cacheWrite",
+    "pyinfra-dev__pyinfra-1679_interface/B: unknown computed effective cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/input",
+    "pyinfra-dev__pyinfra-1679_interface/B: unknown computed effective cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/output",
+    "pyinfra-dev__pyinfra-1679_interface/B: unknown computed list cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/cacheRead",
+    "pyinfra-dev__pyinfra-1679_interface/B: unknown computed list cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/cacheWrite",
+    "pyinfra-dev__pyinfra-1679_interface/B: unknown computed list cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/input",
+    "pyinfra-dev__pyinfra-1679_interface/B: unknown computed list cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/output",
+    "pyinfra-dev__pyinfra-1679_interface/B: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "pyinfra-dev__pyinfra-1679_interface/B: unmeasured usage or model mismatch",
+    "pyinfra-dev__pyinfra-1679_interface/Best: Harbor n_cache_tokens does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/Best: Harbor n_input_tokens does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/Best: Harbor n_output_tokens does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/Best: missing/nonzero agent exit_code",
+    "pyinfra-dev__pyinfra-1679_interface/Best: provider execution failure/unknown stopReason",
+    "pyinfra-dev__pyinfra-1679_interface/Best: task_error event or non-null task_receipt.failure",
+    "pyinfra-dev__pyinfra-1679_interface/Best: task_receipt normalizedCost does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/Best: task_receipt normalizedUsd does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/Best: task_receipt successful does not reconcile",
+    "pyinfra-dev__pyinfra-1679_interface/Best: trial execution exception",
+    "pyinfra-dev__pyinfra-1679_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+    "pyinfra-dev__pyinfra-1679_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "pyinfra-dev__pyinfra-1679_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+    "pyinfra-dev__pyinfra-1679_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+    "pyinfra-dev__pyinfra-1679_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+    "pyinfra-dev__pyinfra-1679_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "pyinfra-dev__pyinfra-1679_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/input",
+    "pyinfra-dev__pyinfra-1679_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/output",
+    "pyinfra-dev__pyinfra-1679_interface/Best: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "pyinfra-dev__pyinfra-1679_interface/Best: unmeasured usage or model mismatch",
+    "sigma67__ytmusicapi-909_interface/A: Harbor n_cache_tokens does not reconcile",
+    "sigma67__ytmusicapi-909_interface/A: Harbor n_input_tokens does not reconcile",
+    "sigma67__ytmusicapi-909_interface/A: Harbor n_output_tokens does not reconcile",
+    "sigma67__ytmusicapi-909_interface/A: missing/nonzero agent exit_code",
+    "sigma67__ytmusicapi-909_interface/A: provider execution failure/unknown stopReason",
+    "sigma67__ytmusicapi-909_interface/A: task_receipt normalizedCost does not reconcile",
+    "sigma67__ytmusicapi-909_interface/A: task_receipt normalizedUsd does not reconcile",
+    "sigma67__ytmusicapi-909_interface/A: task_receipt successful does not reconcile",
+    "sigma67__ytmusicapi-909_interface/A: trial execution exception",
+    "sigma67__ytmusicapi-909_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+    "sigma67__ytmusicapi-909_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "sigma67__ytmusicapi-909_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+    "sigma67__ytmusicapi-909_interface/A: unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+    "sigma67__ytmusicapi-909_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+    "sigma67__ytmusicapi-909_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "sigma67__ytmusicapi-909_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/input",
+    "sigma67__ytmusicapi-909_interface/A: unknown computed list cost: google/gemini-3.5-flash-lite/output",
+    "sigma67__ytmusicapi-909_interface/A: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "sigma67__ytmusicapi-909_interface/A: unmeasured usage or model mismatch",
+    "sigma67__ytmusicapi-909_interface/B: Harbor n_cache_tokens does not reconcile",
+    "sigma67__ytmusicapi-909_interface/B: Harbor n_input_tokens does not reconcile",
+    "sigma67__ytmusicapi-909_interface/B: Harbor n_output_tokens does not reconcile",
+    "sigma67__ytmusicapi-909_interface/B: legacy task_receipt actualUsd mixed sum does not reconcile",
+    "sigma67__ytmusicapi-909_interface/B: missing/nonzero agent exit_code",
+    "sigma67__ytmusicapi-909_interface/B: receipts truncated or not ordered start-to-finish",
+    "sigma67__ytmusicapi-909_interface/B: require exactly one task_start and final task_receipt",
+    "sigma67__ytmusicapi-909_interface/B: task_receipt completed does not reconcile",
+    "sigma67__ytmusicapi-909_interface/B: task_receipt decisions does not reconcile",
+    "sigma67__ytmusicapi-909_interface/B: task_receipt successful does not reconcile",
+    "sigma67__ytmusicapi-909_interface/B: trial execution exception",
+    "sigma67__ytmusicapi-909_interface/B: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "sigma67__ytmusicapi-909_interface/Best: Harbor n_cache_tokens does not reconcile",
+    "sigma67__ytmusicapi-909_interface/Best: Harbor n_input_tokens does not reconcile",
+    "sigma67__ytmusicapi-909_interface/Best: Harbor n_output_tokens does not reconcile",
+    "sigma67__ytmusicapi-909_interface/Best: missing/nonzero agent exit_code",
+    "sigma67__ytmusicapi-909_interface/Best: provider execution failure/unknown stopReason",
+    "sigma67__ytmusicapi-909_interface/Best: task_receipt normalizedCost does not reconcile",
+    "sigma67__ytmusicapi-909_interface/Best: task_receipt normalizedUsd does not reconcile",
+    "sigma67__ytmusicapi-909_interface/Best: task_receipt successful does not reconcile",
+    "sigma67__ytmusicapi-909_interface/Best: trial execution exception",
+    "sigma67__ytmusicapi-909_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+    "sigma67__ytmusicapi-909_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "sigma67__ytmusicapi-909_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+    "sigma67__ytmusicapi-909_interface/Best: unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+    "sigma67__ytmusicapi-909_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+    "sigma67__ytmusicapi-909_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+    "sigma67__ytmusicapi-909_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/input",
+    "sigma67__ytmusicapi-909_interface/Best: unknown computed list cost: google/gemini-3.5-flash-lite/output",
+    "sigma67__ytmusicapi-909_interface/Best: unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+    "sigma67__ytmusicapi-909_interface/Best: unmeasured usage or model mismatch"
+  ],
+  "evidence_mode": "incomplete-evidence-snapshot",
+  "expected_pairs": 15,
+  "loaded_pairs": 15,
+  "notes": {
+    "agent_execution": "Harbor agent_execution.finished_at - started_at, seconds; separate from full trial walltime. Missing legacy phase timestamps remain null.",
+    "blocked": "Explicit blocked=true with no selected route or usage is non-dispatched; no zero usage is fabricated. Only usage-paired decisions establish dispatch.",
+    "bucket_cost_per_passed": "Each total provider cost bucket over all counted tasks / passes, with the same null rules.",
+    "buckets": "Actual buckets require explicit costBucketsUsd and costBucketsSource=provider, summing to provider usd. Pi normalizedCost and unprovenanced legacy costBucketsUsd are estimates only, even with totalFromProvider=true.",
+    "cache_hit_rate": "sum(cacheRead tokens) / sum(input + cacheRead + cacheWrite tokens); null for zero denominator.",
+    "calls": "Every usage record is counted, including decision.purpose=handoff-summary; costs, tokens and elapsed medians include summaries. entry_appended/cache_reset journal events are not inference calls.",
+    "computed_cost_per_passed": "For computed_effective/list fields, sum token-derived configured bucket costs across all counted tasks / passes; null for zero passes. cached input = cacheRead, uncached input = input + cacheWrite. No configured amount is labeled provider-reported.",
+    "configurations": "Manifest configuration must match agent_result.metadata.configuration. A/B additionally require task_start.configuration, observer_loaded=true, plugin_loaded=false. Best requires plugin_loaded=true. Any other receipt configuration declarations must agree. Labels do not certify policy equivalence.",
+    "cost": "USD; provider actual and catalog estimate stay separate. Reservations/chargedUsd are not actual costs.",
+    "cost_per_passed": "Total provider USD over all counted tasks / passes; null when passes == 0 or cost unknown.",
+    "execution_failures": "Setup/provider failures and unknown usage reject evidence. The specifically recognized, fully metered native handoff summary token-cap failure with verifier reward 0 is retained as a failed task; completeness describes evidence, not agent success.",
+    "legacy_receipts": "Without normalizedUsd, legacy task_receipt.actualUsd is reconciled only as a mixed normalized sum. Provider actual is reconstructed from per-call provenance, never trusted from that legacy field.",
+    "median_call_elapsed": "Median of usage.elapsedMs over calls, in milliseconds; not median of trial medians.",
+    "normalized_cost": "usage.normalizedCost is copied from Pi message.usage.cost. Its buckets need not sum to provider usd (provider total can differ from catalog rates). normalizedUsd is the sum of call usd, possibly mixing actuals and estimates; it is not actual spend.",
+    "null": "Unknown/unsupported (or zero-denominator ratio); see errors. No missing value becomes zero.",
+    "paid_prices": "With --pricing, required cost figures use reported token bucket * configured effective USD per million / 1e6. Billing is not independently audited; these are not provider-reported amounts. List-rate computations and SDK observations remain separate. Without pricing, strict provider-actual completeness applies.",
+    "pass": "Valid single-step verifier rewards.reward == 1; 0 is a failed task. Exceptions invalidate evidence except the narrowly recognized, metered plugin summary failure.",
+    "pinnedA": "pinnedACounterfactualUsd (legacy pinnedAUsd), if non-null, is a counterfactual estimate, never measured baseline evidence.",
+    "scope": "Evidence accounting only; no claim of benchmark success.",
+    "sources": "Trial result.json and agent/trp2-receipts.jsonl; job result.json is not a trial.",
+    "switchcount": "Adjacent admitted-route changes in (provider, model); effort_changes counts effort changes independently, including simultaneous model changes. In complete evidence each route has one completed call. First route is not a switch; reset per task.",
+    "tokens": "Receipt input excludes cacheRead/cacheWrite; Harbor n_input_tokens includes both.",
+    "uncached_input_cost": "input + cacheWrite USD; cacheWrite also shown separately; cached input = cacheRead USD.",
+    "walltime": "Trial finished_at - started_at, seconds, including environment/agent setup and verification. Setup/cache differences do not establish routing speed improvements."
+  },
+  "official_task_ids": [
+    "copier-org__copier-2646",
+    "nesquena__hermes-webui-330_interface",
+    "olofk__fusesoc-776_interface",
+    "pyinfra-dev__pyinfra-1679_interface",
+    "sigma67__ytmusicapi-909_interface"
+  ],
+  "pricing": {
+    "document": {
+      "models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        },
+        "google/gemini-3.8-flash": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Promotional standard list prices; cacheWrite uses normal input price. Effective zero relies on user-declared free account; no billing dashboard audit.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.075,
+            "cacheWrite": 0.75,
+            "input": 0.75,
+            "output": 3.75
+          },
+          "references": [
+            "https://ai.google.dev/gemini-api/docs/pricing"
+          ],
+          "verifiedBilling": false
+        },
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "schema_version": 1,
+      "version": "2026-12-13-free-accounts-v2"
+    },
+    "path": "C:\\Users\\Hp\\TRP2-Week1\\pricing.json",
+    "sha256": "3a42628f8050717200ffabed316af51001664620c334f002e0a1e622a2d1beb0"
+  },
+  "schema_version": 1,
+  "trials": [
+    {
+      "agent_execution_seconds": 960.553827,
+      "blocked_decisions": 7.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        11271,
+        1694,
+        8006,
+        5575,
+        2008,
+        7657,
+        2916,
+        2637,
+        11045,
+        10395,
+        13785,
+        24803,
+        16773,
+        19245,
+        5275,
+        3813,
+        3148,
+        2783,
+        8043,
+        3541,
+        9907,
+        3749,
+        14910,
+        3856,
+        11015,
+        5184,
+        6613,
+        12029,
+        46261,
+        14749,
+        9053,
+        9100,
+        40528,
+        6380,
+        10362,
+        48204,
+        3931,
+        4112,
+        49789,
+        4650
+      ],
+      "calls": 40.0,
+      "catalog_estimate_usd_known_subtotal": 0.13352943,
+      "complete": false,
+      "configuration": "A",
+      "configuration_evidence": {
+        "metadata_configuration": "A",
+        "observer_loaded": true,
+        "plugin_loaded": false,
+        "task_start_configuration": "A"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 40.0,
+      "effort_changes": 0.0,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "missing/nonzero agent exit_code",
+        "provider execution failure/unknown stopReason",
+        "task_receipt normalizedCost does not reconcile",
+        "task_receipt normalizedUsd does not reconcile",
+        "task_receipt successful does not reconcile",
+        "trial execution exception",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/output",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+        "unmeasured usage or model mismatch"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "Routed Pi exited with status 1",
+      "execution_status": "failed",
+      "handoff_summary_calls": 0.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 8024.5,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": true,
+      "passes": 1,
+      "per_task_agent_execution_seconds": {
+        "copier-org__copier-2646": 960.553827
+      },
+      "per_task_walltime_seconds": {
+        "copier-org__copier-2646": 1208.616301
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 0.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "aeec3cdb-9bb4-4114-8427-fa9c418b2bf9",
+      "recorded_calls": 40,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\copier-org__copier-2646\\agent\\trp2-receipts.jsonl": "c77cac9a286e45cf25e4a4a277ba41d00b3624baf06c4ac1b9ffea580bd81f15",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\copier-org__copier-2646\\result.json": "6f33968ab02346fad21eb360556c1fe587c603f9a756d5047f82ab122c39c353"
+      },
+      "switchcount": 0.0,
+      "task_id": "copier-org__copier-2646",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\copier-org__copier-2646",
+      "trial_id": "8f1ab517-9335-4703-b15d-9c3e3ebceea4",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 1,
+      "walltime_seconds": 1208.616301,
+      "warnings": []
+    },
+    {
+      "agent_execution_seconds": 1807.419735,
+      "blocked_decisions": 104.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        7694,
+        9753,
+        11205,
+        4600,
+        6348,
+        6201,
+        2375,
+        1576,
+        3293,
+        4847,
+        2125,
+        2235,
+        5545,
+        16194,
+        8499,
+        6284,
+        11297,
+        26535,
+        2213,
+        15455,
+        3630,
+        2578,
+        6192,
+        2313,
+        5235,
+        6199,
+        6405,
+        3878,
+        10815,
+        18454,
+        7383,
+        8929,
+        2921,
+        2945,
+        2458,
+        2165,
+        5561,
+        2801,
+        6115,
+        4145,
+        null
+      ],
+      "calls": null,
+      "catalog_estimate_usd_known_subtotal": 0.0,
+      "complete": false,
+      "configuration": "B",
+      "configuration_evidence": {
+        "metadata_configuration": "B",
+        "observer_loaded": true,
+        "plugin_loaded": false,
+        "task_start_configuration": "B"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": null,
+      "effort_changes": null,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "legacy task_receipt actualUsd mixed sum does not reconcile",
+        "missing/nonzero agent exit_code",
+        "receipts truncated or not ordered start-to-finish",
+        "require exactly one task_start and final task_receipt",
+        "task_receipt completed does not reconcile",
+        "task_receipt decisions does not reconcile",
+        "task_receipt successful does not reconcile",
+        "trial execution exception",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": null,
+      "execution_failure_reason": "Command timed out after 1800 seconds",
+      "execution_status": "failed",
+      "handoff_summary_calls": 0.0,
+      "journal_complete": false,
+      "median_call_elapsed_ms": null,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": 692736.0,
+        "cacheWrite": 0.0,
+        "input": 64737.0,
+        "output": 12957.0
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "copier-org__copier-2646": 1807.419735
+      },
+      "per_task_walltime_seconds": {
+        "copier-org__copier-2646": 2132.845925
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": null,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "7def9276-6b0b-4ba6-b585-d4cfa7cc1273",
+      "recorded_calls": 40,
+      "response_sequence_complete": false,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\copier-org__copier-2646\\agent\\trp2-receipts.jsonl": "a7e8378a5d35c7a06db3c2581da8bbb917a17aa7a494b99518e64a4a65a0c49b",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\copier-org__copier-2646\\result.json": "f8daa167e7f7c0fb253ad89ac1a2b2d641778dcf73a35d1f84a14e90ca604001"
+      },
+      "switchcount": null,
+      "task_id": "copier-org__copier-2646",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\copier-org__copier-2646",
+      "trial_id": "e34718b9-4948-40fe-a9d1-690ba952c21d",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 0,
+      "walltime_seconds": 2132.845925,
+      "warnings": [
+        "Legacy task_receipt.actualUsd is a mixed normalized sum, not trusted as provider actual; see per-call provenance.",
+        "Journal is an incomplete prefix; observed responses are not certified whole-run totals."
+      ]
+    },
+    {
+      "agent_execution_seconds": 196.703159,
+      "blocked_decisions": 1.0,
+      "cache_hit_rate": 0.0,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": 0.0,
+      "cached_input_cost_usd_computed_list": 0.0,
+      "call_elapsed_ms": [
+        6270,
+        2650,
+        2393,
+        810,
+        720,
+        1544,
+        1921,
+        2992,
+        2345,
+        2515,
+        945,
+        1295,
+        2045,
+        1885,
+        5083,
+        1960,
+        2921,
+        930,
+        5009,
+        33196,
+        4023,
+        5568,
+        16777,
+        2652,
+        9702,
+        13816,
+        2055,
+        2695,
+        4992,
+        3312,
+        3539,
+        1281,
+        1417,
+        5017,
+        2917,
+        5582,
+        2026,
+        9847,
+        5486,
+        3310
+      ],
+      "calls": 40.0,
+      "catalog_estimate_usd_known_subtotal": 0.033254399999999996,
+      "complete": true,
+      "configuration": "Best",
+      "configuration_evidence": {
+        "metadata_configuration": "Best",
+        "observer_loaded": false,
+        "plugin_loaded": true,
+        "task_start_configuration": "Best"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.0,
+        "output": 0.0
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.022793749999999998,
+        "output": 0.012411740000000001
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 40.0,
+      "effort_changes": 11.0,
+      "errors": [],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "request-limit",
+      "execution_status": "failed",
+      "handoff_summary_calls": 11.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 2806.0,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.0211569,
+        "output": 0.0120975
+      },
+      "normalized_usd": 0.033254399999999996,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 103260.0,
+        "output": 6803.0
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": 0.0,
+      "output_cost_usd_computed_list": 0.012411740000000001,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "copier-org__copier-2646": 196.703159
+      },
+      "per_task_walltime_seconds": {
+        "copier-org__copier-2646": 481.8884
+      },
+      "pinnedA_counterfactual_estimate_usd": 0.031029,
+      "pricing_models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        },
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 11.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "7548daeb-6441-4b76-b6ab-9dbebd31539b",
+      "recorded_calls": 40,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": true,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\copier-org__copier-2646\\agent\\trp2-receipts.jsonl": "8d0f7f2d3889f62f04344ca3e9bdcdc8fa5269a1166982ed8610687a4914547b",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\copier-org__copier-2646\\result.json": "dc0cdea2ca40f7410c3d26b03e1d9dbf93601adf25af71c6bafaceb5c1c4c904"
+      },
+      "switchcount": 11.0,
+      "task_id": "copier-org__copier-2646",
+      "tokens": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 103260.0,
+        "output": 6803.0
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": 0.0,
+      "total_cost_usd_computed_list": 0.03520549,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\copier-org__copier-2646",
+      "trial_id": "21d5f93c-dbe3-428f-9a95-45fee8aba552",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": 0.0,
+      "uncached_input_cost_usd_computed_list": 0.022793749999999998,
+      "unknown_usage_records": 0,
+      "walltime_seconds": 481.8884,
+      "warnings": [
+        "Fully metered runtime/policy stop retained with its actual verifier outcome; execution failure does not erase measured costs."
+      ]
+    },
+    {
+      "agent_execution_seconds": 918.709997,
+      "blocked_decisions": 2.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        6396,
+        1183,
+        2685,
+        1993,
+        2369,
+        3606,
+        2648,
+        2490,
+        4019,
+        54084,
+        2877,
+        2785,
+        4940,
+        50635,
+        5978,
+        3711,
+        2880,
+        60406,
+        8483,
+        6045,
+        50499,
+        3194,
+        10083,
+        49377,
+        7759,
+        8782,
+        62082,
+        21572,
+        7412,
+        12475,
+        45331,
+        22649,
+        42016,
+        28174,
+        38942,
+        27042,
+        52043,
+        5537,
+        51885,
+        11293
+      ],
+      "calls": 40.0,
+      "catalog_estimate_usd_known_subtotal": 0.17647975999999999,
+      "complete": false,
+      "configuration": "A",
+      "configuration_evidence": {
+        "metadata_configuration": "A",
+        "observer_loaded": true,
+        "plugin_loaded": false,
+        "task_start_configuration": "A"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 40.0,
+      "effort_changes": 0.0,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "missing/nonzero agent exit_code",
+        "provider execution failure/unknown stopReason",
+        "task_receipt normalizedCost does not reconcile",
+        "task_receipt normalizedUsd does not reconcile",
+        "task_receipt successful does not reconcile",
+        "trial execution exception",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/output",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+        "unmeasured usage or model mismatch"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "Routed Pi exited with status 1",
+      "execution_status": "failed",
+      "handoff_summary_calls": 0.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 8121.0,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "nesquena__hermes-webui-330_interface": 918.709997
+      },
+      "per_task_walltime_seconds": {
+        "nesquena__hermes-webui-330_interface": 1212.280172
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 0.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "1cf2dada-87d1-4a9d-8b84-23de4e2c32f2",
+      "recorded_calls": 40,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\nesquena__hermes-webui-330_interface\\agent\\trp2-receipts.jsonl": "d5bc7607eb82fa0c71e426a429964ff195cd9f1636902521084edaa487a76ab9",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\nesquena__hermes-webui-330_interface\\result.json": "eeddea6e6c6ac76b026d108c42f5e7b47334fe4d70d0a2795313996a6af1b04c"
+      },
+      "switchcount": 0.0,
+      "task_id": "nesquena__hermes-webui-330_interface",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\nesquena__hermes-webui-330_interface",
+      "trial_id": "9a15bb17-027a-4831-b2cb-3de43b682c8b",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 3,
+      "walltime_seconds": 1212.280172,
+      "warnings": []
+    },
+    {
+      "agent_execution_seconds": 751.909988,
+      "blocked_decisions": 30.0,
+      "cache_hit_rate": 0.9288400531652619,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": 0.0,
+      "cached_input_cost_usd_computed_list": 0.0618816,
+      "call_elapsed_ms": [
+        4015,
+        1713,
+        4336,
+        1694,
+        6670,
+        5670,
+        9262,
+        4656,
+        9924,
+        2215,
+        7537,
+        3301,
+        4309,
+        5409,
+        3917,
+        5449,
+        3367,
+        2784,
+        12024,
+        12365,
+        5722,
+        6010,
+        4923,
+        22132,
+        5779,
+        12947,
+        3991,
+        6705,
+        3690,
+        5667,
+        14108,
+        10600,
+        11678,
+        9013,
+        5769,
+        4719,
+        15197,
+        2715,
+        2816,
+        7479
+      ],
+      "calls": 40.0,
+      "catalog_estimate_usd_known_subtotal": 0.0,
+      "complete": true,
+      "configuration": "B",
+      "configuration_evidence": {
+        "metadata_configuration": "B",
+        "observer_loaded": true,
+        "plugin_loaded": false,
+        "task_start_configuration": "B"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.0,
+        "output": 0.0
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": 0.0618816,
+        "cacheWrite": 0.0,
+        "input": 0.0047408500000000004,
+        "output": 0.00207488
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 40.0,
+      "effort_changes": 0.0,
+      "errors": [],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "request-limit",
+      "execution_status": "failed",
+      "handoff_summary_calls": 0.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 5668.5,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.0,
+        "output": 0.0
+      },
+      "normalized_usd": 0.0,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": 1237632.0,
+        "cacheWrite": 0.0,
+        "input": 94817.0,
+        "output": 12968.0
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": 0.0,
+      "output_cost_usd_computed_list": 0.00207488,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "nesquena__hermes-webui-330_interface": 751.909988
+      },
+      "per_task_walltime_seconds": {
+        "nesquena__hermes-webui-330_interface": 933.639822
+      },
+      "pinnedA_counterfactual_estimate_usd": 0,
+      "pricing_models": {
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 0.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "503f513d-f30b-42d3-a536-ddef85f83fc6",
+      "recorded_calls": 40,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": true,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\nesquena__hermes-webui-330_interface\\agent\\trp2-receipts.jsonl": "37417e51d51c2cb5d80fb92e12eff86c8566fee8f537eb4f1b1579fa2ebf296e",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\nesquena__hermes-webui-330_interface\\result.json": "9edb68b0d4536a0097ce736f3f472459bdb4a62d97c3f2f5b5b83677117fdb17"
+      },
+      "switchcount": 0.0,
+      "task_id": "nesquena__hermes-webui-330_interface",
+      "tokens": {
+        "cacheRead": 1237632.0,
+        "cacheWrite": 0.0,
+        "input": 94817.0,
+        "output": 12968.0
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": 0.0,
+      "total_cost_usd_computed_list": 0.06869733,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\nesquena__hermes-webui-330_interface",
+      "trial_id": "92f2d371-7a59-4f1f-a2f6-166f155e6136",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": 0.0,
+      "uncached_input_cost_usd_computed_list": 0.0047408500000000004,
+      "unknown_usage_records": 0,
+      "walltime_seconds": 933.639822,
+      "warnings": [
+        "Fully metered runtime/policy stop retained with its actual verifier outcome; execution failure does not erase measured costs."
+      ]
+    },
+    {
+      "agent_execution_seconds": 160.975052,
+      "blocked_decisions": 1.0,
+      "cache_hit_rate": 0.10413045889879081,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": 0.0,
+      "cached_input_cost_usd_computed_list": 0.0008448,
+      "call_elapsed_ms": [
+        2571,
+        3219,
+        1722,
+        4792,
+        1007,
+        1109,
+        4876,
+        1916,
+        1394,
+        907,
+        899,
+        1430,
+        5961,
+        8887,
+        4676,
+        1858,
+        930,
+        1089,
+        18862,
+        1126,
+        1081,
+        9833,
+        31451,
+        2268,
+        2456,
+        1076,
+        3145,
+        1466,
+        1738,
+        1618,
+        982,
+        890,
+        1000,
+        1688,
+        2449,
+        10809,
+        2003,
+        1398,
+        991,
+        892
+      ],
+      "calls": 40.0,
+      "catalog_estimate_usd_known_subtotal": 0.0270437,
+      "complete": true,
+      "configuration": "Best",
+      "configuration_evidence": {
+        "metadata_configuration": "Best",
+        "observer_loaded": false,
+        "plugin_loaded": true,
+        "task_start_configuration": "Best"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.0,
+        "output": 0.0
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": 0.0008448,
+        "cacheWrite": 0.0,
+        "input": 0.02170035,
+        "output": 0.01068324
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 40.0,
+      "effort_changes": 11.0,
+      "errors": [],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "request-limit",
+      "execution_status": "failed",
+      "handoff_summary_calls": 11.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 1705.0,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.0173187,
+        "output": 0.009725
+      },
+      "normalized_usd": 0.0270437,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": 16896.0,
+        "cacheWrite": 0.0,
+        "input": 145362.0,
+        "output": 9879.0
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": 0.0,
+      "output_cost_usd_computed_list": 0.01068324,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "nesquena__hermes-webui-330_interface": 160.975052
+      },
+      "per_task_walltime_seconds": {
+        "nesquena__hermes-webui-330_interface": 295.746244
+      },
+      "pinnedA_counterfactual_estimate_usd": 0.05880799999999999,
+      "pricing_models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        },
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 11.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "1a007963-febf-41cf-a8e8-b3f3dafd5962",
+      "recorded_calls": 40,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": true,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\nesquena__hermes-webui-330_interface\\agent\\trp2-receipts.jsonl": "ae19a235f0f0a68a0167782c2db084a3928429a3ac9ef080c35f7d5bbe312790",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\nesquena__hermes-webui-330_interface\\result.json": "0d68d9dc3b7863f24025406aa7ffe9717b5212f0721b17a2a8a4f71f109c32b5"
+      },
+      "switchcount": 11.0,
+      "task_id": "nesquena__hermes-webui-330_interface",
+      "tokens": {
+        "cacheRead": 16896.0,
+        "cacheWrite": 0.0,
+        "input": 145362.0,
+        "output": 9879.0
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": 0.0,
+      "total_cost_usd_computed_list": 0.033228390000000003,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\nesquena__hermes-webui-330_interface",
+      "trial_id": "9d38483c-23be-4d3f-a4e8-241809b8b409",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": 0.0,
+      "uncached_input_cost_usd_computed_list": 0.02170035,
+      "unknown_usage_records": 0,
+      "walltime_seconds": 295.746244,
+      "warnings": [
+        "Fully metered runtime/policy stop retained with its actual verifier outcome; execution failure does not erase measured costs."
+      ]
+    },
+    {
+      "agent_execution_seconds": 576.847168,
+      "blocked_decisions": 7.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        11667,
+        968,
+        7129,
+        1040,
+        1128,
+        4490,
+        8858,
+        1688,
+        8708,
+        9497,
+        3934,
+        5708,
+        2630,
+        3277,
+        10774,
+        2024,
+        15045,
+        8432,
+        10627,
+        4822,
+        4050,
+        8721,
+        7849,
+        6514,
+        6336,
+        8602,
+        6011,
+        3443,
+        7928,
+        12583,
+        24176,
+        2918,
+        10091,
+        18446,
+        33845,
+        3015,
+        4024,
+        25072,
+        33314,
+        7246
+      ],
+      "calls": 40.0,
+      "catalog_estimate_usd_known_subtotal": 0.13607033,
+      "complete": false,
+      "configuration": "A",
+      "configuration_evidence": {
+        "metadata_configuration": "A",
+        "observer_loaded": true,
+        "plugin_loaded": false,
+        "task_start_configuration": "A"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 40.0,
+      "effort_changes": 0.0,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "missing/nonzero agent exit_code",
+        "provider execution failure/unknown stopReason",
+        "task_receipt normalizedCost does not reconcile",
+        "task_receipt normalizedUsd does not reconcile",
+        "task_receipt successful does not reconcile",
+        "trial execution exception",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/output",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+        "unmeasured usage or model mismatch"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "Routed Pi exited with status 1",
+      "execution_status": "failed",
+      "handoff_summary_calls": 0.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 7187.5,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "olofk__fusesoc-776_interface": 576.847168
+      },
+      "per_task_walltime_seconds": {
+        "olofk__fusesoc-776_interface": 813.88879
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 0.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "167fcfb3-92dc-4164-b4b8-3215aa02217f",
+      "recorded_calls": 40,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\olofk__fusesoc-776_interface\\agent\\trp2-receipts.jsonl": "f375a62a345d9699054dd89599c1e75f14213925c9d44f3bc360824e5a5969a5",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\olofk__fusesoc-776_interface\\result.json": "3875b9dfc0410322c9e6a29356dffc9376c3c5efc5545425007cf3fdbe716bf5"
+      },
+      "switchcount": 0.0,
+      "task_id": "olofk__fusesoc-776_interface",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\olofk__fusesoc-776_interface",
+      "trial_id": "a3bf3568-8dab-4cc9-af38-e0fdd1a79d6a",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 2,
+      "walltime_seconds": 813.88879,
+      "warnings": []
+    },
+    {
+      "agent_execution_seconds": 148.703566,
+      "blocked_decisions": 0.0,
+      "cache_hit_rate": 0.9119986235816228,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": 0.0,
+      "cached_input_cost_usd_computed_list": 0.0270336,
+      "call_elapsed_ms": [
+        5872,
+        1550,
+        1822,
+        1617,
+        1391,
+        1940,
+        15700,
+        2231,
+        2130,
+        2145,
+        2927,
+        3137,
+        6853,
+        7459,
+        1819,
+        2100,
+        4462,
+        6104,
+        6002,
+        3664,
+        3800,
+        5607,
+        2921,
+        1893,
+        2392,
+        2886,
+        1859,
+        2489,
+        3736,
+        4612,
+        2500,
+        4381,
+        1937,
+        3320,
+        3700
+      ],
+      "calls": 35.0,
+      "catalog_estimate_usd_known_subtotal": 0.0,
+      "complete": true,
+      "configuration": "B",
+      "configuration_evidence": {
+        "metadata_configuration": "B",
+        "observer_loaded": true,
+        "plugin_loaded": false,
+        "task_start_configuration": "B"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.0,
+        "output": 0.0
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": 0.0270336,
+        "cacheWrite": 0.0,
+        "input": 0.0026085500000000003,
+        "output": 0.00138
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.0,
+        "output": 0.0
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": 0.0270336,
+        "cacheWrite": 0.0,
+        "input": 0.0026085500000000003,
+        "output": 0.00138
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": 0.0,
+      "cost_per_passed_usd_computed_list": 0.031022150000000002,
+      "dispatched_calls": 35.0,
+      "effort_changes": 0.0,
+      "errors": [],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 0,
+      "execution_failure_reason": null,
+      "execution_status": "succeeded",
+      "handoff_summary_calls": 0.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 2921,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.0,
+        "output": 0.0
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": 0.0,
+        "cacheWrite": 0.0,
+        "input": 0.0,
+        "output": 0.0
+      },
+      "normalized_usd": 0.0,
+      "normalized_usd_per_passed": 0.0,
+      "observed_response_tokens": {
+        "cacheRead": 540672.0,
+        "cacheWrite": 0.0,
+        "input": 52171.0,
+        "output": 8625.0
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": 0.0,
+      "output_cost_usd_computed_list": 0.00138,
+      "passed": true,
+      "passes": 1,
+      "per_task_agent_execution_seconds": {
+        "olofk__fusesoc-776_interface": 148.703566
+      },
+      "per_task_walltime_seconds": {
+        "olofk__fusesoc-776_interface": 364.510357
+      },
+      "pinnedA_counterfactual_estimate_usd": 0,
+      "pricing_models": {
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 0.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "e45b57e2-7ee6-47ca-81ae-f85d491acbab",
+      "recorded_calls": 35,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\olofk__fusesoc-776_interface\\agent\\trp2-receipts.jsonl": "aa30d88dfad2374c4c8e44c7c605e11a0dc67ce5b024fc885e61233ee7e7dbd3",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\olofk__fusesoc-776_interface\\result.json": "b0f1c01009e09a09065d57a1bb328bae7e624e676e77e19a05483329af267e26"
+      },
+      "switchcount": 0.0,
+      "task_id": "olofk__fusesoc-776_interface",
+      "tokens": {
+        "cacheRead": 540672.0,
+        "cacheWrite": 0.0,
+        "input": 52171.0,
+        "output": 8625.0
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": 0.0,
+      "total_cost_usd_computed_list": 0.031022150000000002,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\olofk__fusesoc-776_interface",
+      "trial_id": "e039c05d-61ed-4300-a93c-c24d05dd4ec5",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": 0.0,
+      "uncached_input_cost_usd_computed_list": 0.0026085500000000003,
+      "unknown_usage_records": 0,
+      "walltime_seconds": 364.510357,
+      "warnings": []
+    },
+    {
+      "agent_execution_seconds": 687.483488,
+      "blocked_decisions": 1.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        3371,
+        10805,
+        2120,
+        1759,
+        7912,
+        5830,
+        1664,
+        6396,
+        4577,
+        653,
+        4795,
+        1217,
+        7919,
+        1469,
+        9280,
+        4495,
+        5234,
+        2504,
+        1495,
+        1936,
+        1488,
+        1400,
+        4963,
+        848,
+        1349,
+        1494,
+        1293,
+        1525,
+        3127,
+        2176,
+        2648,
+        9278,
+        12186,
+        1632,
+        2553,
+        6715,
+        4962,
+        6619,
+        1840,
+        1272
+      ],
+      "calls": 40.0,
+      "catalog_estimate_usd_known_subtotal": 0.03938874,
+      "complete": false,
+      "configuration": "Best",
+      "configuration_evidence": {
+        "metadata_configuration": "Best",
+        "observer_loaded": false,
+        "plugin_loaded": true,
+        "task_start_configuration": "Best"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 40.0,
+      "effort_changes": 6.0,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "missing/nonzero agent exit_code",
+        "provider execution failure/unknown stopReason",
+        "task_error event or non-null task_receipt.failure",
+        "task_receipt normalizedCost does not reconcile",
+        "task_receipt normalizedUsd does not reconcile",
+        "task_receipt successful does not reconcile",
+        "trial execution exception",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/output",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+        "unmeasured usage or model mismatch"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "native-provider-handoff-summary-failed",
+      "execution_status": "failed",
+      "handoff_summary_calls": 6.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 2528.5,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "olofk__fusesoc-776_interface": 687.483488
+      },
+      "per_task_walltime_seconds": {
+        "olofk__fusesoc-776_interface": 913.838861
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        },
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 6.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "98833622-6c56-4f7d-a9ac-3130c0157730",
+      "recorded_calls": 40,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\olofk__fusesoc-776_interface\\agent\\trp2-receipts.jsonl": "05820f659c22295a71c2b6f6599bb9e99adee16e3caf57522da33a4f5bb3630e",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\olofk__fusesoc-776_interface\\result.json": "cd08e2e5d37fba6540e66e0b7e40aea909ea6aa550797a151ce5b4d5bb728d3c"
+      },
+      "switchcount": 6.0,
+      "task_id": "olofk__fusesoc-776_interface",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\olofk__fusesoc-776_interface",
+      "trial_id": "0ece6f34-daf0-4aad-b0f1-1564c1be1e0b",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 3,
+      "walltime_seconds": 913.838861,
+      "warnings": []
+    },
+    {
+      "agent_execution_seconds": 418.696368,
+      "blocked_decisions": 0.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        2873,
+        1272,
+        993,
+        1332,
+        5306,
+        1793,
+        1243,
+        1300,
+        1020,
+        1424,
+        1492,
+        3132,
+        5024,
+        1811,
+        17165,
+        11441,
+        14390,
+        4461,
+        17382,
+        16333,
+        6027,
+        2520,
+        3578,
+        4674,
+        25952,
+        28517,
+        3332,
+        3557,
+        2769,
+        4882,
+        9660
+      ],
+      "calls": 31.0,
+      "catalog_estimate_usd_known_subtotal": null,
+      "complete": false,
+      "configuration": "A",
+      "configuration_evidence": {
+        "metadata_configuration": "A",
+        "observer_loaded": true,
+        "plugin_loaded": false,
+        "task_start_configuration": "A"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 31.0,
+      "effort_changes": 0.0,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "provider execution failure/unknown stopReason",
+        "task_receipt normalizedCost does not reconcile",
+        "task_receipt normalizedUsd does not reconcile",
+        "task_receipt successful does not reconcile",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/output",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+        "unmeasured usage or model mismatch"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 0,
+      "execution_failure_reason": null,
+      "execution_status": "succeeded",
+      "handoff_summary_calls": 0.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 3557,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": true,
+      "passes": 1,
+      "per_task_agent_execution_seconds": {
+        "pyinfra-dev__pyinfra-1679_interface": 418.696368
+      },
+      "per_task_walltime_seconds": {
+        "pyinfra-dev__pyinfra-1679_interface": 586.57653
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 0.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "de9eba1c-29b8-45cb-b176-e3f13401e2af",
+      "recorded_calls": 31,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\pyinfra-dev__pyinfra-1679_interface\\agent\\trp2-receipts.jsonl": "72a2b552f22b8b454ddc2deb2aea1086489ec0d277f55ad0b6bd69e294f62745",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\pyinfra-dev__pyinfra-1679_interface\\result.json": "1269429b75265bc602c5bcde77addb44671639395b1226b846754d8af3749a18"
+      },
+      "switchcount": 0.0,
+      "task_id": "pyinfra-dev__pyinfra-1679_interface",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\pyinfra-dev__pyinfra-1679_interface",
+      "trial_id": "7b1a64f4-2b88-4f84-a517-ad3ae8314594",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 8,
+      "walltime_seconds": 586.57653,
+      "warnings": []
+    },
+    {
+      "agent_execution_seconds": 1082.844854,
+      "blocked_decisions": 8.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        2942,
+        6533,
+        16574,
+        6023,
+        5392,
+        4886,
+        3041,
+        3739,
+        11694,
+        13787,
+        9436,
+        6642,
+        16314,
+        11089,
+        3488,
+        16466,
+        10317,
+        9236,
+        3044,
+        20827,
+        4827,
+        12400,
+        6149,
+        3749,
+        34796,
+        5488,
+        4882,
+        2132,
+        2554,
+        2414,
+        6228,
+        17614,
+        4996,
+        6830,
+        2957,
+        8260,
+        4349,
+        7927,
+        10833,
+        26832
+      ],
+      "calls": 40.0,
+      "catalog_estimate_usd_known_subtotal": 0.0,
+      "complete": false,
+      "configuration": "B",
+      "configuration_evidence": {
+        "metadata_configuration": "B",
+        "observer_loaded": true,
+        "plugin_loaded": false,
+        "task_start_configuration": "B"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 40.0,
+      "effort_changes": 0.0,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "missing/nonzero agent exit_code",
+        "provider execution failure/unknown stopReason",
+        "task_receipt normalizedCost does not reconcile",
+        "task_receipt normalizedUsd does not reconcile",
+        "task_receipt successful does not reconcile",
+        "trial execution exception",
+        "unknown computed effective cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/cacheRead",
+        "unknown computed effective cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/cacheWrite",
+        "unknown computed effective cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/input",
+        "unknown computed effective cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/output",
+        "unknown computed list cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/cacheRead",
+        "unknown computed list cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/cacheWrite",
+        "unknown computed list cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/input",
+        "unknown computed list cost: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b/output",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+        "unmeasured usage or model mismatch"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "Routed Pi exited with status 1",
+      "execution_status": "failed",
+      "handoff_summary_calls": 0.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 6380.5,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "pyinfra-dev__pyinfra-1679_interface": 1082.844854
+      },
+      "per_task_walltime_seconds": {
+        "pyinfra-dev__pyinfra-1679_interface": 1310.457689
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 0.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "de870ed7-a1f6-4ba5-bb99-40d18f8cbefd",
+      "recorded_calls": 40,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\pyinfra-dev__pyinfra-1679_interface\\agent\\trp2-receipts.jsonl": "b2e2cfc262c3c95d2f4efbd9311320aa395140cfad42ba01d6989eb2ad361466",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\pyinfra-dev__pyinfra-1679_interface\\result.json": "bdc60ff06a407e85a5b8774502e72ba528d7ca59d941f91c560b9b44ef5ca1ec"
+      },
+      "switchcount": 0.0,
+      "task_id": "pyinfra-dev__pyinfra-1679_interface",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\pyinfra-dev__pyinfra-1679_interface",
+      "trial_id": "987c9ff9-88bd-47b6-be5d-c11b58bab11a",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 1,
+      "walltime_seconds": 1310.457689,
+      "warnings": []
+    },
+    {
+      "agent_execution_seconds": 199.399381,
+      "blocked_decisions": 0.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        6062,
+        5737,
+        1527,
+        8425,
+        1523,
+        1331,
+        1472,
+        1855,
+        6608,
+        2968,
+        1906,
+        680,
+        789,
+        1439,
+        2815,
+        44908,
+        8229,
+        1469,
+        991,
+        3191,
+        2697,
+        9890,
+        15701,
+        4354,
+        6864,
+        4805,
+        1150,
+        4091,
+        2558,
+        5725,
+        10553,
+        2398,
+        2743,
+        1727,
+        1331,
+        853
+      ],
+      "calls": 36.0,
+      "catalog_estimate_usd_known_subtotal": null,
+      "complete": false,
+      "configuration": "Best",
+      "configuration_evidence": {
+        "metadata_configuration": "Best",
+        "observer_loaded": false,
+        "plugin_loaded": true,
+        "task_start_configuration": "Best"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 36.0,
+      "effort_changes": 9.0,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "missing/nonzero agent exit_code",
+        "provider execution failure/unknown stopReason",
+        "task_error event or non-null task_receipt.failure",
+        "task_receipt normalizedCost does not reconcile",
+        "task_receipt normalizedUsd does not reconcile",
+        "task_receipt successful does not reconcile",
+        "trial execution exception",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/output",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+        "unmeasured usage or model mismatch"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "native-provider-handoff-summary-failed",
+      "execution_status": "failed",
+      "handoff_summary_calls": 10.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 2720.0,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "pyinfra-dev__pyinfra-1679_interface": 199.399381
+      },
+      "per_task_walltime_seconds": {
+        "pyinfra-dev__pyinfra-1679_interface": 363.045167
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        },
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 9.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "0a6c8024-0326-4d6c-8f80-2862acd278f7",
+      "recorded_calls": 36,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\pyinfra-dev__pyinfra-1679_interface\\agent\\trp2-receipts.jsonl": "0c4b215c4019cdf397bb486b1530be6477b6f3b5dded44370c330bef14b338fd",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\pyinfra-dev__pyinfra-1679_interface\\result.json": "030bea978c0d08c1949e988d1ad6ece64473d2c2b34a3a26795d031328aafe70"
+      },
+      "switchcount": 9.0,
+      "task_id": "pyinfra-dev__pyinfra-1679_interface",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\pyinfra-dev__pyinfra-1679_interface",
+      "trial_id": "b227ca0c-cc08-4629-9975-88092a75e4c3",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 3,
+      "walltime_seconds": 363.045167,
+      "warnings": []
+    },
+    {
+      "agent_execution_seconds": 1140.69283,
+      "blocked_decisions": 3.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        3093,
+        1292,
+        1438,
+        11020,
+        1783,
+        1770,
+        2055,
+        2317,
+        2869,
+        2150,
+        3872,
+        4075,
+        16632,
+        36261,
+        7283,
+        12968,
+        51108,
+        14214,
+        6104,
+        4494,
+        61690,
+        6134,
+        8520,
+        57700,
+        9030,
+        62732,
+        10587,
+        57671,
+        13124,
+        47841,
+        11489,
+        8763,
+        59556,
+        9649,
+        56378,
+        6417,
+        32294,
+        78603,
+        63178,
+        18849
+      ],
+      "calls": 40.0,
+      "catalog_estimate_usd_known_subtotal": 0.25749815,
+      "complete": false,
+      "configuration": "A",
+      "configuration_evidence": {
+        "metadata_configuration": "A",
+        "observer_loaded": true,
+        "plugin_loaded": false,
+        "task_start_configuration": "A"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 40.0,
+      "effort_changes": 0.0,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "missing/nonzero agent exit_code",
+        "provider execution failure/unknown stopReason",
+        "task_receipt normalizedCost does not reconcile",
+        "task_receipt normalizedUsd does not reconcile",
+        "task_receipt successful does not reconcile",
+        "trial execution exception",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/output",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+        "unmeasured usage or model mismatch"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "Routed Pi exited with status 1",
+      "execution_status": "failed",
+      "handoff_summary_calls": 0.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 10118.0,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "sigma67__ytmusicapi-909_interface": 1140.69283
+      },
+      "per_task_walltime_seconds": {
+        "sigma67__ytmusicapi-909_interface": 1374.849644
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 0.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "87cba3f1-b073-4691-80d6-89ee3aa5c1f5",
+      "recorded_calls": 40,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\sigma67__ytmusicapi-909_interface\\agent\\trp2-receipts.jsonl": "3b5bdcee7ea63173d5a88ce330bf765ae5c60b06a358402de01d9c2f62b26926",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\sigma67__ytmusicapi-909_interface\\result.json": "bba980899024bac0188b681052acf7cf74b97d1523d7098660fe862b1aeb6049"
+      },
+      "switchcount": 0.0,
+      "task_id": "sigma67__ytmusicapi-909_interface",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\A\\sigma67__ytmusicapi-909_interface",
+      "trial_id": "1633fcfd-45b1-43d5-a740-b1f18dc3a9a1",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 1,
+      "walltime_seconds": 1374.849644,
+      "warnings": []
+    },
+    {
+      "agent_execution_seconds": 1812.822312,
+      "blocked_decisions": 219.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        2685,
+        1297,
+        1018,
+        2086,
+        4514,
+        2094,
+        4072,
+        1778,
+        2990,
+        1781,
+        2013,
+        1863,
+        2303,
+        4863,
+        2110,
+        7914,
+        1644,
+        3979,
+        2199,
+        1724,
+        4458,
+        4586,
+        4196,
+        4483,
+        4755,
+        4009,
+        1778,
+        8064,
+        4675,
+        4403,
+        4016,
+        2551,
+        2949,
+        10475,
+        5727,
+        3592,
+        2334,
+        1977,
+        5764,
+        3767,
+        null
+      ],
+      "calls": null,
+      "catalog_estimate_usd_known_subtotal": 0.0,
+      "complete": false,
+      "configuration": "B",
+      "configuration_evidence": {
+        "metadata_configuration": "B",
+        "observer_loaded": true,
+        "plugin_loaded": false,
+        "task_start_configuration": "B"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": null,
+      "effort_changes": null,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "legacy task_receipt actualUsd mixed sum does not reconcile",
+        "missing/nonzero agent exit_code",
+        "receipts truncated or not ordered start-to-finish",
+        "require exactly one task_start and final task_receipt",
+        "task_receipt completed does not reconcile",
+        "task_receipt decisions does not reconcile",
+        "task_receipt successful does not reconcile",
+        "trial execution exception",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": null,
+      "execution_failure_reason": "Command timed out after 1800 seconds",
+      "execution_status": "failed",
+      "handoff_summary_calls": 0.0,
+      "journal_complete": false,
+      "median_call_elapsed_ms": null,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": 623040.0,
+        "cacheWrite": 0.0,
+        "input": 61740.0,
+        "output": 11528.0
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "sigma67__ytmusicapi-909_interface": 1812.822312
+      },
+      "per_task_walltime_seconds": {
+        "sigma67__ytmusicapi-909_interface": 2052.887373
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": null,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "1e7e49f3-7b42-4ebc-a022-a4f44871dde0",
+      "recorded_calls": 40,
+      "response_sequence_complete": false,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\sigma67__ytmusicapi-909_interface\\agent\\trp2-receipts.jsonl": "17924de51181950d2b2438d597ca79d213c15f913bf69840f850a419a4a4ce84",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\sigma67__ytmusicapi-909_interface\\result.json": "75cb8e2cb6ae1c495c2da32563e36a7feb2c17cec6f509b945805452b0adb571"
+      },
+      "switchcount": null,
+      "task_id": "sigma67__ytmusicapi-909_interface",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\B\\sigma67__ytmusicapi-909_interface",
+      "trial_id": "0887d8b9-ca21-4f6d-8f76-a9ed32a5f2f2",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 0,
+      "walltime_seconds": 2052.887373,
+      "warnings": [
+        "Legacy task_receipt.actualUsd is a mixed normalized sum, not trusted as provider actual; see per-call provenance.",
+        "Journal is an incomplete prefix; observed responses are not certified whole-run totals."
+      ]
+    },
+    {
+      "agent_execution_seconds": 404.358967,
+      "blocked_decisions": 1.0,
+      "cache_hit_rate": null,
+      "cached_input_cost_usd_actual": null,
+      "cached_input_cost_usd_computed_effective": null,
+      "cached_input_cost_usd_computed_list": null,
+      "call_elapsed_ms": [
+        3050,
+        2974,
+        1739,
+        2301,
+        5705,
+        4928,
+        1352,
+        1611,
+        2539,
+        2660,
+        856,
+        836,
+        2544,
+        1751,
+        6242,
+        863,
+        1517,
+        2077,
+        5824,
+        1698,
+        971,
+        691,
+        866,
+        1194,
+        1827,
+        1055,
+        1667,
+        1224,
+        9112,
+        7932,
+        1013,
+        992,
+        990,
+        1800,
+        1250,
+        2344,
+        1290,
+        4865,
+        2318,
+        11141
+      ],
+      "calls": 40.0,
+      "catalog_estimate_usd_known_subtotal": 0.0325442,
+      "complete": false,
+      "configuration": "Best",
+      "configuration_evidence": {
+        "metadata_configuration": "Best",
+        "observer_loaded": false,
+        "plugin_loaded": true,
+        "task_start_configuration": "Best"
+      },
+      "cost_basis": "computed at configured effective rates, billing not independently audited",
+      "cost_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_actual": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_effective": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_buckets_usd_computed_list": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "cost_per_passed_usd_actual": null,
+      "cost_per_passed_usd_computed_effective": null,
+      "cost_per_passed_usd_computed_list": null,
+      "dispatched_calls": 40.0,
+      "effort_changes": 9.0,
+      "errors": [
+        "Harbor n_cache_tokens does not reconcile",
+        "Harbor n_input_tokens does not reconcile",
+        "Harbor n_output_tokens does not reconcile",
+        "missing/nonzero agent exit_code",
+        "provider execution failure/unknown stopReason",
+        "task_receipt normalizedCost does not reconcile",
+        "task_receipt normalizedUsd does not reconcile",
+        "task_receipt successful does not reconcile",
+        "trial execution exception",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed effective cost: google/gemini-3.5-flash-lite/output",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheRead",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/cacheWrite",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/input",
+        "unknown computed list cost: google/gemini-3.5-flash-lite/output",
+        "unknownUsage missing/nonzero beyond monetary-only gaps covered by pricing",
+        "unmeasured usage or model mismatch"
+      ],
+      "evidence_mode": "incomplete-evidence-snapshot",
+      "execution_exit_code": 1,
+      "execution_failure_reason": "Routed Pi exited with status 1",
+      "execution_status": "failed",
+      "handoff_summary_calls": 9.0,
+      "journal_complete": true,
+      "median_call_elapsed_ms": 1745.0,
+      "normalized_buckets_usd_per_passed_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_cost_buckets_usd_estimate": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "normalized_usd": null,
+      "normalized_usd_per_passed": null,
+      "observed_response_tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "output_cost_usd_actual": null,
+      "output_cost_usd_computed_effective": null,
+      "output_cost_usd_computed_list": null,
+      "passed": false,
+      "passes": 0,
+      "per_task_agent_execution_seconds": {
+        "sigma67__ytmusicapi-909_interface": 404.358967
+      },
+      "per_task_walltime_seconds": {
+        "sigma67__ytmusicapi-909_interface": 595.745661
+      },
+      "pinnedA_counterfactual_estimate_usd": null,
+      "pricing_models": {
+        "google/gemini-3.5-flash-lite": {
+          "effectiveBasis": "user-declared-free-tier",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Standard Gemini API list rates; cache write uses base input as a comparison fallback, not an observed extra charge. Free access is user-declared; active dashboard shows 500RPD with1used beforeevaluation.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.03,
+            "cacheWrite": 0.3,
+            "input": 0.3,
+            "output": 2.5
+          },
+          "references": [
+            "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+          ],
+          "verifiedBilling": false
+        },
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "effectiveBasis": "provider-free-route",
+          "effectiveUsdPerMillion": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "listBasis": "Paid OpenRouter equivalent for comparison: input 0.05/output 0.16 per million. Unpublished cache rates conservatively use input price; these are not paid NVIDIA charges.",
+          "listUsdPerMillion": {
+            "cacheRead": 0.05,
+            "cacheWrite": 0.05,
+            "input": 0.05,
+            "output": 0.16
+          },
+          "references": [
+            "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "https://openrouter.ai/api/v1/models"
+          ],
+          "verifiedBilling": false
+        }
+      },
+      "provider_model_switches": 9.0,
+      "provider_reported_usd_known_subtotal": null,
+      "receipt_id": "282e0447-7ed3-45e4-b117-cb660310d128",
+      "recorded_calls": 40,
+      "response_sequence_complete": true,
+      "retained_agent_runtime_failure": false,
+      "sources": {
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\sigma67__ytmusicapi-909_interface\\agent\\trp2-receipts.jsonl": "c2a4ac8c73efc91d8cdf4c322d201b94dc586f47a0732b0c3be8c986d10604c4",
+        "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\sigma67__ytmusicapi-909_interface\\result.json": "6bbc8ef192940021e404b7192c7d51d436bd0550ca94d031101731eb72955cdd"
+      },
+      "switchcount": 9.0,
+      "task_id": "sigma67__ytmusicapi-909_interface",
+      "tokens": {
+        "cacheRead": null,
+        "cacheWrite": null,
+        "input": null,
+        "output": null
+      },
+      "total": 1,
+      "total_cost_usd_actual": null,
+      "total_cost_usd_computed_effective": null,
+      "total_cost_usd_computed_list": null,
+      "trial_directory": "C:\\Users\\Hp\\TRP2-Week1\\runs\\Best\\sigma67__ytmusicapi-909_interface",
+      "trial_id": "665776a9-e5e1-4d8c-9179-ad5994bb0978",
+      "uncached_input_cost_usd_actual": null,
+      "uncached_input_cost_usd_computed_effective": null,
+      "uncached_input_cost_usd_computed_list": null,
+      "unknown_usage_records": 2,
+      "walltime_seconds": 595.745661,
+      "warnings": []
+    }
+  ]
+}

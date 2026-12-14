@@ -1,0 +1,130 @@
+{
+  "benchmark": true,
+  "source_commit": "e378a6ec48ffe73a9a3a101a29a66071b2ea3101",
+  "source_sha256": "1bb014d35294c1b637c831d77be139c5716ad39747a5ae3c1b1e3d243c6aa262",
+  "predictions_sha256": "b4ebb5a8124774dfe4f5c276c582d269a164511a7c6c4203a84ab768a67a9870",
+  "package_evidence": [
+    {
+      "id": "nesquena__hermes-webui-330_interface",
+      "path": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\task-cache\\week1-final-r2\\nesquena__hermes-webui-330_interface",
+      "snapshot_sha256": "75779584488f565bda675f61f67a8dc9d7b2438fd094a6377e18512e450bec96",
+      "source": "previously-downloaded-official-snapshot"
+    },
+    {
+      "id": "pyinfra-dev__pyinfra-1679_interface",
+      "path": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\task-cache\\week1-final-r2\\pyinfra-dev__pyinfra-1679_interface",
+      "snapshot_sha256": "ec91465ed03ae62406d47b0db5690a4a095b2ab7cc69a831e3484105bd9d94a3",
+      "source": "previously-downloaded-official-snapshot"
+    },
+    {
+      "id": "copier-org__copier-2646",
+      "path": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\task-cache\\week1-final-r2\\copier-org__copier-2646",
+      "snapshot_sha256": "2f59c196844ca68c866a860ee547f6bd32fb1060d69098e66342577905fa8b61",
+      "source": "previously-downloaded-official-snapshot"
+    },
+    {
+      "id": "olofk__fusesoc-776_interface",
+      "path": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\task-cache\\week1-final-r2\\olofk__fusesoc-776_interface",
+      "snapshot_sha256": "3e70440af9f5f590c302afef21b682a2e85c076ad2a5fee42622b1f98a20133c",
+      "source": "previously-downloaded-official-snapshot"
+    },
+    {
+      "id": "sigma67__ytmusicapi-909_interface",
+      "path": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\task-cache\\week1-final-r2\\sigma67__ytmusicapi-909_interface",
+      "snapshot_sha256": "b212f8691f04f930d5b44ccaa0a75aa6ffcac3aa72a16308a88fad9f3d5c3609",
+      "source": "previously-downloaded-official-snapshot"
+    }
+  ],
+  "pairs": [
+    {
+      "task": "nesquena__hermes-webui-330_interface",
+      "configuration": "Best",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\Best-nesquena__hermes-webui-330_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-Best-nesquena__hermes-webui-330_interface"
+    },
+    {
+      "task": "nesquena__hermes-webui-330_interface",
+      "configuration": "A",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\A-nesquena__hermes-webui-330_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-A-nesquena__hermes-webui-330_interface"
+    },
+    {
+      "task": "nesquena__hermes-webui-330_interface",
+      "configuration": "B",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\B-nesquena__hermes-webui-330_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-B-nesquena__hermes-webui-330_interface"
+    },
+    {
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "configuration": "Best",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\Best-pyinfra-dev__pyinfra-1679_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-Best-pyinfra-dev__pyinfra-1679_interface"
+    },
+    {
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "configuration": "A",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\A-pyinfra-dev__pyinfra-1679_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-A-pyinfra-dev__pyinfra-1679_interface"
+    },
+    {
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "configuration": "B",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\B-pyinfra-dev__pyinfra-1679_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-B-pyinfra-dev__pyinfra-1679_interface"
+    },
+    {
+      "task": "copier-org__copier-2646",
+      "configuration": "Best",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\Best-copier-org__copier-2646.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-Best-copier-org__copier-2646"
+    },
+    {
+      "task": "copier-org__copier-2646",
+      "configuration": "A",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\A-copier-org__copier-2646.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-A-copier-org__copier-2646"
+    },
+    {
+      "task": "copier-org__copier-2646",
+      "configuration": "B",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\B-copier-org__copier-2646.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-B-copier-org__copier-2646"
+    },
+    {
+      "task": "olofk__fusesoc-776_interface",
+      "configuration": "Best",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\Best-olofk__fusesoc-776_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-Best-olofk__fusesoc-776_interface"
+    },
+    {
+      "task": "olofk__fusesoc-776_interface",
+      "configuration": "A",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\A-olofk__fusesoc-776_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-A-olofk__fusesoc-776_interface"
+    },
+    {
+      "task": "olofk__fusesoc-776_interface",
+      "configuration": "B",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\B-olofk__fusesoc-776_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-B-olofk__fusesoc-776_interface"
+    },
+    {
+      "task": "sigma67__ytmusicapi-909_interface",
+      "configuration": "Best",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\Best-sigma67__ytmusicapi-909_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-Best-sigma67__ytmusicapi-909_interface"
+    },
+    {
+      "task": "sigma67__ytmusicapi-909_interface",
+      "configuration": "A",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\A-sigma67__ytmusicapi-909_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-A-sigma67__ytmusicapi-909_interface"
+    },
+    {
+      "task": "sigma67__ytmusicapi-909_interface",
+      "configuration": "B",
+      "config": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\runner-configs\\week1-final-v172\\B-sigma67__ytmusicapi-909_interface.json",
+      "job": "C:\\Users\\Hp\\TRP2-Week1\\jobs\\week1-final-v172-B-sigma67__ytmusicapi-909_interface"
+    }
+  ]
+}

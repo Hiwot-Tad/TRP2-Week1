@@ -37,11 +37,24 @@ docker build -t trp2-routed:0.1.0 .
 
 The launcher accepts `interactive`, `prompt <text>`, or `subtask <json-file>`. Best supports `/route`, `/route auto`, and `/route off [economy|review]`; pins still obey admission and floors. `TRP2_ENGINE` selects cache-aware or threshold; `TRP2_CONFIGURATION` selects A/B/Best. Subtasks require Best and a spec containing objective, acceptance and 1–12 explicit file paths, at most 4 KiB; each has a fresh process and budget.
 
+## Final outcome
+
+All 15 final attempts are committed under runs/ and traces/: A passed 2/5, B 1/5 and Best 0/5. Do not deploy this router based on these runs. Complete cost/cache totals are unknown because of provider errors and two incomplete baseline timeout journals. See [RESULTS.md](RESULTS.md), [FAILURES.md](FAILURES.md), [known-response subset](evidence/final-observations.md), and [KNOWN_GAPS.md](KNOWN_GAPS.md).
+
+Reproduce the final table without API calls:
+
+```powershell
+python scripts/report-evaluation.py runs/manifest.json --json-output jobs/recomputed-accounting.json --markdown jobs/recomputed-results.md
+python scripts/score-predictions.py evidence/failure-outcomes.json --output jobs/recomputed-brier.json
+```
+
+The report deliberately retains unknown values and validation errors. These commands reproduce the incomplete accounting; they do not certify complete measurements. The observational Brier score is 0.1008333333, with timing and exposure limitations disclosed in the score file.
+
 ## Verification status
 
 The complete first 15-pair evaluation is preserved under [evaluations/frozen-v1](evaluations/frozen-v1/README.md): A 0/5, B 1/5, Best 0/5. The B fusesoc test pass occurred despite an execution timeout. Two B timeouts have recovered incomplete journal prefixes; unknown whole-run totals are not filled with zero. Google 503s and the original 2,048-token summary cap stopped other trials.
 
-Current policy 1.7.2 is a disclosed post-evaluation repair and model-pool revision. It uses native review-model summaries, bounded summary retries, 40 requests per task and serial quota-aware scheduling. Google Flash-Lite passed its own two-call SDK tool round trip. The user supplied its 500-RPD, 15-RPM and 250k-TPM limits. The current-pool routing smoke passed with four metered calls, one model switch, one cache reset and the expected answer file. All 46 router/quota tests and 61 Python tests passed before the revised matrix. Pinned versions remain Pi 1.10.0 and Harbor 0.28.0; adapter 0.1.3 preserves journals on execution exceptions.
+Current policy 1.7.2 is a disclosed post-evaluation repair and model-pool revision. It uses native review-model summaries, bounded summary retries, 40 requests per task and serial quota-aware scheduling. Google Flash-Lite passed its own two-call SDK tool round trip. The user supplied its 500-RPD, 15-RPM and 250k-TPM limits. The current-pool routing smoke passed with four metered calls, one model switch, one cache reset and the expected answer file. All 46 router/quota tests and 63 Python accounting/adapter tests passed. Pinned versions remain Pi 1.10.0 and Harbor 0.28.0; adapter 0.1.3 preserves journals on execution exceptions.
 
 The complete first evaluation is retained under evaluations/frozen-v1, including exact original plugin bytes matching Harbor's recorded hash. No earlier failure is replaced or relabelled. Any revised results are identified by their new source version. The quota policy requires --parallel 1; extra keys do not add project quota. After building the Docker image, `python scripts/prepare-runtime.py` prepares the optional local runtime archive.
 
